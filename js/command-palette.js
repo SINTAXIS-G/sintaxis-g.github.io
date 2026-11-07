@@ -15,6 +15,7 @@
     { title: 'Artículos técnicos', subtitle: 'Bitácora de desarrollo de ARCHANGEL', url: '/projects/archangel-articulos.html', group: 'Páginas' },
     { title: 'A.R.G.O.S. — página completa', subtitle: 'Cartografía arquitectónica y telemetría estática pura', url: '/projects/argos.html', group: 'Páginas' },
     { title: 'KAIROS — página completa', subtitle: 'App de asistencia en emergencias', url: '/projects/kairos.html', group: 'Páginas' },
+    { title: 'PERIHELIO — Experiencias 3D', subtitle: 'Plataforma comercial de regalos interactivos y Three.js', url: 'https://perihelio.sintaxisg.com', group: 'Páginas' },
 
     // ---------- Ecosistema Sintaxis G ----------
     { title: 'SYS-01: EXARKON', subtitle: 'Sandbox 7 capas & razonamiento adaptativo a GPU', url: '/index.html#sys-exarkon', group: 'Ecosistema' },
@@ -24,6 +25,7 @@
     { title: 'SYS-04: A.R.G.O.S.', subtitle: 'Cartografía arquitectónica y telemetría estática en stdlib puro', url: '/projects/argos.html', group: 'Ecosistema' },
     { title: 'SYS-05: KAIROS (Sistema)', subtitle: 'Asistencia en emergencias con Dead Man\'s Switch offline', url: '/index.html#sys-kairos', group: 'Ecosistema' },
     { title: 'SYS-06: Cazador de Enlaces', subtitle: 'Agente táctico para detección de inconsistencias cruzadas', url: '/index.html#sys-cazador', group: 'Ecosistema' },
+    { title: 'SYS-07: PERIHELIO', subtitle: 'Plataforma comercial de experiencias inmersivas 3D & regalos cósmicos', url: '/index.html#sys-perihelio', group: 'Ecosistema' },
     { title: 'Ecosistema (Visión general)', subtitle: 'Bento Grid de sistemas técnicos integrados', url: '/index.html#ecosistema', group: 'Ecosistema' },
     { title: 'Dossier // 01 — Sobre mí', subtitle: 'Manifiesto de ingeniería, stack y filosofía', url: '/index.html#sobre-mi', group: 'Sobre mí' },
     { title: 'Contacto directo', subtitle: 'Telegram, GitHub, email y canales seguros', url: '/index.html#contacto', group: 'Contacto' },
