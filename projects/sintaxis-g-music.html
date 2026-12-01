@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sintaxis G Music: reproductor audiófilo offline para Android | SINTAXIS G</title>
+<meta name="description" content="Sintaxis G Music: reproductor de música local para Android. Motor DSP de 7 etapas en C++17, separación de voz por IA on-device, 12 skins Hi-Fi y analítica 100% local. Gratis, sin anuncios, sin Google Play Services.">
+
+<meta name="author" content="Gabo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sintaxis G Music — SINTAXIS G">
+<meta property="og:description" content="Reproductor de música local audiófilo para Android: motor DSP de 7 etapas, separación de voz por IA on-device, 12 skins Hi-Fi y analítica 100% local. Gratis y offline.">
+<meta property="og:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Sintaxis G Music sobre fondo oscuro.">
+<meta property="og:url" content="https://sintaxisg.com/projects/sintaxis-g-music.html">
+<meta property="og:site_name" content="SINTAXIS G">
+<meta property="og:locale" content="es_MX">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SINTAXIS_G">
+<meta name="twitter:title" content="Sintaxis G Music: reproductor audiófilo offline para Android | SINTAXIS G">
+<meta name="twitter:description" content="Motor DSP de 7 etapas, separación de voz por IA on-device, 12 skins Hi-Fi. Gratis, sin anuncios, sin rastreo.">
+<meta name="twitter:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
+<meta name="twitter:image:alt" content="Logotipo de Sintaxis G Music sobre fondo oscuro.">
+
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/blueprint.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/project.css">
+<style>
+  :root {
+    --bg: #0a0b0e;
+    --surface: #12141a;
+    --text: #f3f5f9;
+    --text-dim: #949db0;
+    --accent: #38bdf8;
+    --accent-dim: #0ea5e9;
+    --accent2: #fb7185;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software",
+      "name": "Sintaxis G Music",
+      "description": "Reproductor de música local audiófilo para Android: motor DSP nativo de 7 etapas, separación de voz por IA on-device, 12 skins reactivas al audio y analítica de escucha 100% local.",
+      "applicationCategory": "MusicApplication",
+      "operatingSystem": "Android",
+      "url": "https://sintaxisg.com/projects/sintaxis-g-music.html",
+      "image": "https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg",
+      "inLanguage": "es-MX",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@id": "https://sintaxisg.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SINTAXIS G", "item": "https://sintaxisg.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Sintaxis G Music", "item": "https://sintaxisg.com/projects/sintaxis-g-music.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="scroll-progress"></div>
+
+<nav class="nav proj-nav">
+  <div class="wrap">
+    <a class="proj-back" href="../index.html">← SINTAXIS G</a>
+    <div class="mode-toggles">
+      <div class="toc-wrap">
+        <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">índice ▾</button>
+        <nav class="toc-menu" id="toc-menu" aria-label="Índice de la página">
+          <a href="#capturas">En pantalla</a>
+          <a href="#motor">Motor de audio</a>
+          <a href="#ia">Voz e IA</a>
+          <a href="#skins">Skins y visualizadores</a>
+          <a href="#pulse">Sintaxis G Pulse</a>
+          <a href="#biblioteca">Biblioteca</a>
+          <a href="#integracion">Integración con el sistema</a>
+          <a href="#arquitectura">Arquitectura</a>
+          <a href="#privacidad">Privacidad</a>
+          <a href="#descarga">Descarga</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="proj-hero">
+  <div class="wrap">
+    <img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="Logotipo de Sintaxis G Music" class="proj-logo" width="512" height="512" style="max-width:160px;border-radius:28px;">
+    <p class="eyebrow">Android · 100% offline</p>
+    <h1>Sintaxis G Music</h1>
+    <p class="proj-kicker">REPRODUCTOR DE MÚSICA AUDIÓFILO — GRATIS, SIN ANUNCIOS, SIN GOOGLE PLAY SERVICES</p>
+    <p class="tagline">Reproductor de música local para Android pensado para audiófilos: motor de audio nativo en C++17, separación de voz por inteligencia artificial que corre enteramente en el teléfono, 12 máscaras Hi-Fi reactivas al audio y una analítica de escucha que nunca sale del dispositivo. Sin cuentas, sin anuncios, sin depender de los servicios de Google.</p>
+    <div class="hero-meta k-mt-lg">
+      <div><strong>7</strong>etapas de DSP</div>
+      <div><strong>12</strong>skins Hi-Fi</div>
+      <div><strong>8</strong>visualizadores</div>
+      <div><strong>38.8 MB</strong>peso del APK</div>
+      <div><strong>Gratis</strong>sin anuncios</div>
+    </div>
+    <p class="bp-caption">SISTEMA: <b>SINTAXIS G MUSIC</b> · REV v7.8.0</p>
+  </div>
+</header>
+
+<main>
+
+<section class="proj-block" id="capturas">
+  <div class="wrap">
+    <p class="section-label">En pantalla</p>
+    <h2>Así se ve, en tu propio teléfono</h2>
+    <p class="lede">Capturas reales de la app corriendo — no mockups.</p>
+    <div class="shots-grid">
+      <figure class="proj-split-figure img-skeleton">
+        <img src="../assets/img/sintaxis-g-music-screenshot-biblioteca.webp" alt="Biblioteca de canciones de Sintaxis G Music" loading="lazy" width="720" height="1600">
+        <figcaption>Biblioteca local, con búsqueda instantánea y reproducción aleatoria.</figcaption>
+      </figure>
+      <figure class="proj-split-figure img-skeleton">
+        <img src="../assets/img/sintaxis-g-music-screenshot-reproductor.webp" alt="Pantalla del reproductor con el skin Cyber WMP Reactor" loading="lazy" width="720" height="1600">
+        <figcaption>Skin "Cyber WMP // Reactor", con visualizador radar reactivo al audio.</figcaption>
+      </figure>
+      <figure class="proj-split-figure img-skeleton">
+        <img src="../assets/img/sintaxis-g-music-screenshot-ecualizador.webp" alt="Ecualizador paramétrico de 10 bandas" loading="lazy" width="720" height="1600">
+        <figcaption>Ecualizador paramétrico de 10 bandas, con curva de respuesta en tiempo real.</figcaption>
+      </figure>
+      <figure class="proj-split-figure img-skeleton">
+        <img src="../assets/img/sintaxis-g-music-screenshot-pulse.webp" alt="Dashboard de Sintaxis G Pulse con estadísticas de escucha" loading="lazy" width="720" height="1600">
+        <figcaption>Sintaxis G Pulse: minutos, reproducciones y perfil horario, 100% local.</figcaption>
+      </figure>
+      <figure class="proj-split-figure img-skeleton">
+        <img src="../assets/img/sintaxis-g-music-screenshot-skins.webp" alt="Selector de las 12 máscaras Hi-Fi y modos de visualizador" loading="lazy" width="720" height="1600">
+        <figcaption>Selector de las 12 máscaras Hi-Fi y los 8 modos de visualizador.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="motor">
+  <div class="wrap">
+    <p class="section-label">Motor de audio</p>
+    <h2>Un motor nativo, no una capa sobre MediaPlayer</h2>
+    <p class="lede">El motor corre en C++17 sobre Google Oboe/AAudio, con dos "decks" de hardware para gapless real y crossfade de potencia constante — no es MediaPlayer con un ecualizador encima.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Gapless de 0 muestras</div>
+        <p>El traspaso entre pistas ocurre dentro del mismo callback de audio en tiempo real, con precisión de muestra exacta — no es un temporizador aproximado del lado de Kotlin.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Cadena DSP de 7 etapas</div>
+        <p>Preamp + ReplayGain → ecualizador paramétrico de 10 bandas (con catálogo AutoEQ offline) → crossfeed binaural BS2B (3 presets) → mono/balance → limitador True-Peak look-ahead 4x → rampa de volumen → tap para el visualizador. Más dithering TPDF con noise-shaping y un convolver de Impulse Response.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Bit-Perfect con DAC USB</div>
+        <p>En Android 14+, negocia <code>MIXER_BEHAVIOR_BIT_PERFECT</code> con el DAC conectado, con bypass total de DSP opcional para una ruta de señal verdaderamente sin procesar.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Spatializer con head tracking</div>
+        <p>Soporte 5.1/7.1 cuando el dispositivo y los audífonos lo permiten, expuesto como la bandera nativa de Android — sin pretender ser una implementación propia de seguimiento de cabeza.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Negociación de hardware en vivo</div>
+        <p>Detecta el dispositivo de salida activo (USB &gt; Bluetooth &gt; cable &gt; altavoz) y aplica el perfil de ecualizador guardado para ese dispositivo específico, automáticamente.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Visualizador FFT real</div>
+        <p>FFT radix-2 de 1024 puntos sobre el PCM ya procesado por el DSP, con detección de bombo/voz/caja/platillo por flujo espectral — no es un espectro fabricado ni el <code>Visualizer</code> estándar de Android.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="ia">
+  <div class="wrap">
+    <p class="section-label">Voz e IA</p>
+    <h2>Dos formas distintas de separar la voz — ninguna sube tu audio a ningún lado</h2>
+    <div class="proj-split">
+      <div class="proj-split-text">
+        <p><strong class="k-strong">Aislador vocal en tiempo real (DSP clásico, sin IA):</strong> HPSS por filtrado de mediana + máscara psicoacústica por bandas de formantes, con un control continuo de -1.0 (Karaoke) a +1.0 (Solo Voz). Costo de cómputo real cero cuando está en 0 — no hay FFT ni máscara corriendo de fondo.</p>
+        <p><strong class="k-strong">Separación de stems por IA (offline, por pista completa):</strong> modelos UVR5 MDX-Net vía ONNX Runtime, ejecutados 100% on-device. Los modelos se descargan opcionalmente desde la app, con verificación SHA-256 end-to-end antes de usarlos — nunca se envía audio a ningún servidor para procesarlo.</p>
+        <p>Una mini-consola dentro del reproductor deja mezclar Voz/Instrumental en vivo, con presets (Karaoke Estudio, Original 1:1, A Capella) y exportación a <code>.wav</code>.</p>
+      </div>
+      <div class="note-box note-box-flush">
+        <div class="name">Por qué dos sistemas distintos</div>
+        <p>El aislador DSP siempre está activo y es gratis en CPU cuando no se usa — pensado para karaoke casual, instantáneo, en cualquier pista. La separación por IA es más pesada y precisa, pensada para exportar stems reales offline, con un gobernador térmico que pausa el proceso si la batería se calienta de más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="skins">
+  <div class="wrap">
+    <p class="section-label">Skins y visualizadores</p>
+    <h2>12 máscaras Hi-Fi, cada una con su propia física</h2>
+    <p class="lede">No son fondos decorativos: cada skin dibuja su propio chasis, scrubber y controles a mano, reactivos en vivo al mismo motor de física de 60fps (resortes amortiguados, inercia rotacional, transitorios de golpe/caja/platillo).</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Obsidiana Pro</div>
+        <p>Bokeh pre-desenfocado de la carátula como fondo, reactivo al audio.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Cyber WMP // Reactor</div>
+        <p>3 modos de visualización (Reactor 360°, Onda Vocal, Espejo Plasma) con corona de 48 rayos.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Winamp Studio Rack</div>
+        <p>Chasis de aluminio cepillado con shader AGSL, marquee real y vúmetro de 20 bandas.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Walkman Cassette 90s</div>
+        <p>Carretes con inercia física real y VU ámbar.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Tornamesa SL-1200</div>
+        <p>Estroboscopio, plato con inercia de arranque/frenado y brazo progresivo.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">VU Analógico Vintage</div>
+        <p>Doble aguja con ecuación física de resorte amortiguado real.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Mesa de Mezcla Pro</div>
+        <p>Fader por canal (L / Voz IA / R) estilo consola de estudio.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Carrete Abierto Nagra</div>
+        <p>Bobinas a RPM real, con wow &amp; flutter simulado.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Osciloscopio Fósforo</div>
+        <p>CRT verde con scanlines, trazando la forma de onda en vivo.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">HUD Holograma</div>
+        <p>Wireframe táctico con barrido de radar.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Minimalista Braun</div>
+        <p>Silencio visual: un anillo, una tipografía, nada más.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Walkman de Bolsillo</div>
+        <p>LCD de segmentos mini, estilo reproductor de los 2000.</p>
+      </div>
+    </div>
+    <p class="lede k-mt-lg">Y 8 modos de visualizador independientes del skin: barras LED, espejo, onda neón, halo radial, osciloscopio fósforo X-Y, espectrograma en cascada, anillo vocal (reactivo solo a la voz separada) y respiración (modo mínimo para StandBy).</p>
+  </div>
+</section>
+
+<section class="proj-block" id="pulse">
+  <div class="wrap">
+    <p class="section-label">Sintaxis G Pulse</p>
+    <h2>Tu "Wrapped" personal — que nunca sale del teléfono</h2>
+    <p class="lede">Analítica de escucha basada en sesiones reales, no en un simple evento "onCompletion": cada pista acumula tiempo escuchado y recién al terminar la sesión decide si cuenta como completada o salteada.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Resumen mensual</div>
+        <p>Minutos totales, reproducciones, días activos, artista y canción top, calendario heatmap interactivo por día.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Music DNA</div>
+        <p>Ritmo por hora (histograma real de 24 casilleros), ritmo por década de lanzamiento, y tu ratio Explorador vs. Coleccionista Fiel.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">6 Smart Mixes algorítmicos</div>
+        <p>En Repetición, Élite 4-5★, Mix de tu Horario, Joyas Olvidadas, Radar de tu Artista Top y Recién Escuchadas — cada uno con su propio criterio de puntaje, no una lista aleatoria con nombre bonito.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Exportación CSV/JSON</div>
+        <p>Tu historial completo, exportable cuando quieras vía el selector de archivos del sistema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="biblioteca">
+  <div class="wrap">
+    <p class="section-label">Biblioteca</p>
+    <h2>Organización real, no solo una lista de archivos</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Edición real de metadata</div>
+        <p>Reescribe ID3v2.3 en MP3 y Vorbis Comment + carátula en FLAC, preservando lo que no editás, vía Scoped Storage.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Doctor de biblioteca</div>
+        <p>Detecta duplicados (exacto, por similitud y por huella de audio), pistas sin carátula, metadata incompleta y clips menores a 30s.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Backup en un solo archivo</div>
+        <p>Favoritos, calificaciones, playlists, marcadores, perfiles de EQ, skin/visualizador y todo el historial de Pulse, en un JSON exportable.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Alta resolución local</div>
+        <p>Soporte DSD (.dsf/.dff, DSD64 a DSD512) y cortes .cue externos o embebidos en FLAC.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Normalizador de artistas</div>
+        <p>Divide colaboraciones (feat., ft., &amp;) acreditando a todos los artistas, con una lista blanca para bandas reales como AC/DC o Simon &amp; Garfunkel.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">M3U/M3U8 estándar</div>
+        <p>Importación con 5 niveles de resolución contra tu biblioteca, interoperable con VLC, Poweramp, foobar2000 y AIMP.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="integracion">
+  <div class="wrap">
+    <p class="section-label">Integración con el sistema</p>
+    <h2>Donde más apps delegan en Google, acá hay implementación propia</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Android Auto completo</div>
+        <p><code>MediaBrowserService</code> real con navegación por listas y búsqueda por voz genuina, enganchada a <code>onPlayFromSearch</code> — no una integración cosmética.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Sintaxis Cast</div>
+        <p>Implementación propia del protocolo Chromecast v2 — framing Protobuf hecho a mano, sin el SDK de Google — sirviendo audio y carátula desde un servidor local en tu propia Wi-Fi.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Scrobbling opcional</div>
+        <p>Last.fm y ListenBrainz, apagado por defecto, con cliente HTTPS propio y cola offline que reintenta sola al recuperar red.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Controles nativos y widgets</div>
+        <p><code>MediaSession</code> + notificación de estilo multimedia, Quick Settings Tile, y 2 widgets de pantalla de inicio actualizados por push, sin polling.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Modo Conducción y StandBy</div>
+        <p>Dos pantallas completas separadas, no un flag sobre el reproductor normal: alto contraste con botones enormes para manejar, y un modo reloj/estudio con protección real anti-quemado de pantalla OLED.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Usar canción como tono</div>
+        <p>Recorte real decodificado con <code>MediaCodec</code> y reempaquetado como WAV válido — no un corte crudo de bytes —, asignado como tono por defecto real del sistema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="arquitectura">
+  <div class="wrap">
+    <p class="section-label">Arquitectura</p>
+    <h2>Kotlin + Compose arriba, C++17 abajo</h2>
+    <p class="lede">El motor nativo (C++17 + Google Oboe/AAudio) se compila vía NDK/CMake, limitado a <code>arm64-v8a</code>. Las 7 librerías <code>.so</code> del release están alineadas a 16 KB, el estándar que Google empezó a exigir para páginas de memoria más grandes.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Sin Google Play Services</div>
+        <p>Cero dependencia de GMS: sin Firebase, sin Play Billing, sin SDK de Cast de Google. Lo que otras apps delegan en esos servicios, acá está hecho a mano.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Secretos fuera del repo</div>
+        <p>Credenciales como la API key de Last.fm viven en archivos <code>.properties</code> locales, ignorados por git, inyectados vía <code>buildConfigField</code> — nunca committeados.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Pruebas unitarias reales</div>
+        <p>Filosofía JUnit4 pura-Kotlin: vectores de prueba reales para SHA-256, validación de catálogos y lógica de negocio, no solo smoke tests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="privacidad">
+  <div class="wrap">
+    <p class="section-label">Privacidad</p>
+    <h2>Sin cuentas propias, sin servidor propio, sin analítica</h2>
+    <div class="proj-split">
+      <div class="proj-split-text">
+        <p>Tu biblioteca, favoritos, ajustes de EQ e historial de Sintaxis G Pulse se guardan únicamente en tu teléfono. La red solo se usa bajo demanda, para funciones puntuales y opcionales que vos activás: buscar letras, descargar un modelo de IA, activar scrobbling, o castear en tu propia red Wi-Fi.</p>
+        <p>El detalle completo de qué sale del teléfono, a quién y cuándo, está en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
+      </div>
+      <div class="note-box note-box-flush">
+        <div class="name">Lo que nunca pasa</div>
+        <p>Sintaxis G Music no envía tu biblioteca ni tu historial de escucha a Sintaxis G — no existe tal servidor. No hay anuncios, no hay analítica propia, no hay reportes automáticos de errores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="descarga">
+  <div class="wrap">
+    <p class="section-label">Descarga</p>
+    <h2>Gratis, sin anuncios, sin compras dentro de la app</h2>
+    <p class="lede">El APK de release (R8 minificado, <code>arm64-v8a</code>) pesa apenas 38.8 MB. En proceso de publicación en HUAWEI AppGallery.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — Soberanía en cada ciclo de reloj.</span> · <a href="sintaxis-g-music-privacidad.html">Política de privacidad</a></div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/blueprint-fx.js"></script>
+</body>
+</html>
