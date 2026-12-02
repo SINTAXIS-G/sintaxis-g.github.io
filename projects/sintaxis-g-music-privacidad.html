@@ -4,32 +4,137 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de privacidad de Sintaxis G Music | SINTAXIS G</title>
-<meta name="description" content="Qué datos guarda Sintaxis G Music, dónde, y qué servicios externos ven algo cuando la app se conecta. Sin cuentas propias, sin servidor propio, sin analítica.">
-<meta name="author" content="Gabo">
+<meta name="description" content="Qué datos guarda Sintaxis G Music en tu teléfono, qué permisos reales pide y qué servicios externos ven algo solo cuando tú activas una función opcional. Sin cuentas, sin servidor propio, sin analítica ni Google Play Services.">
+<meta name="author" content="Gabriel Adolfo Merino Hernández — SINTAXIS G">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Política de privacidad de Sintaxis G Music — SINTAXIS G">
-<meta property="og:description" content="Qué datos guarda Sintaxis G Music, dónde, y qué servicios externos ven algo cuando la app se conecta.">
-<meta property="og:image" content="https://sintaxisg.com/assets/img/og-preview.png">
+<meta property="og:description" content="Transparencia total auditada contra el código fuente: todo se queda en tu teléfono, cero cuentas propias, cero rastreo y cero Google Play Services.">
+<meta property="og:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
 <meta property="og:url" content="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
 <meta property="og:site_name" content="SINTAXIS G">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SINTAXIS_G">
 
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#0b0e14">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/reset.css">
 <link rel="stylesheet" href="../css/variables.css">
 <link rel="stylesheet" href="../css/blueprint.css">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/project.css">
+<style>
+  /* Estilos encapsulados para la página de privacidad de Sintaxis G Music */
+  .sgmp-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .sgmp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(14, 20, 34, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: #cbd5e1;
+  }
+  .sgmp-badge.ok {
+    border-color: rgba(52, 211, 153, 0.38);
+    color: #a7f3d0;
+  }
+  .sgmp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+  .sgmp-table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(12, 16, 26, 0.82);
+    margin: 1.25rem 0 1.5rem;
+  }
+  .sgmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-width: 600px;
+  }
+  .sgmp-table th, .sgmp-table td {
+    padding: 0.78rem 0.95rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    vertical-align: top;
+  }
+  .sgmp-table th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .sgmp-table tr:last-child td { border-bottom: 0; }
+  .sgmp-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    white-space: nowrap;
+  }
+  .sgmp-tag.local {
+    border-color: rgba(52, 211, 153, 0.36);
+    background: rgba(52, 211, 153, 0.1);
+    color: #6ee7b7;
+  }
+  .sgmp-tag.zero {
+    border-color: rgba(244, 114, 182, 0.36);
+    background: rgba(244, 114, 182, 0.1);
+    color: #f9a8d4;
+  }
+  .sgmp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .sgmp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1.05rem;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 23, 42, 0.7);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .sgmp-btn:hover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,14 +145,15 @@
       "name": "Política de privacidad de Sintaxis G Music",
       "url": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html",
       "inLanguage": "es-MX",
-      "dateModified": "2026-12-01",
-      "about": { "@id": "https://sintaxisg.com/#sintaxis-g-music" }
+      "dateModified": "2026-12-02",
+      "about": { "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software" }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "SINTAXIS G", "item": "https://sintaxisg.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Política de privacidad de Sintaxis G Music", "item": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html" }
+        { "@type": "ListItem", "position": 2, "name": "Sintaxis G Music", "item": "https://sintaxisg.com/projects/sintaxis-g-music.html" },
+        { "@type": "ListItem", "position": 3, "name": "Política de privacidad", "item": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html" }
       ]
     }
   ]
@@ -60,113 +166,154 @@
 
 <nav class="nav proj-nav">
   <div class="wrap">
-    <a class="proj-back" href="sintaxis-g-music.html">← SINTAXIS G MUSIC</a>
+    <a class="proj-back" href="sintaxis-g-music.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="" aria-hidden="true" style="height:1.75rem;width:1.75rem;border-radius:6px;display:block;" width="512" height="512"><span>← SINTAXIS G MUSIC</span></a>
     <div class="mode-toggles">
       <div class="toc-wrap">
         <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">índice ▾</button>
         <nav class="toc-menu" id="toc-menu" aria-label="Índice de la página">
-          <a href="#resumen">En corto</a>
-          <a href="#responsable">Quién es el responsable</a>
-          <a href="#datos">Qué datos guarda la app</a>
-          <a href="#salidas">Lo que sale del teléfono</a>
-          <a href="#permisos">Permisos</a>
-          <a href="#conservacion">Cuánto tiempo se conservan</a>
-          <a href="#derechos">Tus derechos</a>
-          <a href="#sitio">Este sitio web</a>
-          <a href="#cambios">Cambios a esta política</a>
+          <a href="#resumen">1. En corto</a>
+          <a href="#responsable">2. Responsable</a>
+          <a href="#datos">3. Qué guarda la app</a>
+          <a href="#salidas">4. Lo que sale del teléfono</a>
+          <a href="#permisos">5. Permisos reales</a>
+          <a href="#conservacion">6. Conservación y respaldo</a>
+          <a href="#derechos">7. Tus derechos (ARCO)</a>
+          <a href="#sitio">8. Este sitio web</a>
+          <a href="#cambios">9. Historial de cambios</a>
         </nav>
       </div>
+      <button type="button" class="mode-btn" id="focus-toggle">modo lectura</button>
     </div>
   </div>
 </nav>
 
 <header class="proj-hero">
   <div class="wrap">
-    <p class="eyebrow">Sintaxis G Music · Android</p>
+    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID ARM64</p>
     <h1>Política de privacidad</h1>
-    <p class="proj-kicker">ÚLTIMA ACTUALIZACIÓN: 1 DE DICIEMBRE DE 2026</p>
-    <p class="tagline">Qué datos guarda Sintaxis G Music, dónde, y qué servicios externos ven algo cuando la app se conecta. Escrita para leerse, no para esconderse.</p>
+    <p class="proj-kicker">ÚLTIMA ACTUALIZACIÓN: 2 DE DICIEMBRE DE 2026 · AUDITADA CONTRA v7.8 / v7.9</p>
+    <p class="tagline">Qué datos guarda Sintaxis G Music en tu dispositivo, qué permisos declara en el manifiesto y qué servicios externos ven algo únicamente cuando tú activas una función opcional. Escrita para leerse, no para esconderse.</p>
+    <div class="sgmp-hero-badges" aria-label="Garantías verificadas en el APK">
+      <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 BYTES GOOGLE PLAY SERVICES</span>
+      <span class="sgmp-badge ok">0 SERVIDORES PROPIOS</span>
+      <span class="sgmp-badge">usesCleartextTraffic="false"</span>
+      <span class="sgmp-badge">allowBackup="false"</span>
+    </div>
   </div>
 </header>
 
 <main>
 <section class="proj-block" id="resumen">
   <div class="wrap">
-    <p class="section-label">En corto</p>
-    <h2>Tu biblioteca y tus hábitos viven en tu teléfono</h2>
+    <p class="section-label">01 · En corto</p>
+    <h2>Tu biblioteca, tu IA y tus hábitos viven en tu teléfono</h2>
     <div class="note-box note-box-flush note-box-thick">
       <div class="name">Lo esencial</div>
-      <p class="k-mb-sm">Sintaxis G Music no tiene cuenta propia, ni servidor propio, ni anuncios, ni analítica, ni reportes automáticos de fallos. No depende de Google Play Services. Tu biblioteca, favoritos, calificaciones, ajustes de ecualizador y el historial de escucha de Sintaxis G Pulse se guardan únicamente en tu teléfono.</p>
-      <p class="k-mb-sm">Eso no significa que la app nunca use internet: la red solo se usa bajo demanda, para funciones puntuales y opcionales que vos activás (buscar letras, descargar un modelo de IA, activar scrobbling, o transmitir a un dispositivo Cast en tu propia red Wi-Fi). Todo está detallado en la sección <a href="#salidas">Lo que sale del teléfono</a>.</p>
-      <p>Esta política describe lo que la app hace hoy, disponible para Android.</p>
+      <p class="k-mb-sm">Sintaxis G Music no tiene cuentas propias, ni servidor propio, ni anuncios, ni telemetría, ni analítica, ni reportes automáticos de fallos (sin Firebase ni Crashlytics). Tampoco incluye Google Play Services ni el SDK propietario de Google Cast.</p>
+      <p class="k-mb-sm">Tu biblioteca musical, tus playlists, tus ajustes de DSP/EQ, tus configuraciones visuales (estilos, shaders HDR y Modularizador Visual), el escalado de carátulas Real-ESRGAN 4× y tu historial de Sintaxis G Pulse se procesan y guardan exclusivamente en tu teléfono.</p>
+      <p>La app funciona al 100 % sin conexión para reproducir tu música. La red se utiliza únicamente bajo demanda, para funciones puntuales y opcionales que tú decides disparar (buscar una letra, buscar una portada HD, descargar un modelo de Stems IA, activar scrobbling opcional o enviar audio a un dispositivo Cast dentro de tu propia red Wi-Fi). Todo está enumerado sin excepciones en <a href="#salidas">Lo que sale del teléfono</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="proj-block" id="responsable">
   <div class="wrap">
-    <p class="section-label">Quién es el responsable</p>
+    <p class="section-label">02 · Responsable</p>
     <h2>Quién decide y a quién escribirle</h2>
-    <p>El responsable de esta política y del desarrollo de la app es <strong class="k-strong">Gabriel Adolfo Merino Hernández</strong>, fundador de Sintaxis G.</p>
-    <p>Para cualquier duda o solicitud sobre tus datos: <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>.</p>
-    <p>Como los datos se quedan en tu teléfono, quien de verdad los controla eres vos. Sintaxis G no guarda una copia que pueda consultar, corregir o borrar por vos.</p>
+    <p>El responsable de esta política y del desarrollo de Sintaxis G Music es <strong class="k-strong">Gabriel Adolfo Merino Hernández</strong>, fundador de SINTAXIS G.</p>
+    <p>Contacto directo para cualquier duda o solicitud relacionada con privacidad: <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>.</p>
+    <p>Como todos los datos permanecen en tu dispositivo, tú mantienes el control directo. SINTAXIS G no almacena ninguna copia remota que pueda leer, consultar o borrar por ti.</p>
   </div>
 </section>
 
 <section class="proj-block" id="datos">
   <div class="wrap">
-    <p class="section-label">Qué datos guarda la app</p>
-    <h2>Todo se guarda en tu teléfono</h2>
-    <p class="lede">Sintaxis G Music solo guarda lo que necesita para funcionar y lo que vos generás usándola. Nada de esto se sube a un servidor de Sintaxis G, porque no existe tal servidor.</p>
+    <p class="section-label">03 · Qué guarda la app</p>
+    <h2>Todo se almacena localmente en tu dispositivo</h2>
+    <p class="lede">Sintaxis G Music solo guarda en el almacenamiento privado de la app lo necesario para funcionar con rapidez y recordar tus preferencias:</p>
     <ul class="legal-list">
-      <li><strong class="k-strong">Tu biblioteca local:</strong> un índice de los archivos de audio de tu dispositivo (título, artista, álbum, duración, ruta), leído directamente del almacenamiento del teléfono.</li>
-      <li><strong class="k-strong">Favoritos, calificaciones, marcadores y playlists</strong> que creás dentro de la app.</li>
-      <li><strong class="k-strong">Ajustes de audio:</strong> perfiles de ecualizador (incluyendo por dispositivo de salida), crossfeed, ReplayGain, crossfade y demás parámetros del motor DSP.</li>
-      <li><strong class="k-strong">Historial de Sintaxis G Pulse:</strong> qué canciones escuchaste, cuándo y por cuánto tiempo, usado para generar tus estadísticas, el calendario y los Smart Mixes — guardado en un archivo local y recortado a los últimos 6,000 eventos.</li>
-      <li><strong class="k-strong">Caché de carátulas y de letras</strong> descargadas o extraídas de tus propios archivos.</li>
-      <li><strong class="k-strong">Credenciales de scrobbling</strong>, si activás esa función: la clave de sesión de Last.fm (nunca tu contraseña) o tu token personal de ListenBrainz, guardados localmente para poder reportar reproducciones a esos servicios.</li>
+      <li><strong class="k-strong">Índice de biblioteca local:</strong> metadatos leídos de tus propios archivos de audio (título, artista, álbum, duración, formato, ruta) en un snapshot local para arrancar en milisegundos.</li>
+      <li><strong class="k-strong">Favoritos, calificaciones, marcadores, cola y playlists</strong> creados por ti dentro de la app.</li>
+      <li><strong class="k-strong">Ajustes de audio y DSP:</strong> perfiles del ecualizador paramétrico de 10 bandas (incluyendo memoria por dispositivo de salida), perfiles AutoEQ (catálogo de 54 perfiles 100 % offline), crossfeed, ReplayGain, Convolver FIR (<code>.wav</code> locales), crossfade y posición de faders de la Consola SSL-4000.</li>
+      <li><strong class="k-strong">Preferencias visuales y caché GPU:</strong> estilo activo (los 14 estilos incluido <em>Sinestesia</em>), shader HDR seleccionado, perillas del Modularizador Visual y una caché local acotada de programas GLSL compilados (<code>*.glbin</code>, máximo 24 archivos en la caché interna de la app) para acelerar el arranque gráfico sin recomponer shaders.</li>
+      <li><strong class="k-strong">Historial de Sintaxis G Pulse:</strong> registro local de qué pistas escuchaste, cuándo y cuánto tiempo, usado para generar tu resumen mensual, calendario musical, Music DNA y Smart Mixes — guardado en un archivo privado y recortado automáticamente a los últimos 6,000 eventos.</li>
+      <li><strong class="k-strong">Modelos y archivos de IA on-device:</strong> el modelo Real-ESRGAN 4× de mejora de carátulas viene embebido en el APK y corre 100 % offline; los modelos opcionales de separación de Stems UVR5 que decidas descargar y los WAV exportados se guardan únicamente en tu teléfono.</li>
+      <li><strong class="k-strong">Caché de carátulas y letras</strong> extraídas de tus archivos o guardadas después de que solicites una búsqueda manual.</li>
+      <li><strong class="k-strong">Huellas TLS TOFU de Sintaxis Cast:</strong> al conectarte a una bocina o TV compatible en tu Wi-Fi local, la app recuerda localmente la huella criptográfica del certificado del dispositivo (Trust-On-First-Use) para prevenir suplantaciones en tu red local.</li>
+      <li><strong class="k-strong">Credenciales de scrobbling (solo si lo activas):</strong> la clave de sesión de Last.fm (nunca tu contraseña) o el token personal de ListenBrainz, junto con la cola offline local de envíos pendientes.</li>
     </ul>
   </div>
 </section>
 
 <section class="proj-block" id="salidas">
   <div class="wrap">
-    <p class="section-label">Lo que sale del teléfono</p>
-    <h2>Qué se envía, a quién y cuándo</h2>
-    <p class="lede">Esta es la lista completa de todo lo que puede salir de tu teléfono, y por qué. Nada de esto pasa por servidores de Sintaxis G — no existen. Todo el tráfico de red de la app va cifrado (HTTPS); no envía nada en texto plano.</p>
-    <div class="flow" aria-label="Diagrama: qué sale del teléfono y hacia quién">
-      <div class="flow-phone">
-        <div class="flow-title">Tu teléfono</div>
-        <p>Biblioteca, favoritos, ajustes de audio e historial de Pulse. Todo se queda aquí.</p>
-      </div>
-      <ul class="flow-list">
-        <li><span class="flow-arrow" aria-hidden="true">→</span><div><strong class="k-strong">lrclib.net</strong><span>título y artista de la canción · solo al tocar "Buscar letra"</span></div></li>
-        <li><span class="flow-arrow" aria-hidden="true">→</span><div><strong class="k-strong">GitHub Releases</strong><span>el archivo del modelo de IA que pedís y tu IP · solo al descargar un modelo, verificado por SHA-256</span></div></li>
-        <li><span class="flow-arrow" aria-hidden="true">→</span><div><strong class="k-strong">Last.fm / ListenBrainz</strong><span>pista, artista, álbum y marca de tiempo, con tu cuenta · solo si activás el scrobbling (apagado por defecto)</span></div></li>
-        <li><span class="flow-arrow" aria-hidden="true">→</span><div><strong class="k-strong">Un dispositivo Cast en tu Wi-Fi</strong><span>audio y carátula de la pista actual · solo al castear, nunca sale de tu red local</span></div></li>
-        <li class="flow-none"><span class="flow-arrow" aria-hidden="true">✕</span><div><strong class="k-strong">Sintaxis G</strong><span>no recibe nada · no hay servidor, cuentas ni analítica propia</span></div></li>
-      </ul>
+    <p class="section-label">04 · Lo que sale del teléfono</p>
+    <h2>Lista exhaustiva de conexiones de red auditada en el código</h2>
+    <p class="lede">Esta es la lista completa de destinos a los que la app puede conectarse. Ninguno se dispara en segundo plano sin tu acción, y todo tráfico hacia Internet exige <code>HTTPS</code> estricto (<code>usesCleartextTraffic="false"</code>).</p>
+
+    <div class="sgmp-table-wrap">
+      <table class="sgmp-table">
+        <thead>
+          <tr>
+            <th>Destino</th>
+            <th>Qué se envía</th>
+            <th>Cuándo ocurre</th>
+            <th>Modo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>lrclib.net</strong><br><code>https://lrclib.net</code></td>
+            <td>Título, artista, álbum y duración de la pista, más tu IP de red.</td>
+            <td>Solo cuando tocas <em>«Buscar letra»</em> en una canción sin letra local. El resultado se guarda en caché local permanente.</td>
+            <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
+          </tr>
+          <tr>
+            <td><strong>iTunes Search / Deezer API</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code></td>
+            <td>Término de búsqueda (artista y título/álbum) y tu IP para descargar la imagen de portada oficial.</td>
+            <td>Solo cuando tocas manualmente <em>«Buscar portada HD»</em>. (El escalado Real-ESRGAN 4× posterior es 100 % offline.)</td>
+            <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
+            <td>Solicitud del archivo ONNX del modelo UVR5 elegido y tu IP.</td>
+            <td>Solo cuando decides descargar un modelo de Stems IA. Se verifica su hash <strong>SHA-256</strong> antes de instalarlo; la separación de audio ocurre 100 % en el teléfono.</td>
+            <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
+          </tr>
+          <tr>
+            <td><strong>Last.fm / ListenBrainz</strong><br><code>ws.audioscrobbler.com</code> · <code>api.listenbrainz.org</code> (o tu servidor <code>https://</code>)</td>
+            <td>Pista, artista, álbum, marca de tiempo y tu clave de sesión / token personal.</td>
+            <td><strong>Apagado por defecto.</strong> Solo si activas voluntariamente el scrobbling con tu propia cuenta.</td>
+            <td><span class="sgmp-tag">HTTPS opcional</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dispositivo Cast en tu Wi-Fi</strong><br>Red privada LAN (<code>RFC 1918</code>)</td>
+            <td>Flujo de audio y carátula de la pista actual desde un servidor HTTP efímero en tu propio teléfono protegido por token de sesión aleatorio, más canal de control TLS con verificación TOFU.</td>
+            <td>Solo mientras transmites activamente con <em>Sintaxis Cast</em>. Nunca sale a Internet ni pasa por servidores de Google.</td>
+            <td><span class="sgmp-tag local">Solo Wi-Fi LAN</span></td>
+          </tr>
+          <tr>
+            <td><strong>SINTAXIS G</strong></td>
+            <td><strong>Nada.</strong> No existe servidor backend, cuenta de usuario, telemetría ni colector de errores.</td>
+            <td>Nunca.</td>
+            <td><span class="sgmp-tag zero">0 bytes</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+
     <div class="pillars">
       <div class="pillar">
-        <div class="name">Búsqueda de letras (lrclib.net)</div>
-        <p>Solo cuando tocás "Buscar letra" para una pista sin letra local, la app envía el título y artista a lrclib.net (HTTPS, sin API key) y guarda el resultado en caché local permanente para no volver a pedirlo. lrclib.net ve tu IP y la consulta, no tu identidad.</p>
+        <div class="name">Real-ESRGAN 4× y Stems IA: tu audio no se sube</div>
+        <p>El modelo Real-ESRGAN 4× de carátulas ya viene dentro del APK y corre 100 % local. Los modelos UVR5 de separación de Stems se descargan una sola vez desde GitHub Releases (verificados por SHA-256) y procesan tus archivos exclusivamente en tu teléfono.</p>
       </div>
       <div class="pillar">
-        <div class="name">Descarga de modelos de IA</div>
-        <p>Si elegís descargar un modelo de separación de stems desde la app, se descarga por HTTPS desde un Release público de GitHub (<code>SINTAXIS-G/sintaxis-g-music-models</code>) y se verifica su huella SHA-256 antes de usarlo. GitHub ve tu IP y qué archivo pediste; la separación en sí corre 100% en tu teléfono, sin enviar audio a ningún lado.</p>
+        <div class="name">AutoEQ y Convolver FIR: 100 % offline</div>
+        <p>Los 54 perfiles AutoEQ embebidos, el importador de archivos <code>.txt</code> de AutoEq/EqualizerAPO y la carga de respuestas de impulso <code>.wav</code> operan completamente sin acceso a la red.</p>
       </div>
       <div class="pillar">
-        <div class="name">Scrobbling opcional (Last.fm / ListenBrainz)</div>
-        <p>Apagado por defecto. Si lo activás e iniciás sesión, la app guarda localmente una clave de sesión (Last.fm) o el token personal que vos generás (ListenBrainz) — nunca tu contraseña — y reporta a ese servicio qué escuchaste, con tu propia cuenta. Esos datos los recibe y controla Last.fm o ListenBrainz según sus propias políticas, no Sintaxis G. Hay una cola offline que reintenta sola si no hay red.</p>
-      </div>
-      <div class="pillar">
-        <div class="name">Sintaxis Cast</div>
-        <p>Implementación propia del protocolo Chromecast v2, sin el SDK de Google. Sirve el audio y la carátula desde un servidor HTTP que corre en tu propio teléfono, accesible solo dentro de tu red Wi-Fi local. No usa internet real ni depende de ningún servidor externo.</p>
-      </div>
-      <div class="pillar">
-        <div class="name">Lo que no sale</div>
-        <p>Sintaxis G Music no envía tu biblioteca, tu historial de Pulse, tus archivos de audio ni tus ajustes a Sintaxis G ni a nadie. No usa cuentas propias, publicidad, analítica ni reportes automáticos de errores, y no vende ni comparte tus datos con terceros ajenos a las funciones descritas arriba.</p>
+        <div class="name">Sin SDKs de terceros ni rastreadores</div>
+        <p>Sintaxis G Music no vende ni comparte tus datos, no incorpora redes de anuncios, no incluye Google Play Services, Firebase, Analytics ni SDKs de terceros que recolecten identificadores de publicidad.</p>
       </div>
     </div>
   </div>
@@ -174,65 +321,74 @@
 
 <section class="proj-block" id="permisos">
   <div class="wrap">
-    <p class="section-label">Permisos</p>
-    <h2>Qué permisos pide la app</h2>
+    <p class="section-label">05 · Permisos reales</p>
+    <h2>Qué declara el <code>AndroidManifest.xml</code> y para qué sirve cada permiso</h2>
     <ul class="legal-list">
-      <li><strong class="k-strong">Audio y almacenamiento:</strong> para leer tu biblioteca de música local.</li>
-      <li><strong class="k-strong">Notificaciones y servicio en primer plano:</strong> para mostrar los controles de reproducción y que la música siga sonando en segundo plano.</li>
-      <li><strong class="k-strong">Red (Internet, Wi-Fi):</strong> solo se usa para las funciones opcionales descritas arriba (letras, descarga de modelos IA, scrobbling, Sintaxis Cast). La app funciona completamente sin estos permisos activos para reproducir música.</li>
-      <li><strong class="k-strong">Modificar ajustes del sistema:</strong> únicamente para la función "Usar canción como tono", que te manda directo a la pantalla de Android para confirmar el cambio vos mismo.</li>
+      <li><strong class="k-strong"><code>READ_MEDIA_AUDIO</code> (Android 13+) / <code>READ_EXTERNAL_STORAGE</code> (Android ≤ 12):</strong> leer los archivos de música locales de tu almacenamiento y extraer sus etiquetas y carátulas.</li>
+      <li><strong class="k-strong"><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code> y <code>POST_NOTIFICATIONS</code>:</strong> mantener estable la reproducción en segundo plano con la pantalla apagada y mostrar los controles de audio en la notificación.</li>
+      <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> y <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> únicamente para las funciones opcionales bajo demanda descritas arriba (letras, portadas HD, descarga de modelos Stems IA, scrobbling opcional y descubrimiento mDNS de dispositivos Sintaxis Cast dentro de tu red Wi-Fi local).</li>
+      <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong> exclusivamente para la función opcional <em>«Usar canción como tono»</em>, que te redirige a la pantalla oficial de Android para que tú confirmes el permiso manualmente.</li>
     </ul>
-    <p>La app no pide permiso de ubicación ni de contactos en ningún momento.</p>
+    <p>La app <strong class="k-strong">nunca solicita</strong> permisos de ubicación (GPS), cámara, micrófono, contactos, teléfono ni historial de llamadas.</p>
   </div>
 </section>
 
 <section class="proj-block" id="conservacion">
   <div class="wrap">
-    <p class="section-label">Cuánto tiempo se conservan</p>
-    <h2>Hasta que vos decidas borrarlos</h2>
+    <p class="section-label">06 · Conservación y respaldo</p>
+    <h2>Se conserva en tu teléfono hasta que tú lo borres</h2>
     <ul class="legal-list">
-      <li>Tus datos se conservan en el teléfono hasta que los edites, los borres o desinstales la app.</li>
-      <li>La app desactiva el respaldo automático en la nube de Android (<code>allowBackup="false"</code>), para que tu biblioteca y ajustes no terminen en tu cuenta de Google sin que vos lo decidas.</li>
-      <li>Tenés tu propio respaldo exportable (un archivo JSON con favoritos, calificaciones, playlists, ajustes de EQ e historial de Pulse) que controlás vos: si lo guardás, lo conservás; si lo compartís, ya no depende de la app.</li>
-      <li>Al desinstalar Sintaxis G Music o borrar sus datos desde los ajustes de Android, se elimina todo lo guardado localmente. Como no hay respaldo en la nube propio, no queda copia en ningún otro lado controlado por Sintaxis G.</li>
-      <li>Si activaste scrobbling, desactivarlo detiene nuevos envíos; lo ya enviado a Last.fm o ListenBrainz lo administra esa plataforma según sus propias políticas.</li>
+      <li>Tus datos permanecen en el almacenamiento privado de la app mientras la uses y hasta que los edites, los limpies o desinstales Sintaxis G Music.</li>
+      <li>El manifiesto desactiva el respaldo automático en la nube de Google (<code>android:allowBackup="false"</code>) para que tu biblioteca, historial Pulse y tokens locales no se suban sin tu permiso.</li>
+      <li>Incluye un respaldo manual exportable en archivo <code>JSON</code> que tú controlas (favoritos, playlists, calificaciones, ajustes de EQ/DSP, preferencias visuales/Modularizador e historial Pulse). Si decides guardar o compartir ese archivo, pasa a estar bajo tu control directo.</li>
+      <li>Al desinstalar la app o pulsar <em>«Borrar datos»</em> en los ajustes de Android, toda la información almacenada localmente se elimina por completo. No existe copia en servidores de SINTAXIS G.</li>
+      <li>Si activaste scrobbling, desactivarlo detiene de inmediato cualquier envío futuro; el historial ya enviado a Last.fm o ListenBrainz queda sujeto a la política de esa plataforma.</li>
     </ul>
   </div>
 </section>
 
 <section class="proj-block" id="derechos">
   <div class="wrap">
-    <p class="section-label">Tus derechos</p>
-    <h2>Acceder, corregir, borrar y oponerte</h2>
-    <p>Podés acceder, rectificar, cancelar u oponerte al tratamiento de tus datos personales (derechos ARCO), y retirar tu consentimiento cuando quieras. Dentro de la app podés ver, editar y borrar todo lo que guardaste, y apagar cualquier función opcional de red en cualquier momento.</p>
-    <p>Si querés ejercer un derecho o tenés una duda, escribí a <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>. Como Sintaxis G no tiene copia de tus datos, lo que podemos hacer es orientarte y atender cualquier mensaje que nos hayas enviado por correo. También podés acudir a la autoridad de protección de datos personales de tu país.</p>
+    <p class="section-label">07 · Tus derechos</p>
+    <h2>Acceder, corregir, borrar y oponerte (Derechos ARCO)</h2>
+    <p>Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, cancelación y oposición (derechos ARCO), así como retirar tu consentimiento. Dentro de la propia app puedes consultar, exportar, editar o eliminar toda tu información y mantener apagadas todas las funciones de red opcionales.</p>
+    <p>Para cualquier consulta o solicitud, escribe a <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>. También puedes acudir a la autoridad de protección de datos personales correspondiente a tu país.</p>
   </div>
 </section>
 
 <section class="proj-block" id="sitio">
   <div class="wrap">
-    <p class="section-label">Este sitio web</p>
-    <h2>Qué pasa cuando visitás sintaxisg.com</h2>
+    <p class="section-label">08 · Este sitio web</p>
+    <h2>Qué ocurre cuando visitas <code>sintaxisg.com</code></h2>
     <ul class="legal-list">
-      <li>El sitio no usa analítica ni cookies de seguimiento.</li>
-      <li>Guarda en tu navegador (almacenamiento local) cosas que solo vos ves: el tema claro u oscuro que elijas y los artículos que ya leíste.</li>
-      <li>Carga tipografías de Google Fonts, por lo que Google ve tu IP al abrir el sitio.</li>
+      <li>Este sitio web no utiliza Google Analytics, píxeles de seguimiento ni cookies publicitarias.</li>
+      <li>Guarda en el <code>localStorage</code> de tu navegador únicamente preferencias locales de interfaz (como el modo lectura o artículos visitados).</li>
+      <li>El <em>Estudio Sinestesia</em> interactivo en la página de Sintaxis G Music ejecuta los shaders WebGL y el pulso opcional WebAudio 100 % en el navegador y la GPU de tu propio equipo, sin enviar audio ni telemetría a ningún servidor.</li>
+      <li>Carga tipografías desde Google Fonts, por lo que los servidores de Google ven tu dirección IP al solicitar las fuentes.</li>
     </ul>
   </div>
 </section>
 
-<section class="proj-block" id="cambios">
+<section class="proj-block proj-block-closing" id="cambios">
   <div class="wrap">
-    <p class="section-label">Cambios a esta política</p>
-    <h2>Cómo te enterás si cambia</h2>
-    <p>Esta es la versión inicial, del <strong class="k-strong">1 de diciembre de 2026</strong>. Si cambia algo que afecte tus datos, como agregar una conexión nueva o un servicio, se actualizará esta página con la nueva fecha antes de que el cambio llegue a la app.</p>
+    <p class="section-label">09 · Historial de cambios</p>
+    <h2>Cómo te enteras si cambia esta política</h2>
+    <ul class="legal-list">
+      <li><strong class="k-strong">2 de diciembre de 2026 (v7.8 / v7.9):</strong> auditoría completa contra el código fuente y el manifiesto; se añaden las consultas bajo demanda de carátulas HD (<code>itunes.apple.com</code> / <code>api.deezer.com</code>), el procesamiento 100 % offline de Real-ESRGAN 4×, la caché GPU local (<code>*.glbin</code>), preferencias de <em>Sinestesia</em> y Modularizador Visual, huellas TLS TOFU de Sintaxis Cast y el detalle exacto de permisos del <code>AndroidManifest.xml</code>.</li>
+      <li><strong class="k-strong">1 de diciembre de 2026:</strong> versión inicial publicada para distribución Android / HUAWEI AppGallery.</li>
+    </ul>
+    <p>Si una actualización futura agrega alguna nueva conexión de red o modifica el tratamiento de datos, actualizaremos esta página con la nueva fecha antes de publicar la versión correspondiente.</p>
+    <div class="sgmp-actions">
+      <a class="sgmp-btn" href="sintaxis-g-music.html">← Volver a Sintaxis G Music</a>
+      <a class="sgmp-btn" href="../index.html">Ecosistema SINTAXIS G</a>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap">SINTAXIS G — SOBERANIA EN CADA CICLO DE RELOJ.</div>
+  <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — Soberanía en cada ciclo de reloj.</span></div>
 </footer>
 
 <script src="../js/main.js"></script>
