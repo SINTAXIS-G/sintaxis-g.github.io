@@ -282,14 +282,14 @@
           </tr>
           <tr>
             <td><strong>Last.fm / ListenBrainz</strong><br><code>ws.audioscrobbler.com</code> · <code>api.listenbrainz.org</code> (o tu servidor <code>https://</code>)</td>
-            <td>Pista, artista, álbum, marca de tiempo y tu clave de sesión / token personal.</td>
-            <td><strong>Apagado por defecto.</strong> Solo si activas voluntariamente el scrobbling con tu propia cuenta.</td>
+            <td>Pista, artista, álbum, marca de tiempo y tu clave de sesión / token personal (guardados solo en tu teléfono; jamás tu contraseña).</td>
+            <td><strong>Apagado por defecto.</strong> Solo si activas voluntariamente el scrobbling con tu propia cuenta; puedes revocar y desconectar el token en cualquier momento desde la app.</td>
             <td><span class="sgmp-tag">HTTPS opcional</span></td>
           </tr>
           <tr>
             <td><strong>Dispositivo Cast en tu Wi-Fi</strong><br>Red privada LAN (<code>RFC 1918</code>)</td>
-            <td>Flujo de audio y carátula de la pista actual desde un servidor HTTP efímero en tu propio teléfono protegido por token de sesión aleatorio, más canal de control TLS con verificación TOFU.</td>
-            <td>Solo mientras transmites activamente con <em>Sintaxis Cast</em>. Nunca sale a Internet ni pasa por servidores de Google.</td>
+            <td>Flujo de audio y carátula desde un servidor HTTP efímero que <strong>solo escucha en tu interfaz IPv4 privada LAN</strong> (se apaga al desconectar), rechaza cualquier IP externa antes de leer HTTP y exige un token aleatorio de 96 bits verificado en tiempo constante, más control TLS con pinning TOFU.</td>
+            <td>Solo mientras transmites activamente con <em>Sintaxis Cast</em>. Nunca escucha en Internet ni pasa por servidores de Google.</td>
             <td><span class="sgmp-tag local">Solo Wi-Fi LAN</span></td>
           </tr>
           <tr>
@@ -362,6 +362,8 @@
     <h2>Qué ocurre cuando visitas <code>sintaxisg.com</code></h2>
     <ul class="legal-list">
       <li>Este sitio web no utiliza Google Analytics, píxeles de seguimiento ni cookies publicitarias.</li>
+      <li><strong class="k-strong">Alojamiento e infraestructura (GitHub Pages):</strong> <code>sintaxisg.com</code> es un sitio estático servido mediante GitHub Pages. Por operación normal de infraestructura y seguridad, GitHub puede registrar temporalmente metadatos técnicos estándar de acceso HTTP (tu dirección IP, fecha/hora, ruta solicitada y agente de navegador) conforme a la declaración de privacidad de GitHub; SINTAXIS G no tiene acceso a logs individuales ni correlaciona visitantes.</li>
+      <li><strong class="k-strong">Descarga de la app o modelos:</strong> cuando descargas el APK desde HUAWEI AppGallery o un modelo IA desde GitHub Releases, esa transferencia queda sujeta únicamente a los registros técnicos estándar de la plataforma correspondiente.</li>
       <li>Guarda en el <code>localStorage</code> de tu navegador únicamente preferencias locales de interfaz (como el modo lectura o artículos visitados).</li>
       <li>El <em>Estudio Sinestesia</em> interactivo en la página de Sintaxis G Music ejecuta los shaders WebGL y el pulso opcional WebAudio 100 % en el navegador y la GPU de tu propio equipo, sin enviar audio ni telemetría a ningún servidor.</li>
       <li>Carga tipografías desde Google Fonts, por lo que los servidores de Google ven tu dirección IP al solicitar las fuentes.</li>
@@ -374,7 +376,7 @@
     <p class="section-label">09 · Historial de cambios</p>
     <h2>Cómo te enteras si cambia esta política</h2>
     <ul class="legal-list">
-      <li><strong class="k-strong">2 de diciembre de 2026 (v7.8 / v7.9):</strong> auditoría completa contra el código fuente y el manifiesto; se añaden las consultas bajo demanda de carátulas HD (<code>itunes.apple.com</code> / <code>api.deezer.com</code>), el procesamiento 100 % offline de Real-ESRGAN 4×, la caché GPU local (<code>*.glbin</code>), preferencias de <em>Sinestesia</em> y Modularizador Visual, huellas TLS TOFU de Sintaxis Cast y el detalle exacto de permisos del <code>AndroidManifest.xml</code>.</li>
+      <li><strong class="k-strong">2 de diciembre de 2026 (v7.8 / v7.9):</strong> auditoría completa contra el código fuente y el manifiesto; se añaden las consultas bajo demanda de carátulas HD (<code>itunes.apple.com</code> / <code>api.deezer.com</code>), el procesamiento 100 % offline de Real-ESRGAN 4×, la caché GPU local (<code>*.glbin</code>), preferencias de <em>Sinestesia</em> y Modularizador Visual, blindaje LAN exclusivo del servidor HTTP de Sintaxis Cast (bind a interfaz privada <code>RFC 1918</code>, filtro de IP en <code>accept()</code>, token de 96 bits en tiempo constante y huellas TLS TOFU), revocación de scrobbling, transparencia de logs de hosting (GitHub Pages / AppGallery) y detalle exacto de permisos del <code>AndroidManifest.xml</code>.</li>
       <li><strong class="k-strong">1 de diciembre de 2026:</strong> versión inicial publicada para distribución Android / HUAWEI AppGallery.</li>
     </ul>
     <p>Si una actualización futura agrega alguna nueva conexión de red o modifica el tratamiento de datos, actualizaremos esta página con la nueva fecha antes de publicar la versión correspondiente.</p>
