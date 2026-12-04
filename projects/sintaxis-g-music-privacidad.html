@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de privacidad de Sintaxis G Music | SINTAXIS G</title>
-<meta name="description" content="Qué datos guarda Sintaxis G Music en tu teléfono, qué permisos reales pide y qué servicios externos ven algo solo cuando tú activas una función opcional. Sin cuentas, sin servidor propio, sin analítica ni Google Play Services.">
+<meta name="description" content="Qué datos guarda Sintaxis G Music en tu teléfono Android y en tu computadora (Windows, macOS, Linux), qué permisos reales pide y qué servicios externos ven algo solo cuando tú activas una función opcional. Sin cuentas, sin servidor propio, sin analítica ni Google Play Services.">
 <meta name="author" content="Gabriel Adolfo Merino Hernández — SINTAXIS G">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
@@ -14,7 +14,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Política de privacidad de Sintaxis G Music — SINTAXIS G">
-<meta property="og:description" content="Transparencia total auditada contra el código fuente: todo se queda en tu teléfono, cero cuentas propias, cero rastreo y cero Google Play Services.">
+<meta property="og:description" content="Transparencia total auditada contra el código fuente (Android + Escritorio): arquitectura local-first, cero cuentas propias, cero analítica y cero Google Play Services.">
 <meta property="og:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
 <meta property="og:url" content="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
 <meta property="og:site_name" content="SINTAXIS G">
@@ -176,8 +176,8 @@
         <nav class="toc-menu" id="toc-menu" aria-label="Índice de la página">
           <a href="#resumen">1. En corto</a>
           <a href="#responsable">2. Responsable</a>
-          <a href="#datos">3. Qué guarda la app</a>
-          <a href="#salidas">4. Lo que sale del teléfono</a>
+          <a href="#datos">3. Qué guarda (Android y PC)</a>
+          <a href="#salidas">4. Conexiones opcionales</a>
           <a href="#permisos">5. Permisos reales</a>
           <a href="#conservacion">6. Conservación y respaldo</a>
           <a href="#derechos">7. Tus derechos (ARCO)</a>
@@ -209,12 +209,12 @@
 <section class="proj-block" id="resumen">
   <div class="wrap">
     <p class="section-label">01 · En corto</p>
-    <h2>Tu biblioteca, tu IA y tus hábitos viven en tu teléfono</h2>
+    <h2>Tu biblioteca, tu IA y tus hábitos viven en tus propios equipos</h2>
     <div class="note-box note-box-flush note-box-thick">
-      <div class="name">Lo esencial</div>
-      <p class="k-mb-sm">Sintaxis G Music no tiene cuentas propias, ni servidor propio, ni anuncios, ni telemetría, ni analítica, ni reportes automáticos de fallos (sin Firebase ni Crashlytics). Tampoco incluye Google Play Services ni el SDK propietario de Google Cast.</p>
-      <p class="k-mb-sm">Tu biblioteca musical, tus playlists, tus ajustes de DSP/EQ, tus configuraciones visuales (estilos, shaders HDR y Modularizador Visual), el escalado de carátulas Real-ESRGAN 4× y tu historial de Sintaxis G Pulse se procesan y guardan exclusivamente en tu teléfono.</p>
-      <p>La app funciona al 100 % sin conexión para reproducir tu música. La red se utiliza únicamente bajo demanda, para funciones puntuales y opcionales que tú decides disparar (buscar una letra, buscar una portada HD, descargar un modelo de Stems IA, activar scrobbling opcional o enviar audio a un dispositivo Cast dentro de tu propia red Wi-Fi). Todo está enumerado sin excepciones en <a href="#salidas">Lo que sale del teléfono</a>.</p>
+      <div class="name">Lo esencial (Android + Escritorio)</div>
+      <p class="k-mb-sm">Sintaxis G Music sigue una arquitectura <strong>local-first</strong>: no tiene cuentas propias, ni servidor propio, ni anuncios, ni telemetría, ni analítica, ni reportes automáticos de fallos (sin Firebase ni Crashlytics). En Android tampoco incluye Google Play Services ni el SDK propietario de Google Cast.</p>
+      <p class="k-mb-sm">Tu biblioteca musical, tus playlists, tus ajustes de DSP/EQ, tus configuraciones visuales (estilos, shaders HDR y Modularizador Visual), el procesamiento de IA local (Stems UVR5 y Real-ESRGAN 4×) y tu historial de Sintaxis G Pulse se procesan y guardan exclusivamente en tu teléfono Android o en tu propia computadora (Windows, macOS o Linux).</p>
+      <p>Tanto la app móvil como la de escritorio reproducen tu música al 100 % sin conexión. La red se utiliza únicamente bajo demanda, para funciones puntuales y opcionales que tú decides disparar (buscar una letra, descargar una portada HD, descargar un modelo ONNX de Stems IA, activar scrobbling opcional, vincular tu celular con tu PC vía Sintaxis Connect o transmitir a una bocina Cast dentro de tu propia red Wi-Fi). Todo está enumerado sin excepciones en <a href="#salidas">Conexiones opcionales</a>.</p>
     </div>
   </div>
 </section>
@@ -231,28 +231,38 @@
 
 <section class="proj-block" id="datos">
   <div class="wrap">
-    <p class="section-label">03 · Qué guarda la app</p>
-    <h2>Todo se almacena localmente en tu dispositivo</h2>
-    <p class="lede">Sintaxis G Music solo guarda en el almacenamiento privado de la app lo necesario para funcionar con rapidez y recordar tus preferencias:</p>
+    <p class="section-label">03 · Qué guarda cada app</p>
+    <h2>Todo se almacena localmente en tu teléfono o en tu PC</h2>
+    <p class="lede">Tanto Android como la app de Escritorio guardan en almacenamiento local únicamente lo necesario para funcionar con rapidez y recordar tus preferencias:</p>
+
+    <h3 style="margin-top:1.2rem;font-size:1rem;color:#f8fafc;">A · Almacenamiento exclusivo en Android</h3>
     <ul class="legal-list">
       <li><strong class="k-strong">Índice de biblioteca local:</strong> metadatos leídos de tus propios archivos de audio (título, artista, álbum, duración, formato, ruta) en un snapshot local para arrancar en milisegundos.</li>
       <li><strong class="k-strong">Favoritos, calificaciones, marcadores, cola y playlists</strong> creados por ti dentro de la app.</li>
       <li><strong class="k-strong">Ajustes de audio y DSP:</strong> perfiles del ecualizador paramétrico de 10 bandas (incluyendo memoria por dispositivo de salida), perfiles AutoEQ (catálogo de 54 perfiles 100 % offline), crossfeed, ReplayGain, Convolver FIR (<code>.wav</code> locales), crossfade y posición de faders de la Consola SSL-4000.</li>
       <li><strong class="k-strong">Preferencias visuales y caché GPU:</strong> estilo activo (los 14 estilos incluido <em>Sinestesia</em>), shader HDR seleccionado, perillas del Modularizador Visual y una caché local acotada de programas GLSL compilados (<code>*.glbin</code>, máximo 24 archivos en la caché interna de la app) para acelerar el arranque gráfico sin recomponer shaders.</li>
-      <li><strong class="k-strong">Historial de Sintaxis G Pulse:</strong> registro local de qué pistas escuchaste, cuándo y cuánto tiempo, usado para generar tu resumen mensual, calendario musical, Music DNA y Smart Mixes — guardado en un archivo privado y recortado automáticamente a los últimos 6,000 eventos.</li>
-      <li><strong class="k-strong">Modelos y archivos de IA on-device:</strong> el modelo Real-ESRGAN 4× de mejora de carátulas viene embebido en el APK y corre 100 % offline; los modelos opcionales de separación de Stems UVR5 que decidas descargar y los WAV exportados se guardan únicamente en tu teléfono.</li>
-      <li><strong class="k-strong">Caché de carátulas y letras</strong> extraídas de tus archivos o guardadas después de que solicites una búsqueda manual.</li>
-      <li><strong class="k-strong">Huellas TLS TOFU de Sintaxis Cast:</strong> al conectarte a una bocina o TV compatible en tu Wi-Fi local, la app recuerda localmente la huella criptográfica del certificado del dispositivo (Trust-On-First-Use) para prevenir suplantaciones en tu red local.</li>
-      <li><strong class="k-strong">Credenciales de scrobbling (solo si lo activas):</strong> la clave de sesión de Last.fm (nunca tu contraseña) o el token personal de ListenBrainz, junto con la cola offline local de envíos pendientes.</li>
+      <li><strong class="k-strong">Historial de Sintaxis G Pulse:</strong> registro local de qué pistas escuchaste, cuándo y cuánto tiempo, guardado en un archivo privado y recortado automáticamente a los últimos 6,000 eventos.</li>
+      <li><strong class="k-strong">Modelos y archivos de IA on-device:</strong> el modelo Real-ESRGAN 4× de mejora de carátulas viene embebido en el APK y corre 100 % offline; los modelos opcionales UVR5 de separación de Stems y los WAV exportados se guardan únicamente en tu teléfono.</li>
+      <li><strong class="k-strong">Caché de carátulas, letras y huellas TLS TOFU:</strong> carátulas/letras locales y huellas criptográficas de dispositivos Cast o PCs autorizadas vía Sintaxis Connect.</li>
+      <li><strong class="k-strong">Credenciales de scrobbling (solo si lo activas):</strong> clave de sesión de Last.fm (nunca tu contraseña) o token personal de ListenBrainz, junto con la cola offline local de envíos pendientes.</li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">B · Almacenamiento exclusivo en Escritorio (Windows, macOS y Linux)</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Carpeta de configuración local:</strong> en Linux (<code>~/.config/sintaxis-connect/</code>), Windows (<code>%APPDATA%\sintaxis-connect\</code>) y macOS (<code>~/Library/Application Support/sintaxis-connect/</code>), la app guarda <code>config.json</code> (carpetas de música, nombre del equipo y dispositivos emparejados con hashes SHA-256 de sus tokens), <code>user_data.json</code> (favoritos, playlists, recientes y offsets de letras), <code>pulse_history.json</code> (mismo formato compatible con Android, acotado a 6,000 eventos) y <code>eq_config.json</code> (tu curva de ecualización y BS2B).</li>
+      <li><strong class="k-strong">Certificado TLS 1.3 propio:</strong> generado localmente una sola vez para cifrar Sintaxis Connect en tu red LAN. Nunca se comparte fuera de tu red local.</li>
+      <li><strong class="k-strong">Cachés de Doctor, letras e IA local:</strong> subcarpetas locales para letras (<code>lyrics_cache/</code>), portadas oficiales 1000×1000 (<code>official_art/</code>), carátulas restauradas 4× (<code>ai_artwork/</code>), modelos ONNX descargados bajo demanda (<code>ai_models/</code>) y stems separados (<code>ai_stems/</code>) que puedes eliminar en 1 clic desde Estudio IA.</li>
+      <li><strong class="k-strong">Archivos temporales de procesamiento IA y Cast:</strong> al recibir audio en modo altavoz, separar stems o adaptar un archivo a WAV PCM para Google Cast, los temporales se crean en la carpeta temporal del sistema operativo (<code>/tmp</code> o equivalente), se reemplazan al cambiar de pista y jamás salen de tu red local.</li>
+      <li><strong class="k-strong">Edición de etiquetas (Doctor):</strong> solo modifica metadatos o portadas dentro de tus propios archivos MP3/FLAC/M4A cuando tú lo ejecutas explícitamente.</li>
     </ul>
   </div>
 </section>
 
 <section class="proj-block" id="salidas">
   <div class="wrap">
-    <p class="section-label">04 · Lo que sale del teléfono</p>
+    <p class="section-label">04 · Conexiones opcionales (Android y Escritorio)</p>
     <h2>Lista exhaustiva de conexiones de red auditada en el código</h2>
-    <p class="lede">Esta es la lista completa de destinos a los que la app puede conectarse. Ninguno se dispara en segundo plano sin tu acción, y todo tráfico hacia Internet exige <code>HTTPS</code> estricto (<code>usesCleartextTraffic="false"</code>).</p>
+    <p class="lede">Esta es la lista completa de destinos a los que Android o Escritorio pueden conectarse. Ninguno se dispara hacia Internet en segundo plano sin tu acción, y todo tráfico externo exige <code>HTTPS</code> estricto (en Android, <code>usesCleartextTraffic="false"</code>).</p>
 
     <div class="sgmp-table-wrap">
       <table class="sgmp-table">
@@ -314,7 +324,7 @@
     <div class="pillars">
       <div class="pillar">
         <div class="name">Real-ESRGAN 4× y Stems IA: tu audio no se sube</div>
-        <p>El modelo Real-ESRGAN 4× de carátulas ya viene dentro del APK y corre 100 % local. Los modelos UVR5 de separación de Stems se descargan una sola vez desde GitHub Releases (verificados por SHA-256) y procesan tus archivos exclusivamente en tu teléfono.</p>
+        <p>El modelo Real-ESRGAN 4× de carátulas corre 100 % local tanto en Android como en PC. Los modelos UVR5 de separación de Stems se descargan una sola vez desde GitHub Releases (verificados por SHA-256) y procesan tus archivos exclusivamente en tu teléfono o en tu propia computadora vía LAN privada.</p>
       </div>
       <div class="pillar">
         <div class="name">AutoEQ y Convolver FIR: 100 % offline</div>
@@ -345,13 +355,13 @@
 <section class="proj-block" id="conservacion">
   <div class="wrap">
     <p class="section-label">06 · Conservación y respaldo</p>
-    <h2>Se conserva en tu teléfono hasta que tú lo borres</h2>
+    <h2>Se conserva en tus dispositivos hasta que tú lo borres</h2>
     <ul class="legal-list">
-      <li>Tus datos permanecen en el almacenamiento privado de la app mientras la uses y hasta que los edites, los limpies o desinstales Sintaxis G Music.</li>
-      <li>El manifiesto desactiva el respaldo automático en la nube de Google (<code>android:allowBackup="false"</code>) para que tu biblioteca, historial Pulse y tokens locales no se suban sin tu permiso.</li>
-      <li>Incluye un respaldo manual exportable en archivo <code>JSON</code> que tú controlas (favoritos, playlists, calificaciones, ajustes de EQ/DSP, preferencias visuales/Modularizador e historial Pulse). Si decides guardar o compartir ese archivo, pasa a estar bajo tu control directo.</li>
-      <li>Al desinstalar la app o pulsar <em>«Borrar datos»</em> en los ajustes de Android, toda la información almacenada localmente se elimina por completo. No existe copia en servidores de SINTAXIS G.</li>
-      <li>Si activaste scrobbling, desactivarlo detiene de inmediato cualquier envío futuro; el historial ya enviado a Last.fm o ListenBrainz queda sujeto a la política de esa plataforma.</li>
+      <li>Tus datos permanecen en el almacenamiento local de tu teléfono o en la carpeta de configuración de tu PC mientras uses la app y hasta que los edites, los limpies o la desinstales.</li>
+      <li>En Android, el manifiesto desactiva el respaldo automático en la nube de Google (<code>android:allowBackup="false"</code>) para que tu biblioteca, historial Pulse y tokens locales no se suban sin tu permiso.</li>
+      <li>Tanto Android como Escritorio incluyen respaldo manual exportable en archivo <code>JSON</code> que tú controlas (favoritos, playlists, calificaciones, ajustes de EQ/DSP, preferencias visuales e historial Pulse). Si decides guardar o compartir ese archivo, pasa a estar bajo tu control directo.</li>
+      <li>Al desinstalar la app en Android (o pulsar <em>«Borrar datos»</em>) o al eliminar la carpeta local <code>sintaxis-connect</code> en tu PC, toda la información almacenada localmente se borra por completo. No existe copia en servidores de SINTAXIS G.</li>
+      <li>Si activaste scrobbling en Android, desactivarlo detiene de inmediato cualquier envío futuro; el historial ya enviado a Last.fm o ListenBrainz queda sujeto a la política de esa plataforma.</li>
     </ul>
   </div>
 </section>

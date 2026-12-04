@@ -888,12 +888,69 @@
   }
   .sgm-install-note li { margin-bottom: 0.25rem; }
 
+  .sgm-desk-head {
+    margin-top: 2.2rem;
+    margin-bottom: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .sgm-desk-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #f8fafc;
+  }
+  .sgm-desk-note {
+    margin: 0 0 1.15rem;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .sgm-desk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    align-items: stretch;
+  }
+  .sgm-platform-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .sgm-platform-item {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--sgm-border);
+    border-radius: 12px;
+    padding: 0.65rem 0.8rem;
+  }
+  .sgm-platform-item strong {
+    display: block;
+    color: #f8fafc;
+    font-size: 0.82rem;
+    margin-bottom: 0.15rem;
+  }
+  .sgm-platform-item span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--accent);
+  }
+  .sgm-platform-item small {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-top: 0.15rem;
+  }
+
   /* ---- Responsive ---- */
   @media (max-width: 980px) {
     .sgm-hero-grid, .sgm-studio-shell, .sgm-bench-bars {
       grid-template-columns: 1fr;
     }
-    .sgm-human-grid {
+    .sgm-human-grid, .sgm-platform-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sgm-dsp-chain {
@@ -904,8 +961,11 @@
     }
     .sgm-canvas-stage, #sgm-studio-canvas { min-height: 360px; }
   }
+  @media (max-width: 720px) {
+    .sgm-desk-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 560px) {
-    .sgm-stat-grid, .sgm-sliders-grid, .sgm-human-grid { grid-template-columns: 1fr; }
+    .sgm-stat-grid, .sgm-sliders-grid, .sgm-human-grid, .sgm-platform-strip { grid-template-columns: 1fr; }
     .sgm-preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sgm-shots-grid { grid-template-columns: 1fr; }
     .sgm-shot-card.is-wide { grid-column: span 1; }
@@ -988,14 +1048,14 @@
         <div class="sgm-brand-row">
           <img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="Logotipo de Sintaxis G Music" class="sgm-logo" width="512" height="512">
           <div>
-            <p class="sgm-eyebrow">SYS-08 // ANDROID · WINDOWS · MACOS · LINUX // 100 % OFFLINE</p>
+            <p class="sgm-eyebrow">SYS-08 // ANDROID · WINDOWS x64 · MACOS (APPLE SILICON) · LINUX x64 // LOCAL-FIRST</p>
             <h1>Sintaxis G Music</h1>
           </div>
         </div>
 
         <div class="sgm-lema">
           <p>«Tu música, en tu cel y tu computadora, sin anuncios ni suscripciones.»</p>
-          <span>100 % gratis · funciona sin internet · cero cuentas · cero rastreadores</span>
+          <span>Local-first · reproducción sin conexión · internet solo bajo demanda · sin analítica ni telemetría propia</span>
         </div>
 
         <p class="sgm-hero-desc">
@@ -1004,8 +1064,8 @@
 
         <div class="sgm-hud-ribbon" aria-label="Estado técnico del sistema">
           <span class="sgm-hud-pill"><span class="sgm-dot"></span>155 / 155 TESTS EN VERDE</span>
-          <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>60 FPS · 0 VSYNCS SALTADOS</span>
-          <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>ANDROID + WINDOWS · MAC · LINUX</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>0 / 117 VSYNCS SALTADOS (PRUEBA 60 FPS)</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>WIN x64 · MAC APPLE SILICON · LINUX x64</span>
           <span class="sgm-hud-pill">76.9 MB RAM · 0 ANUNCIOS</span>
         </div>
 
@@ -1045,7 +1105,7 @@
           </div>
           <div class="sgm-stat">
             <strong>0 <em>bytes GMS</em></strong>
-            <span>Sin Firebase, sin Cast SDK, sin rastreadores</span>
+            <span>Sin Firebase, sin Cast SDK, sin analítica propia</span>
           </div>
         </div>
         <div class="sgm-spec-foot">
@@ -1551,7 +1611,7 @@
             <td>3.33% jank · p99 = 57 ms</td>
           </tr>
           <tr>
-            <td><strong>CPU en reposo / Jobs del SO</strong></td>
+            <td><strong>CPU en reposo (60 s sin reproducir · picos de tareas en 2.º plano)</strong></td>
             <td class="sgm-win">0.0% / 5 jobs</td>
             <td>pico 57.1% / 48 jobs</td>
             <td>pico 46.4% / 117 jobs</td>
@@ -1563,8 +1623,8 @@
             <td>80 MiB / 158 / 658</td>
           </tr>
           <tr>
-            <td><strong>Reproductor 60 FPS en vivo</strong></td>
-            <td class="sgm-win" colspan="3">0 / 117 VSyncs saltados · ΔPresent p50 = 16.62 ms · 0 underruns en AudioOut_D</td>
+            <td><strong>Estabilidad en prueba medida (Realme RMX3760)</strong></td>
+            <td class="sgm-win" colspan="3">0 / 117 VSyncs saltados en la corrida medida · ΔPresent p50 = 16.62 ms · 0 underruns en AudioOut_D</td>
           </tr>
         </tbody>
       </table>
@@ -1595,6 +1655,88 @@
         <div class="name">Pasar música por Wi-Fi (QR + Envío en lote)</div>
         <p>Conecta en 1 toque (<em>Permitir</em> en PC o QR). Escucha en el cel tu biblioteca de PC, usa las bocinas de tu PC como altavoz inalámbrico, abre el puente Wi-Fi con QR/Enlace Mágico o manda canciones sueltas y lotes enteros directo de la PC al celular omitiendo repetidas.</p>
       </div>
+    </div>
+
+    <div class="sgm-desk-head">
+      <h3>Galería real · Sintaxis G Music Desktop</h3>
+      <span class="sgm-shot-pill">8 capturas reales · clic para ampliar</span>
+    </div>
+    <p class="sgm-desk-note">
+      Capturas reales tomadas directo sobre la app nativa en Linux x64 (sin mockups). Las vistas del nuevo <strong>Ecualizador Pro 10/15/31 bandas</strong>, <strong>Crossfeed BS2B</strong>, <strong>AutoEQ</strong> y la máscara <strong>Rack G-31</strong> ya están terminadas en la rama de desarrollo <code>v0.3.0</code>; los instaladores públicos de la sección de descarga corresponden actualmente a <code>v0.2.0</code> y recibirán estas mejoras en el siguiente release.
+    </p>
+
+    <div class="sgm-desk-grid">
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-rack-g31.webp" alt="Sintaxis G Music Desktop — Máscara PBR Rack G-31 de 31 bandas con analizador RTA y medidores IN/OUT" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill hdr">Próx. v0.3.0 · Rack G-31</span>
+          <strong>Máscara Rack G-31 (10 / 15 / 31 bandas 64-bit)</strong>
+          Chasis rack 19" en aluminio cepillado con faders LED sobre analizador RTA a 60 FPS, modo <em>Draw</em>, comparador A/B, Auto-Headroom y medidores estéreo IN/OUT.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-vinilo.webp" alt="Sintaxis G Music Desktop — Cabina Vinilo SL-1200 MK7 con dock inmersivo y Cast activo" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill hdr">Cabina Hi-Fi · Cast v2</span>
+          <strong>Vinilo SL-1200 MK7 + Dock Inmersivo Pro</strong>
+          Tornamesa fotorrealista con color dinámico de portada, dock de vidrio ahumado con volumen, cola, EQ rápido y transmisión activa a bocinas Google Cast.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-sinestesia.webp" alt="Sintaxis G Music Desktop — Estudio Sinestesia WebGL HDR Horizonte Synth y Modularizador Visual" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill hdr">Sinestesia HDR · 12 Shaders</span>
+          <strong>Estudio Sinestesia + Modularizador Visual</strong>
+          Los mismos 12 shaders GLSL HDR de Android en pantalla completa 16:9 con 4 presets (<em>Sutil</em> a <em>Supernova</em>) y ajuste de Bloom, Reactividad, Estelas y Velocidad.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-biblioteca.webp" alt="Sintaxis G Music Desktop — Biblioteca principal con portadas 1000x1000 y panel lateral de cola" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill">Biblioteca + Cola</span>
+          <strong>Biblioteca Obsidiana + Carrusel Reciente</strong>
+          Navegación instantánea por canciones, álbumes, artistas, carpetas y listas con portadas oficiales HD, cola lateral sincronizada y envío en lote al celular.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-dsp.webp" alt="Sintaxis G Music Desktop — Pestaña Audio DSP con gráfica de frecuencia H(f) y 31 bandas ISO" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill">Próx. v0.3.0 · Audio DSP</span>
+          <strong>Audio DSP · Interruptor 10 / 15 / 31 bandas + AutoEQ</strong>
+          Motor Biquad <code>f64</code> en Rust con curva interactiva <code>H(f)</code>, espectro FFT en vivo, importador AutoEQ <code>.txt</code>, Crossfeed BS2B y Mesa SSL superpuesta.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-ia.webp" alt="Sintaxis G Music Desktop — Estudio IA con separación de Stems UVR5 MDX-Net y Real-ESRGAN 4x" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill ai">Estudio IA · ONNX Local</span>
+          <strong>Stems IA (UVR5) + Portadas 4× HD + PC Offload</strong>
+          Separación vocal/instrumental en 6 hilos locales de escritorio y escalado Real-ESRGAN 4× que acelera también a tu teléfono conectado por Wi-Fi.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-doctor.webp" alt="Sintaxis G Music Desktop — Doctor de Biblioteca con salud 100% y portadas oficiales 1000x1000" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill ai">Doctor · Salud 100%</span>
+          <strong>Doctor de Biblioteca + Auto-Investigador</strong>
+          Portadas originales 1000×1000, limpieza y autocorrección binaria de etiquetas, auditoría de duplicados SHA-256 y respaldo integral en 1 archivo JSON.
+        </figcaption>
+      </figure>
+
+      <figure class="sgm-shot-card">
+        <img src="../assets/img/sintaxis-g-music-desktop-pulse.webp" alt="Sintaxis G Music Desktop — Sintaxis G Pulse 2.0 con podio Top 5 y calendario musical" loading="lazy" width="1280" height="671">
+        <figcaption>
+          <span class="sgm-shot-pill">Pulse 2.0 · Offline</span>
+          <strong>Sintaxis G Pulse 2.0 en Escritorio</strong>
+          Podio de canciones y artistas, calendario interactivo diario, racha real y exportación de tarjetas PNG o historial JSON 100 % compatible con Android.
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1656,7 +1798,30 @@
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Política de privacidad</a>
     </div>
 
-    <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">App de Escritorio + Sintaxis Connect (v0.2.0):</strong> reproductor nativo para <strong>Windows, macOS (Apple Silicon M1–M4) y Linux</strong> con biblioteca compartida, Estudio IA (Stems + PC Offload), Pulse 2.0, Doctor de Biblioteca 1000×1000 y envío por Wi-Fi sin cables.</p>
+    <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">App de Escritorio + Sintaxis Connect (v0.2.0):</strong> reproductor nativo con biblioteca compartida, Estudio IA (Stems + PC Offload), Pulse 2.0, Doctor de Biblioteca 1000×1000 y envío por Wi-Fi sin cables.</p>
+
+    <div class="sgm-platform-strip" aria-label="Arquitecturas soportadas">
+      <div class="sgm-platform-item">
+        <strong>Android</strong>
+        <span>arm64-v8a · Android 8.0+</span>
+        <small>APK nativo (v7.8.0)</small>
+      </div>
+      <div class="sgm-platform-item">
+        <strong>Windows</strong>
+        <span>x64 (64-bit) · Win 10/11</span>
+        <small>Instalador .exe y .msi</small>
+      </div>
+      <div class="sgm-platform-item">
+        <strong>macOS</strong>
+        <span>Apple Silicon (M1–M4)</span>
+        <small>aarch64 .dmg · Mac Intel no soportada</small>
+      </div>
+      <div class="sgm-platform-item">
+        <strong>Linux</strong>
+        <span>x64 (amd64)</span>
+        <small>.deb (Ubuntu/Debian) y AppImage</small>
+      </div>
+    </div>
     <div class="sgm-cta-row">
       <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64-setup.exe">⬇ Windows (.exe · 11 MB)</a>
       <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg · 14.8 MB)</a>
