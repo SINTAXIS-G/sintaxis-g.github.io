@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sintaxis G Music 隐私政策 | SINTAXIS G</title>
+<meta name="description" content="Sintaxis G Music 在您的手机上存储哪些数据、声明了哪些真实权限,以及仅在您主动启用某项可选功能时才会联系的外部服务。无账号体系,无自建服务器,无数据分析,也不含 Google Play 服务。">
+<meta name="author" content="Gabriel Adolfo Merino Hernández — SINTAXIS G">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html">
+<link rel="alternate" hreflang="es-MX" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sintaxis G Music 隐私政策 — SINTAXIS G">
+<meta property="og:description" content="经源代码全面审计的完全透明声明:所有数据均保存在您的手机本地,无自建账号体系,无追踪,不含 Google Play 服务。">
+<meta property="og:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
+<meta property="og:url" content="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html">
+<meta property="og:site_name" content="SINTAXIS G">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SINTAXIS_G">
+
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/blueprint.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/project.css">
+<style>
+  /* Estilos encapsulados para la página de privacidad de Sintaxis G Music (versión zh-CN) */
+  body { font-family: "Noto Sans SC", var(--font-sans, sans-serif); }
+  .sgmp-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .sgmp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(14, 20, 34, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: #cbd5e1;
+  }
+  .sgmp-badge.ok {
+    border-color: rgba(52, 211, 153, 0.38);
+    color: #a7f3d0;
+  }
+  .sgmp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+  .sgmp-table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(12, 16, 26, 0.82);
+    margin: 1.25rem 0 1.5rem;
+  }
+  .sgmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-width: 600px;
+  }
+  .sgmp-table th, .sgmp-table td {
+    padding: 0.78rem 0.95rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    vertical-align: top;
+  }
+  .sgmp-table th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .sgmp-table tr:last-child td { border-bottom: 0; }
+  .sgmp-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    white-space: nowrap;
+  }
+  .sgmp-tag.local {
+    border-color: rgba(52, 211, 153, 0.36);
+    background: rgba(52, 211, 153, 0.1);
+    color: #6ee7b7;
+  }
+  .sgmp-tag.zero {
+    border-color: rgba(244, 114, 182, 0.36);
+    background: rgba(244, 114, 182, 0.1);
+    color: #f9a8d4;
+  }
+  .sgmp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .sgmp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1.05rem;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 23, 42, 0.7);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .sgmp-btn:hover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html#webpage",
+      "name": "Sintaxis G Music 隐私政策",
+      "url": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-04",
+      "about": { "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SINTAXIS G", "item": "https://sintaxisg.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Sintaxis G Music", "item": "https://sintaxisg.com/projects/sintaxis-g-music.html" },
+        { "@type": "ListItem", "position": 3, "name": "隐私政策", "item": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="scroll-progress"></div>
+
+<nav class="nav proj-nav">
+  <div class="wrap">
+    <a class="proj-back" href="sintaxis-g-music.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="" aria-hidden="true" style="height:1.75rem;width:1.75rem;border-radius:6px;display:block;" width="512" height="512"><span>← SINTAXIS G MUSIC</span></a>
+    <div class="mode-toggles">
+      <div class="toc-wrap">
+        <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">目录 ▾</button>
+        <nav class="toc-menu" id="toc-menu" aria-label="页面目录">
+          <a href="#resumen">1. 简要说明</a>
+          <a href="#responsable">2. 责任主体</a>
+          <a href="#datos">3. 应用保存的内容</a>
+          <a href="#salidas">4. 离开手机的数据</a>
+          <a href="#permisos">5. 真实权限</a>
+          <a href="#conservacion">6. 数据保留与备份</a>
+          <a href="#derechos">7. 您的权利</a>
+          <a href="#sitio">8. 本网站</a>
+          <a href="#cambios">9. 变更记录</a>
+        </nav>
+      </div>
+      <button type="button" class="mode-btn" id="focus-toggle">阅读模式</button>
+    </div>
+  </div>
+</nav>
+
+<header class="proj-hero">
+  <div class="wrap">
+    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID ARM64</p>
+    <h1>隐私政策</h1>
+    <p class="proj-kicker">最近更新:2026 年 12 月 2 日 · 已对照 v7.8 / v7.9 源代码审计</p>
+    <p class="tagline">本页说明 Sintaxis G Music 在您的设备上存储哪些数据、在清单文件中声明了哪些权限,以及仅在您主动启用某项可选功能时才会联系的外部服务。本文档为便于阅读而撰写,不存在任何隐藏条款。</p>
+    <div class="sgmp-hero-badges" aria-label="在 APK 中已核实的保证">
+      <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 字节 GOOGLE PLAY 服务</span>
+      <span class="sgmp-badge ok">0 自建服务器</span>
+      <span class="sgmp-badge">usesCleartextTraffic="false"</span>
+      <span class="sgmp-badge">allowBackup="false"</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="proj-block" id="resumen">
+  <div class="wrap">
+    <p class="section-label">01 · 简要说明</p>
+    <h2>您的音乐库、AI 功能与使用习惯都保存在您的手机上</h2>
+    <div class="note-box note-box-flush note-box-thick">
+      <div class="name">核心要点</div>
+      <p class="k-mb-sm">Sintaxis G Music 没有自建账号体系,没有自建服务器,没有广告,没有遥测数据收集,没有数据分析,也没有自动崩溃报告(不含 Firebase 或 Crashlytics)。应用同样不包含 Google Play 服务,也不包含 Google 专有的 Cast SDK。</p>
+      <p class="k-mb-sm">您的音乐库、播放列表、DSP/均衡器设置、视觉偏好设置(视觉风格、HDR 着色器与可视化调制器)、Real-ESRGAN 4× 封面高清处理以及 Sintaxis G Pulse 的收听记录,均仅在您的手机本地进行处理和保存。</p>
+      <p>应用在完全离线状态下即可正常播放您本地的音乐。网络连接仅在您主动触发某项具体的可选功能时才会被使用(例如查找歌词、搜索高清封面、下载 AI 人声分离模型、启用可选的 Scrobbling 听歌记录同步,或在您自己的 Wi-Fi 局域网内向 Cast 设备投送音频)。所有网络连接均在 <a href="#salidas">离开手机的数据</a> 一节中逐一列出,无一遗漏。</p>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="responsable">
+  <div class="wrap">
+    <p class="section-label">02 · 责任主体</p>
+    <h2>谁来负责,联系方式是什么</h2>
+    <p>本隐私政策及 Sintaxis G Music 开发工作的责任人是 <strong class="k-strong">Gabriel Adolfo Merino Hernández</strong>,SINTAXIS G 的创始人。</p>
+    <p>如对隐私事宜有任何疑问或请求,请直接联系:<a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>。</p>
+    <p>由于所有数据均保留在您的设备本地,您始终拥有直接控制权。SINTAXIS G 不保存任何可供我们读取、查询或代您删除的远程副本。</p>
+  </div>
+</section>
+
+<section class="proj-block" id="datos">
+  <div class="wrap">
+    <p class="section-label">03 · 应用保存的内容</p>
+    <h2>一切均保存在您设备的本地存储中</h2>
+    <p class="lede">Sintaxis G Music 仅在应用的私有存储空间中保存为了快速运行、记住您偏好所必需的数据:</p>
+    <ul class="legal-list">
+      <li><strong class="k-strong">本地音乐库索引:</strong>从您自己的音频文件中读取的元数据(标题、艺术家、专辑、时长、格式、路径),以本地快照形式保存,实现毫秒级启动。</li>
+      <li><strong class="k-strong">收藏、评分、书签、播放队列与播放列表:</strong>均由您在应用内创建。</li>
+      <li><strong class="k-strong">音频与 DSP 设置:</strong>10 段参数均衡器配置文件(包含按输出设备记忆的配置)、AutoEQ 配置文件(内置 54 个 100% 离线配置文件库)、双耳串扰、ReplayGain、FIR 卷积器(本地 <code>.wav</code> 脉冲响应文件)、交叉淡入淡出,以及 SSL-4000 调音台推子位置。</li>
+      <li><strong class="k-strong">视觉偏好与 GPU 缓存:</strong>当前使用的视觉风格(包括「共感视觉 Sinestesia」在内共 14 种风格)、所选 HDR 着色器、可视化调制器的参数旋钮,以及一个容量有限的本地已编译 GLSL 着色器程序缓存(<code>*.glbin</code>,应用内部缓存最多 24 个文件),用于加速图形启动而无需重新编译着色器。</li>
+      <li><strong class="k-strong">Sintaxis G Pulse 收听记录:</strong>本地记录您听过哪些歌曲、何时收听以及收听时长,用于生成月度总结、音乐日历、Music DNA 画像与智能歌单——保存在一个私有文件中,并自动裁剪为最近 6,000 条事件。</li>
+      <li><strong class="k-strong">设备端 AI 模型与文件:</strong>用于封面增强的 Real-ESRGAN 4× 模型已内置于 APK 中,100% 离线运行;您选择下载的可选 UVR5 人声分离模型以及导出的 WAV 文件仅保存在您的手机上。</li>
+      <li><strong class="k-strong">封面与歌词缓存:</strong>从您的文件中提取,或在您发起手动搜索后保存。</li>
+      <li><strong class="k-strong">Sintaxis Cast 的 TLS TOFU 指纹:</strong>当您连接到本地 Wi-Fi 网络中受支持的音箱或电视设备时,应用会在本地记住该设备证书的加密指纹(首次使用时信任,Trust-On-First-Use),以防止您本地网络中出现设备伪冒。</li>
+      <li><strong class="k-strong">Scrobbling 听歌记录同步凭证(仅在您启用该功能时):</strong>Last.fm 的会话密钥(绝不会保存您的密码)或 ListenBrainz 的个人令牌,以及本地离线的待发送队列。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proj-block" id="salidas">
+  <div class="wrap">
+    <p class="section-label">04 · 离开手机的数据</p>
+    <h2>经代码审计的完整网络连接清单</h2>
+    <p class="lede">以下是应用可能连接的全部目的地的完整清单。没有任何一项会在后台未经您操作而自动触发,且所有面向互联网的流量均强制要求 <code>HTTPS</code>(<code>usesCleartextTraffic="false"</code>)。</p>
+
+    <div class="sgmp-table-wrap">
+      <table class="sgmp-table">
+        <thead>
+          <tr>
+            <th>目的地</th>
+            <th>发送的内容</th>
+            <th>发生时机</th>
+            <th>方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>lrclib.net</strong><br><code>https://lrclib.net</code></td>
+            <td>歌曲的标题、艺术家、专辑与时长,以及您的网络 IP 地址。</td>
+            <td>仅当您在没有本地歌词的歌曲上点击「搜索歌词」时发生。结果会被永久保存在本地缓存中。</td>
+            <td><span class="sgmp-tag">按需 HTTPS</span></td>
+          </tr>
+          <tr>
+            <td><strong>iTunes Search / Deezer API</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code></td>
+            <td>搜索关键词(艺术家与标题/专辑)以及您的 IP 地址,用于下载官方封面图片。</td>
+            <td>仅当您手动点击「搜索高清封面」时发生。(随后的 Real-ESRGAN 4× 放大处理是 100% 离线完成的。)</td>
+            <td><span class="sgmp-tag">按需 HTTPS</span></td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
+            <td>请求所选 UVR5 模型的 ONNX 文件以及您的 IP 地址。</td>
+            <td>仅当您决定下载某个 AI 人声分离模型时发生。安装前会校验其 <strong>SHA-256</strong> 哈希值;音频分离过程 100% 在手机本地完成。</td>
+            <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
+          </tr>
+          <tr>
+            <td><strong>Last.fm / ListenBrainz</strong><br><code>ws.audioscrobbler.com</code> · <code>api.listenbrainz.org</code>(或您自建的 <code>https://</code> 服务器)</td>
+            <td>歌曲名、艺术家、专辑、时间戳,以及您的会话密钥/个人令牌(仅保存在您的手机上,绝不包含您的密码)。</td>
+            <td><strong>默认关闭。</strong>仅当您使用自己的账号主动启用 Scrobbling 功能时才会发生;您可随时在应用内撤销并断开该令牌。</td>
+            <td><span class="sgmp-tag">可选 HTTPS</span></td>
+          </tr>
+          <tr>
+            <td><strong>您 Wi-Fi 网络内的 Cast 设备</strong><br>私有局域网(<code>RFC 1918</code>)</td>
+            <td>来自一个临时 HTTP 服务器的音频流与封面数据,该服务器<strong>仅监听您的私有局域网 IPv4 接口</strong>(断开连接后即关闭),在读取 HTTP 请求前会拒绝任何外部 IP,并要求以恒定时间校验的 96 位随机令牌,同时采用 TLS TOFU 指纹锁定控制。</td>
+            <td>仅在您使用「Sintaxis Cast」主动投送音频期间发生。绝不监听互联网,也不经过 Google 的服务器。</td>
+            <td><span class="sgmp-tag local">仅限 Wi-Fi 局域网</span></td>
+          </tr>
+          <tr>
+            <td><strong>SINTAXIS G</strong></td>
+            <td><strong>无。</strong>不存在后端服务器、用户账号体系、遥测数据收集或错误采集器。</td>
+            <td>从不发生。</td>
+            <td><span class="sgmp-tag zero">0 字节</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Real-ESRGAN 4× 与 AI 人声分离:您的音频不会被上传</div>
+        <p>用于封面处理的 Real-ESRGAN 4× 模型已内置于 APK 中,100% 本地运行。用于人声分离的 UVR5 模型仅从 GitHub Releases 下载一次(经 SHA-256 校验),且仅在您的手机本地处理您的文件。</p>
+      </div>
+      <div class="pillar">
+        <div class="name">AutoEQ 与 FIR 卷积器:100% 离线</div>
+        <p>内置的 54 个 AutoEQ 配置文件、AutoEq/EqualizerAPO 的 <code>.txt</code> 文件导入器,以及 <code>.wav</code> 脉冲响应加载功能,均完全无需网络访问即可运行。</p>
+      </div>
+      <div class="pillar">
+        <div class="name">不含第三方 SDK 或追踪器</div>
+        <p>Sintaxis G Music 不会出售或共享您的数据,不包含广告网络,不包含 Google Play 服务、Firebase、Analytics,也不包含任何收集广告标识符的第三方 SDK。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="permisos">
+  <div class="wrap">
+    <p class="section-label">05 · 真实权限</p>
+    <h2><code>AndroidManifest.xml</code> 中声明的权限及其具体用途</h2>
+    <ul class="legal-list">
+      <li><strong class="k-strong"><code>READ_MEDIA_AUDIO</code>(Android 13 及以上)/ <code>READ_EXTERNAL_STORAGE</code>(Android 12 及以下):</strong>读取您存储中的本地音乐文件,并提取其标签与封面。</li>
+      <li><strong class="k-strong"><code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>、<code>WAKE_LOCK</code> 与 <code>POST_NOTIFICATIONS</code>:</strong>在息屏状态下保持后台播放稳定,并在通知栏中显示播放控制。</li>
+      <li><strong class="k-strong"><code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>、<code>CHANGE_NETWORK_STATE</code>、<code>ACCESS_WIFI_STATE</code> 与 <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong>仅用于上文所述的按需可选功能(歌词、高清封面、AI 人声分离模型下载、可选的 Scrobbling 功能,以及在您本地 Wi-Fi 网络内发现 Sintaxis Cast 设备的 mDNS 发现功能)。</li>
+      <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong>仅用于可选的「将歌曲设为铃声」功能,该功能会将您引导至 Android 官方设置界面,由您本人手动确认授权。</li>
+    </ul>
+    <p>本应用<strong class="k-strong">从不请求</strong>位置信息(GPS)、相机、麦克风、通讯录、电话或通话记录相关权限。</p>
+  </div>
+</section>
+
+<section class="proj-block" id="conservacion">
+  <div class="wrap">
+    <p class="section-label">06 · 数据保留与备份</p>
+    <h2>数据保留在您的手机上,直至您主动删除</h2>
+    <ul class="legal-list">
+      <li>只要您继续使用本应用,您的数据就会保留在应用的私有存储空间中,直至您编辑、清除该数据或卸载 Sintaxis G Music。</li>
+      <li>应用清单中已关闭 Google 的自动云端备份功能(<code>android:allowBackup="false"</code>),以确保您的音乐库、Pulse 收听记录及本地令牌不会在未经您同意的情况下被上传。</li>
+      <li>应用提供可导出的手动 <code>JSON</code> 备份文件,完全由您掌控(收藏、播放列表、评分、均衡器/DSP 设置、视觉偏好/可视化调制器参数及 Pulse 收听记录)。如果您选择保存或分享该文件,它将完全由您自行负责保管。</li>
+      <li>卸载应用或在 Android 设置中点击「清除数据」后,所有本地存储的信息将被彻底删除。SINTAXIS G 的服务器上不存在任何副本。</li>
+      <li>如果您启用了 Scrobbling 功能,关闭该功能会立即停止任何后续数据发送;已发送至 Last.fm 或 ListenBrainz 的历史记录则遵循该平台各自的政策。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proj-block" id="derechos">
+  <div class="wrap">
+    <p class="section-label">07 · 您的权利</p>
+    <h2>访问、更正、删除与拒绝处理您的个人信息</h2>
+    <p>您可以随时行使访问、更正、删除及拒绝处理(即 ARCO 权利)相关的权利,也可以随时撤回同意。在应用内,您可以查看、导出、编辑或删除您的全部信息,并随时关闭全部可选的网络功能。</p>
+    <p>如有任何咨询或请求,请致信 <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>。您也可以向您所在国家/地区相应的个人数据保护主管机关提出申诉。</p>
+  </div>
+</section>
+
+<section class="proj-block" id="sitio">
+  <div class="wrap">
+    <p class="section-label">08 · 本网站</p>
+    <h2>访问 <code>sintaxisg.com</code> 时会发生什么</h2>
+    <ul class="legal-list">
+      <li>本网站不使用 Google Analytics、追踪像素或广告类 Cookie。</li>
+      <li><strong class="k-strong">托管与基础设施(GitHub Pages):</strong><code>sintaxisg.com</code> 是通过 GitHub Pages 提供服务的静态网站。出于常规基础设施运维与安全需要,GitHub 可能会按照其隐私声明临时记录标准的 HTTP 访问技术元数据(您的 IP 地址、访问时间、请求路径及浏览器代理信息);SINTAXIS G 无法访问任何单独的访问日志,也不会对访问者进行关联分析。</li>
+      <li><strong class="k-strong">下载应用或模型:</strong>当您从 HUAWEI AppGallery 下载 APK,或从 GitHub Releases 下载 AI 模型时,该次传输仅受相应平台自身标准技术日志的约束。</li>
+      <li>仅在您浏览器的 <code>localStorage</code> 中保存本地界面偏好设置(例如阅读模式或已浏览文章)。</li>
+      <li>Sintaxis G Music 页面中的交互式「共感视觉工作室(Sinestesia)」功能,其 WebGL 着色器及可选的 WebAudio 节拍检测均 100% 在您自己设备的浏览器与 GPU 中运行,不会向任何服务器发送音频数据或遥测信息。</li>
+      <li>网站从 Google Fonts 加载字体,因此 Google 的服务器在请求字体时会看到您的 IP 地址。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proj-block proj-block-closing" id="cambios">
+  <div class="wrap">
+    <p class="section-label">09 · 变更记录</p>
+    <h2>本政策如有变更,您将如何获知</h2>
+    <ul class="legal-list">
+      <li><strong class="k-strong">2026 年 12 月 2 日(v7.8 / v7.9):</strong>对照源代码与清单文件完成全面审计;新增内容包括:按需查询高清封面(<code>itunes.apple.com</code> / <code>api.deezer.com</code>)、100% 离线的 Real-ESRGAN 4× 处理、本地 GPU 缓存(<code>*.glbin</code>)、「共感视觉 Sinestesia」与可视化调制器偏好设置、Sintaxis Cast HTTP 服务器的专属局域网防护(绑定至私有 <code>RFC 1918</code> 接口、在 <code>accept()</code> 阶段过滤 IP、96 位恒定时间校验令牌及 TLS TOFU 指纹)、Scrobbling 撤销功能、托管服务(GitHub Pages / AppGallery)日志透明度说明,以及 <code>AndroidManifest.xml</code> 中各项权限的精确用途说明。</li>
+      <li><strong class="k-strong">2026 年 12 月 1 日:</strong>首个版本发布,用于 Android / HUAWEI AppGallery 分发。</li>
+    </ul>
+    <p>如未来版本新增任何网络连接或改变数据处理方式,我们将在发布相应版本之前更新本页面并标注新的日期。</p>
+    <div class="sgmp-actions">
+      <a class="sgmp-btn" href="sintaxis-g-music-privacidad.html">Español</a>
+      <a class="sgmp-btn" href="sintaxis-g-music.html">← 返回 Sintaxis G Music</a>
+      <a class="sgmp-btn" href="../index.html">SINTAXIS G 生态系统</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — 每个时钟周期中的数据主权。</span></div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/blueprint-fx.js"></script>
+</body>
+</html>
