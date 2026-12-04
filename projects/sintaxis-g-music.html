@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sintaxis G Music: reproductor audiófilo C++17 + 12 Shaders HDR para Android | SINTAXIS G</title>
-<meta name="description" content="Sintaxis G Music: reproductor audiófilo offline para Android. Motor nativo C++17 (Oboe/AAudio 64-bit), 12 shaders OpenGL ES 3.0 HDR con Modularizador Visual, 14 estilos Hi-Fi (incluido Sinestesia), Stems IA UVR5 + Real-ESRGAN 4× on-device y Sintaxis G Pulse 2.0. Gratis, sin anuncios, 0 Google Play Services.">
+<title>Sintaxis G Music — Tu música offline en Android, Windows, macOS y Linux | SINTAXIS G</title>
+<meta name="description" content="Reproductor de música offline 100 % gratis y sin anuncios para Android y PC (Windows, macOS, Linux). Sonido de estudio, karaoke con IA sin internet, portadas oficiales HD, letras sincronizadas, 14 estilos visuales, resumen mensual Pulse y conexión Wi-Fi sin cables entre cel y computadora.">
 
 <meta name="author" content="Gabo">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sintaxis G Music — Reproductor Audiófilo C++17 + 12 Shaders HDR | SINTAXIS G">
-<meta property="og:description" content="Motor nativo C++17 64-bit, 12 shaders GLSL HDR con Modularizador en vivo, 14 estilos Hi-Fi + 14 botoneras exclusivas, Stems IA y Real-ESRGAN 4× on-device, Pulse 2.0 y Cast v2 soberano. 100% gratis y offline.">
+<meta property="og:title" content="Sintaxis G Music — Tu música offline en Android y PC, gratis y sin anuncios | SINTAXIS G">
+<meta property="og:description" content="Escucha tu música en Android, Windows, macOS y Linux con sonido de estudio, karaoke con IA sin internet, portadas oficiales HD, letras sincronizadas, tu propio Wrapped mensual y envío por Wi-Fi sin cables.">
 <meta property="og:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SINTAXIS_G">
-<meta name="twitter:title" content="Sintaxis G Music: motor C++17 + 12 Shaders HDR para Android | SINTAXIS G">
-<meta name="twitter:description" content="12 shaders OpenGL ES HDR con Modularizador, 14 estilos Hi-Fi, DSP 64-bit, Stems IA + Real-ESRGAN 4× on-device y 76.9 MB RAM. Gratis, sin anuncios, 0 GMS.">
+<meta name="twitter:title" content="Sintaxis G Music — Reproductor offline para Android, Windows, macOS y Linux | SINTAXIS G">
+<meta name="twitter:description" content="100 % gratis y sin anuncios: sonido de estudio, karaoke con IA offline, portadas HD, 14 estilos visuales, resumen Pulse y conexión Wi-Fi entre celular y PC.">
 <meta name="twitter:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
 <meta name="twitter:image:alt" content="Logotipo de Sintaxis G Music sobre fondo oscuro.">
 
@@ -829,10 +829,72 @@
   #sgm-lightbox-prev { left: 16px; }
   #sgm-lightbox-next { right: 16px; }
 
+  /* ---- Bloque claro para cualquier amante de la música + notas de descarga ---- */
+  .sgm-human-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .sgm-human-card {
+    background: var(--sgm-card);
+    border: 1px solid var(--sgm-border);
+    border-radius: 16px;
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .sgm-human-card:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-2px);
+  }
+  .sgm-human-ico {
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+  .sgm-human-card h3 {
+    margin: 0.15rem 0 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sgm-human-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+  .sgm-human-foot {
+    margin-top: 1.35rem;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+  .sgm-install-note {
+    margin-top: 1.6rem;
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    background: rgba(16, 20, 30, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .sgm-install-note strong { color: var(--text); }
+  .sgm-install-note ul {
+    margin: 0.45rem 0 0 1.1rem;
+    padding: 0;
+  }
+  .sgm-install-note li { margin-bottom: 0.25rem; }
+
   /* ---- Responsive ---- */
   @media (max-width: 980px) {
     .sgm-hero-grid, .sgm-studio-shell, .sgm-bench-bars {
       grid-template-columns: 1fr;
+    }
+    .sgm-human-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sgm-dsp-chain {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -843,7 +905,7 @@
     .sgm-canvas-stage, #sgm-studio-canvas { min-height: 360px; }
   }
   @media (max-width: 560px) {
-    .sgm-stat-grid, .sgm-sliders-grid { grid-template-columns: 1fr; }
+    .sgm-stat-grid, .sgm-sliders-grid, .sgm-human-grid { grid-template-columns: 1fr; }
     .sgm-preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sgm-shots-grid { grid-template-columns: 1fr; }
     .sgm-shot-card.is-wide { grid-column: span 1; }
@@ -868,10 +930,10 @@
       "@type": "SoftwareApplication",
       "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software",
       "name": "Sintaxis G Music",
-      "softwareVersion": "7.8.0",
-      "description": "Reproductor de música local audiófilo para Android: motor nativo C++17 (Oboe/AAudio 64-bit), 12 shaders GLSL HDR en OpenGL ES 3.0 con Modularizador Visual, 14 estilos Hi-Fi con 14 botoneras exclusivas, separación de stems IA UVR5 y súper-resolución de carátulas Real-ESRGAN 4× on-device, Sintaxis G Pulse 2.0 y Sintaxis Cast v2 sin Google Play Services.",
+      "softwareVersion": "7.8.0 (Android) / 0.2.0 (Escritorio)",
+      "description": "Reproductor de música offline 100 % gratuito para Android, Windows, macOS y Linux: sonido de estudio (C++17 Oboe 64-bit / Rust 32-bit float), karaoke y separación de voces con IA offline, portadas oficiales HD, 14 estilos visuales con 12 shaders HDR, letras sincronizadas, Sintaxis G Pulse 2.0 y conexión Wi-Fi privada Sintaxis Connect.",
       "applicationCategory": "MusicApplication",
-      "operatingSystem": "Android 8.0+ (arm64-v8a)",
+      "operatingSystem": "Android 8.0+ (arm64-v8a), Windows 10/11, macOS (Apple Silicon), Linux (x86_64)",
       "url": "https://sintaxisg.com/projects/sintaxis-g-music.html",
       "image": "https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg",
       "inLanguage": "es-MX",
@@ -900,16 +962,18 @@
       <div class="toc-wrap">
         <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">índice ▾</button>
         <nav class="toc-menu" id="toc-menu" aria-label="Índice de la página">
+          <a href="#para-ti">0. En pocas palabras</a>
           <a href="#sinestesia">1. Estudio Sinestesia (En vivo)</a>
           <a href="#capturas">2. En pantalla</a>
           <a href="#motor">3. Motor C++17 &amp; DSP</a>
-          <a href="#ia">4. Doble IA On-Device</a>
+          <a href="#ia">4. Doble IA + PC Offload</a>
           <a href="#skins">5. 14 Estilos &amp; Botoneras</a>
           <a href="#pulse">6. Sintaxis G Pulse 2.0</a>
           <a href="#benchmarks">7. Benchmarks Reales</a>
-          <a href="#biblioteca">8. Biblioteca &amp; Cast v2</a>
-          <a href="#arquitectura">9. Arquitectura &amp; Privacidad</a>
-          <a href="#descarga">10. Descarga</a>
+          <a href="#connect">8. App de PC &amp; Connect</a>
+          <a href="#biblioteca">9. Biblioteca &amp; Cast v2</a>
+          <a href="#arquitectura">10. Arquitectura &amp; Privacidad</a>
+          <a href="#descarga">11. Descarga gratis</a>
         </nav>
       </div>
       <button type="button" class="mode-btn" id="focus-toggle">modo lectura</button>
@@ -924,38 +988,39 @@
         <div class="sgm-brand-row">
           <img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="Logotipo de Sintaxis G Music" class="sgm-logo" width="512" height="512">
           <div>
-            <p class="sgm-eyebrow">SYS-08 // ANDROID ARM64 // C++17 + OPENGL ES 3.0 HDR + ONNX</p>
+            <p class="sgm-eyebrow">SYS-08 // ANDROID · WINDOWS · MACOS · LINUX // 100 % OFFLINE</p>
             <h1>Sintaxis G Music</h1>
           </div>
         </div>
 
         <div class="sgm-lema">
-          <p>«Tu música local, tu hardware, cero intermediarios.»</p>
-          <span>100 % gratuito · sin anuncios · sin suscripciones · 0 Google Play Services</span>
+          <p>«Tu música, en tu cel y tu computadora, sin anuncios ni suscripciones.»</p>
+          <span>100 % gratis · funciona sin internet · cero cuentas · cero rastreadores</span>
         </div>
 
         <p class="sgm-hero-desc">
-          Reproductor audiófilo offline diseñado desde cero: motor nativo <strong>C++17 / Oboe-AAudio en 64-bit</strong> con gapless de 0 muestras y Bit-Perfect USB DAC, <strong>12 shaders GLSL HDR</strong> con <strong>Modularizador Visual en vivo</strong>, <strong>14 estilos visuales</strong> (incluido <em>Sinestesia</em> y consola SSL-4000 táctil), <strong>doble IA on-device</strong> (Stems UVR5 + Carátulas HD Real-ESRGAN 4×), <strong>Pulse 2.0</strong> y <strong>Sintaxis Cast v2</strong> soberano.
+          Un reproductor pensado para quienes aman tener su propia música (MP3, FLAC, M4A y más) con <strong>sonido de estudio</strong>, <strong>portadas oficiales en alta definición</strong>, <strong>letras sincronizadas para cantar</strong> y <strong>fondos animados que bailan al ritmo de cada canción</strong>. Quita la voz de cualquier tema para hacer <strong>karaoke con IA sin internet</strong>, descubre tu <strong>resumen musical mensual tipo Wrapped</strong> y conecta tu celular con tu computadora por Wi-Fi sin cables.
         </p>
 
         <div class="sgm-hud-ribbon" aria-label="Estado técnico del sistema">
-          <span class="sgm-hud-pill"><span class="sgm-dot"></span>94 / 94 TESTS JUNIT4</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot"></span>155 / 155 TESTS EN VERDE</span>
           <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>60 FPS · 0 VSYNCS SALTADOS</span>
-          <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>12 SHADERS HDR + 14 ESTILOS</span>
-          <span class="sgm-hud-pill">76.9 MB RAM · 0.0% CPU IDLE</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>ANDROID + WINDOWS · MAC · LINUX</span>
+          <span class="sgm-hud-pill">76.9 MB RAM · 0 ANUNCIOS</span>
         </div>
 
         <div class="sgm-cta-row">
-          <a class="sgm-btn-primary" href="#sinestesia">✦ Probar 12 Shaders en vivo</a>
-          <a class="sgm-btn-ghost" href="#benchmarks">Benchmarks vs. Spotify →</a>
+          <a class="sgm-btn-primary" href="#descarga">⬇ Descargar gratis (Android · PC)</a>
+          <a class="sgm-btn-ghost" href="#sinestesia">✦ Probar visuales en vivo</a>
+          <a class="sgm-btn-ghost" href="#para-ti">¿Qué hace exactamente?</a>
           <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Privacidad</a>
         </div>
       </div>
 
       <aside class="sgm-hero-spec" aria-label="Especificaciones verificadas">
         <div class="sgm-spec-top">
-          <span>TELEMETRÍA AUDITADA · RMX3760</span>
-          <span class="sgm-spec-badge">v7.8 · v7.9 HDR</span>
+          <span>TELEMETRÍA AUDITADA · ECOSISTEMA</span>
+          <span class="sgm-spec-badge">Android v7.8.0 · PC v0.2.0</span>
         </div>
         <div class="sgm-stat-grid">
           <div class="sgm-stat">
@@ -968,15 +1033,15 @@
           </div>
           <div class="sgm-stat">
             <strong>76.9 <em>MB</em></strong>
-            <span>RAM total (4.8× menos que Spotify)</span>
+            <span>RAM total en Android (4.8× menos que Spotify)</span>
           </div>
           <div class="sgm-stat">
-            <strong>43.6 <em>MiB</em></strong>
-            <span>APK arm64 con Oboe, ONNX y Real-ESRGAN 4×</span>
+            <strong>43.8 <em>MiB</em></strong>
+            <span>APK arm64 (45.9 MB) · Escritorio nativo 40 MB</span>
           </div>
           <div class="sgm-stat">
-            <strong>80,831 <em>LOC</em></strong>
-            <span>126 archivos Kotlin + 19 C++17 (7 .so a 16 KB)</span>
+            <strong>123,125 <em>LOC</em></strong>
+            <span>91,979 Android (Kotlin + C++17) · 31,146 PC (Rust + Tauri)</span>
           </div>
           <div class="sgm-stat">
             <strong>0 <em>bytes GMS</em></strong>
@@ -985,15 +1050,64 @@
         </div>
         <div class="sgm-spec-foot">
           <span>AutoEQ: 54 perfiles offline + .txt</span>
-          <span>DSD64–DSD512 · CUE · Cast v2</span>
+          <span>Connect TLS 1.3 · DSD512 · Cast v2</span>
         </div>
       </aside>
     </div>
-    <p class="bp-caption">SISTEMA: <b>SINTAXIS G MUSIC</b> · MOTOR DUAL C++17 / OPENGL ES 3.0 HDR</p>
+    <p class="bp-caption">SISTEMA: <b>SINTAXIS G MUSIC</b> · ANDROID (C++17 / OPENGL ES HDR) + ESCRITORIO (RUST / TAURI V2)</p>
   </div>
 </header>
 
 <main>
+
+<!-- 0. EN POCAS PALABRAS (CLARO PARA CUALQUIER AMANTE DE LA MÚSICA) -->
+<section class="proj-block" id="para-ti">
+  <div class="wrap">
+    <p class="section-label">00 · En pocas palabras</p>
+    <h2>Todo lo que puedes hacer con tu música — sin tecnicismos</h2>
+    <p class="lede">Si guardas tus canciones en tu celular o computadora y quieres una app bonita, rápida y tuya de verdad (sin pagar mensualidades ni ver anuncios), esto es lo que Sintaxis G Music hace por ti desde el primer minuto:</p>
+
+    <div class="sgm-human-grid">
+      <article class="sgm-human-card">
+        <div class="sgm-human-ico" aria-hidden="true">🎧</div>
+        <h3>Sonido de estudio, sin internet y sin cortes</h3>
+        <p>Reproduce tus archivos MP3, FLAC, M4A o WAV con ecualizador fácil, presets listos para tus audífonos y transiciones suaves entre canciones. Cero pausas raras y cero consumo de datos.</p>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-ico" aria-hidden="true">🎤</div>
+        <h3>Modo karaoke e IA sin subir tus canciones</h3>
+        <p>Separa la voz y la música de cualquier canción directo en tu equipo para cantar karaoke o dejar solo la voz. Y si estás en tu Wi-Fi con la app de PC abierta, tu cel puede usar la compu para hacerlo mucho más rápido.</p>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-ico" aria-hidden="true">🖼️</div>
+        <h3>Adiós portadas borrosas y títulos sucios</h3>
+        <p>Descarga automáticamente las carátulas originales en alta definición (o mejora las que ya tienes con IA), borra basura como <em>(Video Oficial)</em> y corrige nombres de artistas y álbumes revueltos en un clic.</p>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-ico" aria-hidden="true">🎨</div>
+        <h3>14 estilos visuales y letras que te siguen</h3>
+        <p>Cambia la pantalla a portada limpia, fondos animados que bailan al ritmo de tu música, tornamesa de vinilo, cassette retro de los 90 o mesa de mezcla. Incluye letras sincronizadas (con ajuste en 1 clic si hay intro largo).</p>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-ico" aria-hidden="true">📊</div>
+        <h3>Tu propio «Wrapped» privado cada mes</h3>
+        <p><strong>Sintaxis G Pulse</strong> lleva tus minutos escuchados, tus canciones y artistas #1, tus rachas, tu calendario musical y crea mezclas personalizadas — todo privado y listo para guardar como tarjeta para tus historias.</p>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-ico" aria-hidden="true">📡</div>
+        <h3>Celular, PC y bocinas conectados sin cables</h3>
+        <p>Escucha en el cel la música que vive en tu computadora, pásate canciones sueltas o carpetas enteras por Wi-Fi con código QR, o controla las bocinas de tu PC o tu TV desde tu cama.</p>
+      </article>
+    </div>
+
+    <p class="sgm-human-foot">¿Te interesa ver cómo funciona por dentro? Abajo puedes <strong>jugar en vivo con los visuales</strong> directo en tu navegador, ver capturas reales y consultar los benchmarks técnicos contra Spotify y YouTube Music.</p>
+  </div>
+</section>
 
 <!-- 1. ESTUDIO SINESTESIA INTERACTIVO EN WEBGL 1.0 -->
 <section class="proj-block" id="sinestesia">
@@ -1225,24 +1339,24 @@
   </div>
 </section>
 
-<!-- 4. DOBLE MOTOR IA ON-DEVICE -->
+<!-- 4. DOBLE MOTOR IA ON-DEVICE + ACELERACIÓN PC -->
 <section class="proj-block" id="ia">
   <div class="wrap">
-    <p class="section-label">04 · Inteligencia artificial 100 % on-device</p>
-    <h2>Dos motores IA sobre ONNX Runtime ARM64 — cero servidores</h2>
-    <p class="lede">Tanto la separación de voz como la restauración de carátulas en alta definición corren íntegramente dentro del teléfono. Jamás sale un solo byte de tu audio ni de tu biblioteca.</p>
+    <p class="section-label">04 · Inteligencia artificial 100 % local (+ Aceleración en PC)</p>
+    <h2>Dos motores IA sobre ONNX Runtime — cero servidores en la nube</h2>
+    <p class="lede">Tanto la separación de voz como la restauración de carátulas corren 100 % en tu teléfono o, si estás en tu Wi-Fi, puedes delegarlos a tu computadora con <strong>Sintaxis Connect</strong> para terminar más rápido sin gastar batería móvil. Jamás sube tu audio a internet.</p>
     <div class="pillars">
       <div class="pillar">
         <div class="name">Motor IA 1 · Separación de Stems (UVR5 MDX-Net)</div>
-        <p>Modelos descargables bajo demanda desde GitHub Releases con verificación <strong>SHA-256 end-to-end</strong> y gobernador térmico. Incluye <strong>mini-consola inline</strong> dentro del reproductor para mezclar Voz e Instrumental en vivo, presets (<em>Karaoke</em>, <em>1:1</em>, <em>A Capella</em>) y exportación a <code>.wav</code>.</p>
+        <p>Modelos descargables bajo demanda con verificación <strong>SHA-256 end-to-end</strong>, ejecutables en el teléfono o <strong>en tu PC vía Wi-Fi TLS 1.3</strong> (eligiendo el modelo instalado en la compu). Incluye <strong>mini-consola inline</strong> en el reproductor para mezclar Voz e Instrumental en vivo, presets (<em>Karaoke</em>, <em>1:1</em>, <em>A Capella</em>) y exportación a <code>.wav</code>.</p>
       </div>
       <div class="pillar">
         <div class="name">Aislador Vocal Instantáneo (DSP clásico, 0 % costo en 0)</div>
         <p>Separación en tiempo real sin IA (HPSS + máscara psicoacústica) con fader continuo de <code>-1.0</code> a <code>+1.0</code> listo al instante en cualquier pista, más salto a karaoke con un toque desde letras sincronizadas.</p>
       </div>
       <div class="pillar">
-        <div class="name">Motor IA 2 · Carátulas HD con Real-ESRGAN 4× embebido</div>
-        <p>El modelo <code>realesr-general-x4v3.onnx</code> (<code>4.7 MB</code>, BSD-3-Clause) viene <strong>incluido dentro del APK</strong> para reescalar 4× carátulas borrosas 100 % offline por mosaicos solapados — complementado por búsqueda oficial HD <code>1000×1000</code> en iTunes/Deezer bajo demanda.</p>
+        <div class="name">Motor IA 2 · Portadas Oficiales 1000×1000 + Real-ESRGAN 4×</div>
+        <p>Descarga carátulas originales en HD desde <strong>iTunes, Deezer y Cover Art Archive</strong> (incluso si tus archivos traen artista y título invertidos) y usa <code>realesr-general-x4v3.onnx</code> (<code>4.7 MB</code> embebido) como respaldo 100 % offline, también acelerable desde tu PC.</p>
       </div>
     </div>
   </div>
@@ -1444,7 +1558,7 @@
           </tr>
           <tr>
             <td><strong>Peso APK / Hilos / Views</strong></td>
-            <td class="sgm-win">43.6 MiB / 43 / 13</td>
+            <td class="sgm-win">43.8 MiB / 43 / 13</td>
             <td>134 MiB / 233 / 481</td>
             <td>80 MiB / 158 / 658</td>
           </tr>
@@ -1458,19 +1572,46 @@
   </div>
 </section>
 
-<!-- 8. BIBLIOTECA & SINTAXIS CAST V2 -->
+<!-- 8. APP DE ESCRITORIO + SINTAXIS CONNECT -->
+<section class="proj-block" id="connect">
+  <div class="wrap">
+    <p class="section-label">08 · Ecosistema PC + Celular (Windows · macOS · Linux)</p>
+    <h2>App de Escritorio nativa + Sintaxis Connect en tu Wi-Fi</h2>
+    <p class="lede">Construida en <strong>Rust + Tauri v2</strong> (<code>31,146 LOC</code> · <code>39</code> tests), la versión de escritorio te da la misma experiencia Obsidiana en tu computadora y se enlaza con tu teléfono por <strong>TLS 1.3 privado en tu Wi-Fi</strong> — sin cuentas, sin nube y sin cables.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="name">Reproductor 32-bit Float + Sinestesia + Sync 🎯</div>
+        <p>Motor audiófilo en <code>32-bit float</code> con Consola DSP de 5 bandas en vivo, los <strong>12 shaders WebGL HDR</strong>, <strong>5 decks Hi-Fi</strong> (vinilo, cassette, carrete, VU y mesa de mezcla), <strong>Pulse 2.0</strong> compatible por JSON con Android y sincronización de letras en 1 clic (<code>🎯 Aquí</code> + <code>±2s</code>).</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Doctor de Biblioteca + Portadas Oficiales 1000×1000</div>
+        <p>Descarga carátulas originales en HD (iTunes, Deezer y Cover Art Archive) con galería visual, <strong>auto-investigador</strong> que corrige etiquetas sucias o invertidas directo en MP3/FLAC/M4A, detector de duplicados SHA-256 y respaldo total en 1 archivo JSON.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Estudio IA local + Aceleración para tu celular</div>
+        <p>Corre <strong>UVR5 MDX-Net</strong> (Stems Karaoke / A Capella / WAV) y <strong>Real-ESRGAN 4×</strong> en tu PC. Tu celular la detecta automáticamente en el mismo Wi-Fi y puede enviarle pistas para separarlas en la compu sin gastar batería móvil.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Pasar música por Wi-Fi (QR + Envío en lote)</div>
+        <p>Conecta en 1 toque (<em>Permitir</em> en PC o QR). Escucha en el cel tu biblioteca de PC, usa las bocinas de tu PC como altavoz inalámbrico, abre el puente Wi-Fi con QR/Enlace Mágico o manda canciones sueltas y lotes enteros directo de la PC al celular omitiendo repetidas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. BIBLIOTECA & SINTAXIS CAST V2 -->
 <section class="proj-block" id="biblioteca">
   <div class="wrap">
-    <p class="section-label">08 · Biblioteca, Cast v2 e Integración</p>
+    <p class="section-label">09 · Biblioteca, Cast v2 e Integración</p>
     <h2>Donde otras apps delegan en Google, aquí hay ingeniería propia</h2>
     <div class="pillars">
       <div class="pillar">
         <div class="name">Sintaxis Cast v2 (0 GMS / 0 Cast SDK)</div>
-        <p>Descubrimiento mDNS + protocolo CASTV2 y framing Protobuf hechos a mano, TLS LAN privado con <strong>visibilidad TOFU en UI</strong> (<code>CastTlsTrustBadge</code>), servidor HTTP/1.1 local capaz de <strong>transmitir Stems IA en vivo</strong> y handoff continuo Cast → Teléfono.</p>
+        <p>Descubrimiento mDNS + protocolo CASTV2 y framing Protobuf hechos a mano, TLS LAN privado con <strong>visibilidad TOFU en UI</strong> (<code>CastTlsTrustBadge</code>), servidor HTTP/1.1 local capaz de <strong>transmitir Stems IA en vivo</strong> y handoff continuo Cast → Teléfono (también integrado en la app de PC).</p>
       </div>
       <div class="pillar">
         <div class="name">Edición binaria real + Doctor de biblioteca</div>
-        <p>Reescribe ID3v2.3 en MP3 y Vorbis Comment + <code>PICTURE</code> en FLAC preservando metadatos intactos vía Scoped Storage. Doctor en 3 pasadas para duplicados (SHA-256), portadas borrosas (mejora masiva HD/IA) y clips cortos.</p>
+        <p>Reescribe ID3v2.3 en MP3 y Vorbis Comment + <code>PICTURE</code> en FLAC (y M4A/OGG en PC) preservando metadatos intactos. Doctor en 3 pasadas para duplicados (SHA-256), portadas borrosas (mejora masiva oficial 1000×1000 + IA 4×) y clips cortos.</p>
       </div>
       <div class="pillar">
         <div class="name">Android Auto, Widgets, Tonos y StandBy</div>
@@ -1484,16 +1625,16 @@
   </div>
 </section>
 
-<!-- 9. ARQUITECTURA & PRIVACIDAD -->
+<!-- 10. ARQUITECTURA & PRIVACIDAD -->
 <section class="proj-block" id="arquitectura">
   <div class="wrap">
-    <p class="section-label">09 · Arquitectura y Privacidad</p>
-    <h2>Kotlin + Compose arriba, C++17 y OpenGL ES abajo — sin rastreo</h2>
+    <p class="section-label">10 · Arquitectura y Privacidad</p>
+    <h2>Kotlin + C++17 en Android, Rust + Tauri en PC — cero rastreo</h2>
     <div class="proj-split">
       <div class="proj-split-text">
-        <p><strong class="k-strong">80,831 líneas verificadas:</strong> 126 archivos Kotlin (<code>66,104 LOC</code>) + 19 archivos C++17 (<code>14,727 LOC</code>), 7 librerías <code>.so</code> alineadas a <code>16 KB (0x4000)</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256 en <code>gradle/verification-metadata.xml</code>.</p>
-        <p><strong class="k-strong">94 pruebas unitarias JUnit4 en 13 suites (0 fallos):</strong> cubren protocolo Cast v2, aislamiento LAN RFC 1918 del servidor HTTP, Protobuf, fidelidad DSP, shaders GLSL HDR / AGC / DRS / Modularizador, parsers DSD/CUE, escritor binario MP3/FLAC, AutoEQ, Pulse 2.0 y scrobbling.</p>
-        <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse nunca salen del teléfono. La red solo se usa si tú activas una función opcional puntual. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
+        <p><strong class="k-strong">123,125 líneas verificadas en el ecosistema:</strong> <code>91,979 LOC</code> en Android (138 archivos Kotlin + 19 C++17, 7 librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>31,146 LOC</code> en la app de escritorio (23 archivos Rust + 11 UI Tauri/WebGL).</p>
+        <p><strong class="k-strong">155 pruebas unitarias en verde (0 fallos):</strong> <strong>116 pruebas JUnit4 en 16 suites</strong> en Android + <strong>39 pruebas Rust</strong> en escritorio cubriendo Cast v2, aislamiento LAN RFC 1918, Sintaxis Connect TLS 1.3 + QR ISO 18004, fidelidad DSP, shaders GLSL HDR, ONNX Stems/Real-ESRGAN, Doctor SHA-256, Pulse 2.0 y escritor binario de etiquetas.</p>
+        <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse nunca salen de tus equipos. La red solo se usa si tú activas una función opcional puntual. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
       </div>
       <div class="note-box note-box-flush">
         <div class="name">Lo que jamás existe en Sintaxis G Music</div>
@@ -1503,30 +1644,40 @@
   </div>
 </section>
 
-<!-- 10. DESCARGA -->
+<!-- 11. DESCARGA -->
 <section class="proj-block proj-block-closing" id="descarga">
   <div class="wrap">
-    <p class="section-label">10 · Distribución</p>
-    <h2>100 % gratis, sin anuncios, sin compras dentro de la app</h2>
-    <p class="lede">APK Release <code>arm64-v8a</code> (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe, ONNX Runtime y Real-ESRGAN 4× embebido). Versión <code>v7.8.0</code> actualmente en revisión en <strong>HUAWEI AppGallery</strong>.</p>
+    <p class="section-label">11 · Descarga directa</p>
+    <h2>100 % gratis, sin anuncios, sin cuentas ni suscripciones</h2>
+    <p class="lede"><strong class="k-strong">Android (v7.8.0 · <code>arm64-v8a</code>):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe, ONNX Runtime y Real-ESRGAN 4× embebido). También en revisión en <strong>HUAWEI AppGallery</strong>.</p>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.0-arm64.apk">⬇ Descargar APK Android</a>
-      <a class="sgm-btn-ghost" href="#sinestesia">↑ Volver al Estudio Sinestesia</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.0-arm64.apk">⬇ Descargar APK Android (45.9 MB)</a>
+      <a class="sgm-btn-ghost" href="#sinestesia">↑ Probar Estudio Sinestesia</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Política de privacidad</a>
     </div>
 
-    <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">Sintaxis Connect</strong> — app de escritorio hermana (Tauri v2 + Rust) para Windows, macOS (Apple Silicon) y Linux: biblioteca compartida con el celular, <strong>Estudio IA</strong> (Stems UVR5 MDX-Net + Real-ESRGAN 4×) con <strong>PC Offload</strong> hacia tu teléfono en Wi-Fi, <strong>Sintaxis G Pulse 2.0</strong>, <strong>Doctor de Biblioteca</strong> con portadas oficiales 1000×1000, y <strong>Pasar música por Wi-Fi</strong> con QR nativo y envío directo en lote PC → Celular.</p>
+    <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">App de Escritorio + Sintaxis Connect (v0.2.0):</strong> reproductor nativo para <strong>Windows, macOS (Apple Silicon M1–M4) y Linux</strong> con biblioteca compartida, Estudio IA (Stems + PC Offload), Pulse 2.0, Doctor de Biblioteca 1000×1000 y envío por Wi-Fi sin cables.</p>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64-setup.exe">⬇ Windows (.exe)</a>
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg)</a>
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_amd64.AppImage">⬇ Linux (.AppImage)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64-setup.exe">⬇ Windows (.exe · 11 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg · 14.8 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_amd64.deb">⬇ Linux Ubuntu/Debian (.deb · 16.6 MB)</a>
     </div>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64_en-US.msi">Windows (.msi)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_amd64.deb">Linux (.deb)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/sintaxis-g-music-v7.8.0">Ver todos los instaladores</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_amd64.AppImage">Linux AppImage (93.7 MB)</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64_en-US.msi">Windows (.msi · 25 MB)</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.0">Ver todos los instaladores y CLI</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
       <a class="sgm-btn-ghost" href="../index.html">← Volver al ecosistema SINTAXIS G</a>
+    </div>
+
+    <div class="sgm-install-note">
+      <strong>Nota rápida al instalar (software independiente sin firma comercial):</strong>
+      <ul>
+        <li><strong>Android:</strong> al abrir el APK, tu teléfono te pedirá habilitar <em>«Instalar apps desconocidas»</em> una sola vez.</li>
+        <li><strong>Windows:</strong> si SmartScreen muestra aviso de editor independiente, toca <em>Más información → Ejecutar de todas formas</em>.</li>
+        <li><strong>macOS (Apple Silicon):</strong> arrastra la app a <em>Aplicaciones</em>; la primera vez ábrela con clic derecho → <em>Abrir</em>.</li>
+        <li><strong>Verificación de integridad:</strong> puedes comprobar cada instalador contra las huellas publicadas en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</li>
+      </ul>
     </div>
   </div>
 </section>

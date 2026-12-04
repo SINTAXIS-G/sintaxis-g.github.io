@@ -148,7 +148,7 @@
       "name": "Política de privacidad de Sintaxis G Music",
       "url": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html",
       "inLanguage": "es-MX",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-04",
       "about": { "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software" }
     },
     {
@@ -192,9 +192,9 @@
 
 <header class="proj-hero">
   <div class="wrap">
-    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID ARM64</p>
+    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID + ESCRITORIO</p>
     <h1>Política de privacidad</h1>
-    <p class="proj-kicker">ÚLTIMA ACTUALIZACIÓN: 2 DE DICIEMBRE DE 2026 · AUDITADA CONTRA v7.8 / v7.9</p>
+    <p class="proj-kicker">ÚLTIMA ACTUALIZACIÓN: 4 DE DICIEMBRE DE 2026 · AUDITADA CONTRA ANDROID v7.8.0 Y ESCRITORIO v0.2.0</p>
     <p class="tagline">Qué datos guarda Sintaxis G Music en tu dispositivo, qué permisos declara en el manifiesto y qué servicios externos ven algo únicamente cuando tú activas una función opcional. Escrita para leerse, no para esconderse.</p>
     <div class="sgmp-hero-badges" aria-label="Garantías verificadas en el APK">
       <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 BYTES GOOGLE PLAY SERVICES</span>
@@ -272,9 +272,9 @@
             <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
           </tr>
           <tr>
-            <td><strong>iTunes Search / Deezer API</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code></td>
-            <td>Término de búsqueda (artista y título/álbum) y tu IP para descargar la imagen de portada oficial.</td>
-            <td>Solo cuando tocas manualmente <em>«Buscar portada HD»</em>. (El escalado Real-ESRGAN 4× posterior es 100 % offline.)</td>
+            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code></td>
+            <td>Término de búsqueda (artista y título/álbum) y tu IP para descargar la imagen de portada oficial (y metadatos si usas el auto-investigador en PC).</td>
+            <td>Solo cuando tocas manualmente <em>«Buscar portada HD»</em> o el <em>Doctor de Biblioteca</em>. (El escalado Real-ESRGAN 4× posterior es 100 % offline.)</td>
             <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
           </tr>
           <tr>
@@ -288,6 +288,12 @@
             <td>Pista, artista, álbum, marca de tiempo y tu clave de sesión / token personal (guardados solo en tu teléfono; jamás tu contraseña).</td>
             <td><strong>Apagado por defecto.</strong> Solo si activas voluntariamente el scrobbling con tu propia cuenta; puedes revocar y desconectar el token en cualquier momento desde la app.</td>
             <td><span class="sgmp-tag">HTTPS opcional</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sintaxis Connect (tu PC / otro dispositivo en tu Wi-Fi)</strong><br>Red privada LAN (<code>RFC 1918</code> / Tailscale · puertos <code>47821–47824</code>)</td>
+            <td>Streaming local de tu biblioteca, envío directo de canciones por Wi-Fi, control de altavoz o procesamiento local de Stems/Real-ESRGAN en tu propia PC — todo cifrado en <strong>TLS 1.3 con pinning SHA-256 (TOFU)</strong> y aprobación en 1 toque o PIN/QR efímero.</td>
+            <td><strong>Apagado por defecto.</strong> Solo cuando vinculas voluntariamente tu teléfono y tu computadora en tu propia red Wi-Fi. Jamás pasa por servidores externos ni sale a Internet.</td>
+            <td><span class="sgmp-tag local">Solo Wi-Fi LAN</span></td>
           </tr>
           <tr>
             <td><strong>Dispositivo Cast en tu Wi-Fi</strong><br>Red privada LAN (<code>RFC 1918</code>)</td>
@@ -379,6 +385,7 @@
     <p class="section-label">09 · Historial de cambios</p>
     <h2>Cómo te enteras si cambia esta política</h2>
     <ul class="legal-list">
+      <li><strong class="k-strong">4 de diciembre de 2026 (Android v7.8.0 · Escritorio v0.2.0):</strong> se documenta el ecosistema privado <strong>Sintaxis Connect</strong> (TLS 1.3 LAN con pinning SHA-256 entre celular y PC para biblioteca local, envío Wi-Fi QR/lote y PC Offload IA) y el respaldo opcional <strong>MusicBrainz / Cover Art Archive</strong> en la app de escritorio.</li>
       <li><strong class="k-strong">2 de diciembre de 2026 (v7.8 / v7.9):</strong> auditoría completa contra el código fuente y el manifiesto; se añaden las consultas bajo demanda de carátulas HD (<code>itunes.apple.com</code> / <code>api.deezer.com</code>), el procesamiento 100 % offline de Real-ESRGAN 4×, la caché GPU local (<code>*.glbin</code>), preferencias de <em>Sinestesia</em> y Modularizador Visual, blindaje LAN exclusivo del servidor HTTP de Sintaxis Cast (bind a interfaz privada <code>RFC 1918</code>, filtro de IP en <code>accept()</code>, token de 96 bits en tiempo constante y huellas TLS TOFU), revocación de scrobbling, transparencia de logs de hosting (GitHub Pages / AppGallery) y detalle exacto de permisos del <code>AndroidManifest.xml</code>.</li>
       <li><strong class="k-strong">1 de diciembre de 2026:</strong> versión inicial publicada para distribución Android / HUAWEI AppGallery.</li>
     </ul>
