@@ -710,16 +710,31 @@ void main() {
   class SinestesiaWebGLStudio {
     constructor(canvas) {
       this.canvas = canvas;
-      this.gl = canvas.getContext('webgl', {
+      const glOpts = {
         alpha: false,
         depth: false,
         stencil: false,
         antialias: false,
         preserveDrawingBuffer: false,
         powerPreference: 'high-performance'
-      }) || canvas.getContext('experimental-webgl');
+      };
+      this.gl = canvas.getContext('webgl', glOpts)
+        || canvas.getContext('experimental-webgl', glOpts)
+        || canvas.getContext('webgl2', glOpts);
+      this.ctx2d = null;
+      this.mode = 'none';
+      this.contextLost = false;
 
-      if (!this.gl) {
+      if (this.gl) {
+        this.mode = 'webgl';
+      } else {
+        this.ctx2d = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
+        if (this.ctx2d) {
+          this.mode = '2d';
+        }
+      }
+
+      if (this.mode === 'none') {
         this.supported = false;
         return;
       }
@@ -758,8 +773,25 @@ void main() {
       this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.synth = new SynthBeatDriver();
       this.fpsEma = 60;
+      this.fboW = 0;
+      this.fboH = 0;
+      this.isHdr16F = false;
 
-      this.initGL();
+      if (this.mode === 'webgl') {
+        this.initGL();
+        canvas.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          this.contextLost = true;
+        });
+        canvas.addEventListener('webglcontextrestored', () => {
+          this.contextLost = false;
+          this.programs.clear();
+          this.fboW = 0;
+          this.fboH = 0;
+          this.initGL();
+          this.resize();
+        });
+      }
       this.resize();
       this.lastTs = performance.now();
       this.raf = requestAnimationFrame((ts) => this.loop(ts));
@@ -928,6 +960,16 @@ void main() {
         this.canvas.width = cw;
         this.canvas.height = ch;
       }
+      if (this.mode === '2d') {
+        this.fboW = cw;
+        this.fboH = ch;
+        if (this.ctx2d) {
+          this.ctx2d.fillStyle = '#04050a';
+          this.ctx2d.fillRect(0, 0, cw, ch);
+        }
+        return;
+      }
+      if (!this.gl || this.contextLost) return;
       const maxSide = Math.max(cw, ch);
       const scale = Math.min(1.0, 680 / maxSide);
       const fw = Math.max(64, Math.round(cw * scale));
@@ -942,7 +984,17 @@ void main() {
       const next = ((idx % SHADERS.length) + SHADERS.length) % SHADERS.length;
       if (next === this.shaderIdx) return;
       this.shaderIdx = next;
-      if (this.hasRendered && this.gl) {
+      if (this.mode === '2d') {
+        if (this.ctx2d) {
+          this.ctx2d.save();
+          this.ctx2d.globalCompositeOperation = 'source-over';
+          this.ctx2d.fillStyle = 'rgba(4, 5, 10, 0.55)';
+          this.ctx2d.fillRect(0, 0, this.canvas.width, this.canvas.height);
+          this.ctx2d.restore();
+        }
+        return;
+      }
+      if (this.hasRendered && this.gl && !this.contextLost) {
         const latest = this.readIdx;
         this.readIdx = this.spareIdx;
         this.spareIdx = latest;
@@ -973,6 +1025,439 @@ void main() {
       gl.disableVertexAttribArray(aPos);
     }
 
+    rgba(c, a, mul) {
+      const m = mul === undefined ? 1 : mul;
+      const r = Math.max(0, Math.min(255, Math.round(c[0] * 255 * m)));
+      const g = Math.max(0, Math.min(255, Math.round(c[1] * 255 * m)));
+      const b = Math.max(0, Math.min(255, Math.round(c[2] * 255 * m)));
+      const al = Math.max(0, Math.min(1, a));
+      return `rgba(${r},${g},${b},${al.toFixed(3)})`;
+    }
+
+    mixColor(a, b, t) {
+      const k = Math.max(0, Math.min(1, t));
+      return [
+        a[0] + (b[0] - a[0]) * k,
+        a[1] + (b[1] - a[1]) * k,
+        a[2] + (b[2] - a[2]) * k
+      ];
+    }
+
+    render2D(dt) {
+      const ctx = this.ctx2d;
+      if (!ctx) return;
+      const w = this.canvas.width;
+      const h = this.canvas.height;
+      if (w < 4 || h < 4) return;
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const minD = Math.min(w, h);
+      const t = this.timeSec;
+      const at = this.audioTimeSec;
+      const g = Math.max(0.35, Math.min(2.2, this.tuning.reactivity || 1.0));
+      const exp = Math.max(0.45, Math.min(2.2, this.tuning.exposure || 1.0));
+      const trail = Math.max(0.35, Math.min(1.4, this.tuning.trail || 1.0));
+      const beat = Math.min(1.6, this.smoothBeat * g);
+      const bass = Math.min(1.6, this.smoothBass * g);
+      const vocal = Math.min(1.6, this.smoothVocal * g);
+      const high = Math.min(1.6, this.smoothHigh * g);
+      const cP = this.curP;
+      const cS = this.curS;
+      const cM = this.mixColor(cP, cS, 0.5);
+      const id = SHADERS[this.shaderIdx].id;
+
+      // Estelas / persistencia modulada por tuning.trail
+      const fade = Math.max(0.055, Math.min(0.45, 1.0 - Math.pow(0.76, (dt * 60) / trail)));
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = `rgba(4, 5, 10, ${fade.toFixed(3)})`;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      if (id === 'black_hole') {
+        // Campo de estrellas
+        for (let i = 0; i < 42; i++) {
+          const sx = ((Math.sin(i * 127.1 + 1.3) * 43758.5453) % 1 + 1) % 1;
+          const sy = ((Math.sin(i * 269.5 + 4.7) * 28461.1234) % 1 + 1) % 1;
+          const tw = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * (1.8 + (i % 5)) + i), 2);
+          ctx.fillStyle = this.rgba(i % 2 ? cS : cP, tw * 0.45 * exp, 1.25);
+          ctx.fillRect(sx * w, sy * h, 1.8, 1.8);
+        }
+        // Halo gravitacional
+        const rCore = minD * (0.145 + beat * 0.014);
+        const halo = ctx.createRadialGradient(cx, cy, rCore * 0.85, cx, cy, minD * (0.44 + bass * 0.08));
+        halo.addColorStop(0, this.rgba(cS, 0.55 * exp, 1.25));
+        halo.addColorStop(0.35, this.rgba(cP, 0.28 * exp, 1.1));
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, minD * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lente gravitacional (arcos superior e inferior)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.sin(t * 0.28) * 0.14 - 0.16);
+        for (let k = 0; k < 2; k++) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rCore * (1.28 + k * 0.16 + vocal * 0.08), rCore * (1.06 + k * 0.14 + bass * 0.1), 0, 0, Math.PI * 2);
+          ctx.strokeStyle = this.rgba(k === 0 ? cS : cP, (0.55 - k * 0.2) * exp, 1.2);
+          ctx.lineWidth = Math.max(2, minD * (0.016 - k * 0.005));
+          ctx.stroke();
+        }
+        // Disco de acreción Doppler
+        for (let i = 0; i < 6; i++) {
+          const frac = i / 5;
+          const rx = minD * (0.24 + frac * 0.21 + bass * 0.04);
+          const ry = minD * (0.045 + frac * 0.032 + beat * 0.012);
+          const grad = ctx.createLinearGradient(-rx, 0, rx, 0);
+          grad.addColorStop(0, this.rgba(cS, 0.72 * (1 - frac * 0.45) * exp, 1.35));
+          grad.addColorStop(0.5, this.rgba(cP, 0.52 * (1 - frac * 0.4) * exp, 1.15));
+          grad.addColorStop(1, this.rgba(cP, 0.18 * exp, 0.85));
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = Math.max(1.5, minD * (0.018 - frac * 0.002));
+          ctx.stroke();
+        }
+        // Partículas orbitales
+        for (let i = 0; i < 28; i++) {
+          const ang = at * (0.85 + (i % 4) * 0.22) + (i / 28) * Math.PI * 2;
+          const rad = minD * (0.21 + (i % 7) * 0.035 + this.barsFast[i] * 0.05);
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad * 0.24;
+          ctx.fillStyle = this.rgba(Math.cos(ang) < 0 ? cS : cP, (0.4 + this.barsFast[i] * 0.6) * exp, 1.3);
+          ctx.beginPath();
+          ctx.arc(px, py, 1.6 + this.barsFast[i] * 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Horizonte de sucesos negro + anillo fotónico
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#020307';
+        ctx.beginPath();
+        ctx.arc(0, 0, rCore, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = this.rgba(cS, 0.88 * exp, 1.4);
+        ctx.lineWidth = Math.max(1.5, minD * 0.009);
+        ctx.beginPath();
+        ctx.arc(0, 0, rCore * 1.02, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (id === 'cyber_pulse') {
+        const hexR = minD * 0.068;
+        const dx = hexR * 1.5;
+        const dy = hexR * Math.sqrt(3);
+        const waveR = ((at * 0.42) % 1.0) * minD * 0.85;
+        for (let gx = -6; gx <= 6; gx++) {
+          for (let gy = -5; gy <= 5; gy++) {
+            const hx = cx + gx * dx;
+            const hy = cy + gy * dy + ((gx & 1) ? dy * 0.5 : 0);
+            if (hx < -hexR || hx > w + hexR || hy < -hexR || hy > h + hexR) continue;
+            const dist = Math.hypot(hx - cx, hy - cy);
+            const band = Math.min(27, Math.floor((dist / (minD * 0.72)) * 27));
+            const amp = this.barsFast[band] * g;
+            const pulse = Math.exp(-Math.pow((dist - waveR) / (minD * 0.12), 2)) * (0.45 + beat * 0.9);
+            const intensity = Math.min(1.4, (0.14 + amp * 0.55 + pulse * 0.9) * exp);
+            const col = this.mixColor(cP, cS, Math.min(1, pulse + band / 28));
+            ctx.beginPath();
+            for (let s = 0; s < 6; s++) {
+              const a = (Math.PI / 3) * s;
+              const rr = hexR * (0.82 + pulse * 0.14);
+              const px = hx + Math.cos(a) * rr;
+              const py = hy + Math.sin(a) * rr;
+              if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = this.rgba(col, intensity * 0.72, 1.2);
+            ctx.lineWidth = 1.2 + pulse * 2.2;
+            ctx.stroke();
+            if (pulse > 0.35) {
+              ctx.fillStyle = this.rgba(col, pulse * 0.18 * exp, 1.3);
+              ctx.fill();
+            }
+          }
+        }
+      } else if (id === 'liquid_chrome') {
+        for (let i = 0; i < 8; i++) {
+          const ang = at * (0.42 + i * 0.08) + i * 1.1;
+          const rad = minD * (0.16 + 0.14 * Math.sin(t * 0.9 + i) + bass * 0.07);
+          const bx = cx + Math.cos(ang) * rad * 1.15;
+          const by = cy + Math.sin(ang * 1.25) * rad * 0.8;
+          const br = minD * (0.11 + this.barsFast[(i * 3) % 28] * 0.11 * g);
+          const col = this.mixColor(cP, cS, 0.5 + 0.5 * Math.sin(t + i));
+          const grd = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.06, bx, by, br);
+          grd.addColorStop(0, `rgba(248, 252, 255, ${(0.62 * exp).toFixed(3)})`);
+          grd.addColorStop(0.35, this.rgba(col, 0.45 * exp, 1.15));
+          grd.addColorStop(0.82, this.rgba(cS, 0.24 * exp, 0.95));
+          grd.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grd;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = this.rgba([0.92, 0.96, 1.0], (0.28 + vocal * 0.3) * exp, 1.0);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(bx, by, br * 0.72, ang, ang + Math.PI * 0.85);
+          ctx.stroke();
+        }
+      } else if (id === 'synth_horizon') {
+        const horiz = h * 0.54;
+        const sunR = minD * (0.19 + beat * 0.025);
+        const sunY = horiz - sunR * 0.55;
+        const sunGrd = ctx.createLinearGradient(cx, sunY - sunR, cx, sunY + sunR);
+        sunGrd.addColorStop(0, this.rgba(cS, 0.92 * exp, 1.3));
+        sunGrd.addColorStop(1, this.rgba(cP, 0.85 * exp, 1.15));
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, sunY, sunR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = sunGrd;
+        ctx.fillRect(cx - sunR, sunY - sunR, sunR * 2, sunR * 2);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#04050a';
+        for (let s = 0; s < 6; s++) {
+          const sy = sunY + sunR * (0.08 + s * 0.155);
+          ctx.fillRect(cx - sunR, sy, sunR * 2, sunR * (0.024 + s * 0.012));
+        }
+        ctx.restore();
+
+        // Barras 2xFFT en el horizonte
+        const barW = (w * 0.48) / 28;
+        for (let i = 0; i < 28; i++) {
+          const bh = this.barsFast[i] * g * minD * 0.24;
+          const col = this.mixColor(cP, cS, i / 27);
+          ctx.fillStyle = this.rgba(col, 0.72 * exp, 1.2);
+          ctx.fillRect(cx + i * barW, horiz - bh, Math.max(1.5, barW * 0.7), bh);
+          ctx.fillRect(cx - (i + 1) * barW, horiz - bh, Math.max(1.5, barW * 0.7), bh);
+        }
+        // Rejilla Outrun en perspectiva
+        ctx.strokeStyle = this.rgba(cP, (0.48 + bass * 0.32) * exp, 1.15);
+        ctx.lineWidth = 1.3;
+        for (let i = -9; i <= 9; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + i * (w * 0.028), horiz);
+          ctx.lineTo(cx + i * (w * 0.17), h);
+          ctx.stroke();
+        }
+        const phase = (at * 0.75) % 1.0;
+        for (let r = 0; r < 11; r++) {
+          const u = (r + phase) / 11;
+          const y = horiz + Math.pow(u, 2.25) * (h - horiz);
+          ctx.strokeStyle = this.rgba(cS, (0.18 + u * 0.6) * exp, 1.15);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+      } else if (id === 'solar_corona') {
+        const rBase = minD * (0.17 + beat * 0.018);
+        const corona = ctx.createRadialGradient(cx, cy, rBase * 0.9, cx, cy, minD * 0.48);
+        corona.addColorStop(0, this.rgba(cS, 0.7 * exp, 1.3));
+        corona.addColorStop(0.4, this.rgba(cP, 0.34 * exp, 1.1));
+        corona.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = corona;
+        ctx.beginPath();
+        ctx.arc(cx, cy, minD * 0.48, 0, Math.PI * 2);
+        ctx.fill();
+
+        const rays = 56;
+        for (let i = 0; i < rays; i++) {
+          const ang = (i / rays) * Math.PI * 2 + t * 0.22;
+          const bin = i % 28;
+          const amp = this.barsFast[bin] * g;
+          const len = rBase + minD * (0.04 + amp * 0.23 + 0.03 * Math.sin(t * 3 + i));
+          const col = this.mixColor(cP, cS, bin / 27);
+          ctx.strokeStyle = this.rgba(col, (0.38 + amp * 0.58) * exp, 1.25);
+          ctx.lineWidth = Math.max(1.6, minD * 0.008);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * rBase, cy + Math.sin(ang) * rBase);
+          ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
+          ctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#030409';
+        ctx.beginPath();
+        ctx.arc(cx, cy, rBase * 0.96, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = this.rgba(cS, 0.9 * exp, 1.35);
+        ctx.lineWidth = Math.max(2, minD * 0.01);
+        ctx.beginPath();
+        ctx.arc(cx, cy, rBase, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (id === 'laser_stage') {
+        for (let i = 0; i < 6; i++) {
+          const ox = w * (0.1 + (i / 5) * 0.8);
+          const sweep = Math.sin(at * (0.95 + i * 0.17) + i * 1.3) * 0.62;
+          const tx = ox + Math.sin(sweep) * h * 0.95;
+          const spread = minD * (0.06 + beat * 0.04);
+          const col = i % 2 === 0 ? cP : cS;
+          const beamGrd = ctx.createLinearGradient(ox, 0, tx, h);
+          beamGrd.addColorStop(0, this.rgba(col, 0.58 * exp, 1.35));
+          beamGrd.addColorStop(1, this.rgba(col, 0.02, 1.0));
+          ctx.fillStyle = beamGrd;
+          ctx.beginPath();
+          ctx.moveTo(ox, 0);
+          ctx.lineTo(tx - spread, h);
+          ctx.lineTo(tx + spread, h);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = this.rgba([1, 1, 1], (0.35 + high * 0.45) * exp, 1.0);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(ox, 0);
+          ctx.lineTo(tx, h);
+          ctx.stroke();
+        }
+        // 28 barras LED en el piso
+        const bw = (w * 0.86) / 28;
+        const bx0 = w * 0.07;
+        for (let i = 0; i < 28; i++) {
+          const bh = Math.max(4, this.barsFast[i] * g * h * 0.34);
+          const pk = this.barsPeak[i] * g * h * 0.34;
+          const col = this.mixColor(cP, cS, i / 27);
+          ctx.fillStyle = this.rgba(col, 0.78 * exp, 1.2);
+          ctx.fillRect(bx0 + i * bw, h - bh - 12, Math.max(2, bw * 0.68), bh);
+          ctx.fillStyle = this.rgba(cS, 0.95 * exp, 1.4);
+          ctx.fillRect(bx0 + i * bw, h - pk - 16, Math.max(2, bw * 0.68), 3);
+        }
+      } else if (id === 'kaleido_mandala') {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(at * 0.25);
+        const folds = 8;
+        for (let f = 0; f < folds; f++) {
+          ctx.save();
+          ctx.rotate((f / folds) * Math.PI * 2);
+          for (let ring = 0; ring < 4; ring++) {
+            const amp = this.barsFast[(ring * 6 + f) % 28] * g;
+            const r1 = minD * (0.08 + ring * 0.085 + bass * 0.03);
+            const r2 = r1 + minD * (0.07 + amp * 0.12);
+            const col = this.mixColor(cP, cS, ring / 3);
+            ctx.strokeStyle = this.rgba(col, (0.36 + amp * 0.5) * exp, 1.25);
+            ctx.lineWidth = 1.6 + beat * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(r1, 0);
+            ctx.quadraticCurveTo((r1 + r2) * 0.55, minD * (0.06 + vocal * 0.06), r2, 0);
+            ctx.quadraticCurveTo((r1 + r2) * 0.55, -minD * (0.06 + vocal * 0.06), r1, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      } else if (id === 'fluid_ink') {
+        for (let s = 0; s < 7; s++) {
+          const col = this.mixColor(cP, cS, s / 6);
+          ctx.beginPath();
+          let px = cx + Math.cos(at * 0.55 + s * 0.9) * minD * 0.26;
+          let py = cy + Math.sin(at * 0.48 + s * 1.2) * minD * 0.22;
+          ctx.moveTo(px, py);
+          for (let k = 1; k <= 18; k++) {
+            const ang = Math.sin(px * 0.008 + t * 0.9 + s) * 2.4 + Math.cos(py * 0.008 - at * 0.7) * 2.4;
+            const step = minD * (0.022 + this.barsFast[(s * 3 + k) % 28] * 0.015 * g);
+            px += Math.cos(ang) * step;
+            py += Math.sin(ang) * step;
+            ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = this.rgba(col, (0.34 + bass * 0.35) * exp, 1.2);
+          ctx.lineWidth = Math.max(2.5, minD * (0.014 + beat * 0.012));
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+      } else if (id === 'plasma_nebula') {
+        for (let i = 0; i < 6; i++) {
+          const x = cx + Math.sin(at * (0.35 + i * 0.07) + i * 1.7) * w * 0.32;
+          const y = cy + Math.cos(at * (0.28 + i * 0.09) + i * 2.1) * h * 0.28;
+          const rad = minD * (0.24 + this.barsSlow[(i * 4) % 28] * 0.18 * g + bass * 0.06);
+          const col = this.mixColor(cP, cS, (i % 3) / 2);
+          const grd = ctx.createRadialGradient(x, y, 0, x, y, rad);
+          grd.addColorStop(0, this.rgba(col, 0.38 * exp, 1.25));
+          grd.addColorStop(0.55, this.rgba(cM, 0.16 * exp, 1.05));
+          grd.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grd;
+          ctx.beginPath();
+          ctx.arc(x, y, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let i = 0; i < 45; i++) {
+          const sx = ((Math.sin(i * 91.7) * 43758.5453) % 1 + 1) % 1;
+          const sy = ((Math.sin(i * 173.3) * 19283.7465) % 1 + 1) % 1;
+          const tw = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(t * (2.5 + (i % 4)) + i), 2);
+          ctx.fillStyle = this.rgba(i % 2 ? cS : [1, 1, 1], tw * (0.38 + high * 0.45) * exp, 1.2);
+          ctx.fillRect(sx * w, sy * h, 2, 2);
+        }
+      } else if (id === 'hyper_tunnel') {
+        const swayX = cx + Math.sin(at * 0.72) * minD * 0.14;
+        const swayY = cy + Math.cos(at * 0.54) * minD * 0.11;
+        for (let i = 0; i < 16; i++) {
+          const z = ((i / 16) + (at * 0.38)) % 1.0;
+          const rad = Math.pow(z, 2.15) * minD * 0.82;
+          const ox = cx + (swayX - cx) * (1 - z);
+          const oy = cy + (swayY - cy) * (1 - z);
+          const bin = Math.min(27, Math.floor(z * 27));
+          const col = this.mixColor(cP, cS, z);
+          ctx.strokeStyle = this.rgba(col, Math.min(1, z * (0.45 + this.barsFast[bin] * 0.65 * g) * exp), 1.25);
+          ctx.lineWidth = 1.2 + z * (2.8 + beat * 2.2);
+          ctx.beginPath();
+          const sides = 10;
+          for (let s = 0; s <= sides; s++) {
+            const a = (s / sides) * Math.PI * 2 + t * 0.35 + z * 1.4;
+            const rr = rad * (1 + 0.08 * Math.sin(a * 3 + t * 2) * (0.4 + bass));
+            const px = ox + Math.cos(a) * rr;
+            const py = oy + Math.sin(a) * rr;
+            if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+      } else if (id === 'aurora_silk') {
+        for (let layer = 0; layer < 4; layer++) {
+          const baseY = h * (0.28 + layer * 0.14);
+          const col = this.mixColor(cP, cS, layer / 3);
+          const segs = 28;
+          for (let i = 0; i < segs; i++) {
+            const x = (i / (segs - 1)) * w;
+            const amp = this.barsFast[i] * g;
+            const wave = Math.sin(i * 0.32 + at * (0.7 + layer * 0.18) + layer * 1.4) * h * 0.085;
+            const yTop = baseY + wave - h * (0.14 + amp * 0.18);
+            const yBot = baseY + wave + h * (0.1 + vocal * 0.08);
+            const grd = ctx.createLinearGradient(x, yTop, x, yBot);
+            grd.addColorStop(0, 'rgba(0,0,0,0)');
+            grd.addColorStop(0.55, this.rgba(col, (0.26 + amp * 0.42) * exp, 1.25));
+            grd.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grd;
+            ctx.fillRect(x - (w / segs) * 0.65, yTop, (w / segs) * 1.35, yBot - yTop);
+          }
+        }
+      } else {
+        // quantum_wave (5 cintas de seda + nodos HDR)
+        for (let rib = 0; rib < 5; rib++) {
+          const col = this.mixColor(cP, cS, rib / 4);
+          const yMid = h * (0.26 + rib * 0.12);
+          ctx.beginPath();
+          for (let i = 0; i < 28; i++) {
+            const x = (i / 27) * w;
+            const env = Math.sin((i / 27) * Math.PI);
+            const amp = (0.35 + this.barsFast[i] * 0.95 * g) * env;
+            const y = yMid + Math.sin(i * 0.48 + at * (1.2 + rib * 0.25) + rib) * h * 0.11 * amp;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            if (i % 4 === (rib % 4) && this.barsFast[i] > 0.32) {
+              ctx.fillStyle = this.rgba(col, (0.45 + beat * 0.45) * exp, 1.35);
+              ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
+            }
+          }
+          ctx.strokeStyle = this.rgba(col, (0.42 + vocal * 0.38) * exp, 1.25);
+          ctx.lineWidth = 2.0 + beat * 1.6;
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+      this.hasRendered = true;
+    }
+
     loop(ts) {
       this.raf = requestAnimationFrame((n) => this.loop(n));
       if (!this.visible || this.paused) {
@@ -986,9 +1471,7 @@ void main() {
         this.fpsEma += (1 / rawDt - this.fpsEma) * 0.08;
       }
 
-      const gl = this.gl;
-      const h = this.getProgram(this.shaderIdx);
-      if (!h || !this.fboW) return;
+      if (this.mode === 'webgl' && (this.contextLost || !this.fboW)) return;
 
       const effSpeed = (this.reducedMotion ? 0.35 : 1.0) * this.tuning.speed;
       this.timeSec = (this.timeSec + dt * effSpeed * 1.05) % (Math.PI * 2 * 600);
@@ -1063,6 +1546,15 @@ void main() {
       }
       const rawFlux = Math.min(1, fluxAcc / (28 * 0.32));
       this.smoothFlux += (rawFlux - this.smoothFlux) * expFactor(dt, rawFlux > this.smoothFlux ? 32 : 9);
+
+      if (this.mode === '2d') {
+        this.render2D(dt);
+        return;
+      }
+
+      const gl = this.gl;
+      const h = this.getProgram(this.shaderIdx);
+      if (!h) return;
 
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, this.specTex);
@@ -1147,8 +1639,14 @@ void main() {
     const nextBtn = document.getElementById('sgm-next-shader');
 
     if (!studio.supported) {
-      if (hudModeEl) hudModeEl.textContent = 'WebGL no disponible en este navegador';
+      if (hudModeEl) hudModeEl.textContent = 'Canvas no disponible en este navegador';
       return;
+    }
+
+    const modeBadgeEl = hudModeEl ? hudModeEl.nextElementSibling : null;
+    if (studio.mode === '2d') {
+      if (hudModeEl) hudModeEl.textContent = 'Canvas 2D (sin WebGL) · Groove 122 BPM';
+      if (modeBadgeEl) modeBadgeEl.textContent = 'CANVAS 2D FALLBACK';
     }
 
     const syncShaderUI = () => {
@@ -1273,8 +1771,16 @@ void main() {
     window.addEventListener('resize', () => studio.resize());
     window.setInterval(() => {
       if (!hudModeEl || !studio.visible || studio.paused) return;
-      const fmt = studio.isHdr16F ? 'RGBA16F HDR' : 'RGBA8';
       const src = studio.synth.active ? 'WebAudio FFT' : 'Groove 122 BPM';
+      if (studio.mode === '2d') {
+        hudModeEl.textContent = `${Math.round(studio.fpsEma)} FPS · Canvas 2D (sin WebGL) · ${src}`;
+        return;
+      }
+      if (studio.contextLost) {
+        hudModeEl.textContent = 'WebGL pausado (contexto GPU perdido)';
+        return;
+      }
+      const fmt = studio.isHdr16F ? 'RGBA16F HDR' : 'RGBA8';
       hudModeEl.textContent = `${Math.round(studio.fpsEma)} FPS · ${studio.fboW}×${studio.fboH} ${fmt} · ${src}`;
     }, 600);
 
