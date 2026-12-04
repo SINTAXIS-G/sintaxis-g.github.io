@@ -684,6 +684,165 @@
   }
   .sgm-table tr:last-child td { border-bottom: 0; }
 
+  .sgm-bench-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.25rem 0 1.4rem;
+  }
+  .sgm-bench-tab {
+    appearance: none;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-dim);
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 999px;
+    padding: 0.56rem 1.05rem;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .sgm-bench-tab:hover {
+    color: #fff;
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+  .sgm-bench-tab[aria-selected="true"] {
+    color: #04131c;
+    background: linear-gradient(90deg, #34d399, #38bdf8);
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  }
+  .sgm-bench-panel[hidden] { display: none; }
+
+  .sgm-bench-subhead {
+    margin: 1.65rem 0 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+  .sgm-bench-subhead:first-child { margin-top: 0; }
+  .sgm-bench-subhead h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    color: #f8fafc;
+  }
+  .sgm-bench-subhead span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  .sgm-table-matrix { min-width: 780px; }
+  .sgm-table-matrix th,
+  .sgm-table-matrix td {
+    padding: 0.64rem 0.62rem;
+    font-size: 0.81rem;
+  }
+  .sgm-table-matrix th:first-child,
+  .sgm-table-matrix td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #0c1220;
+    min-width: 190px;
+    border-right: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .sgm-table-matrix th:first-child { background: #10182a; }
+  .sgm-table-matrix th.is-sgm,
+  .sgm-table-matrix td.is-sgm {
+    background: rgba(52, 211, 153, 0.065);
+  }
+  .sgm-table-matrix th.is-sgm {
+    color: var(--sgm-emerald);
+    border-bottom-color: rgba(52, 211, 153, 0.38);
+  }
+  .sgm-table-matrix tr.is-honest-row td {
+    background: rgba(56, 189, 248, 0.035);
+  }
+  .sgm-table-matrix tr.is-honest-row td:first-child {
+    background: #0d1626;
+    color: #bae6fd;
+  }
+  .sgm-table-matrix td small {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-family: var(--font-sans, inherit);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .sgm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sgm-chip-yes {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+  }
+  .sgm-chip-paid {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+  }
+  .sgm-chip-part {
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.13);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+  .sgm-chip-no {
+    color: #64748b;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .sgm-chip-honest {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+  }
+  .sgm-chip-warn {
+    color: #fb7185;
+    background: rgba(251, 113, 133, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+  }
+  .sgm-bench-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+  }
+  .sgm-bench-note {
+    margin-top: 1.15rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 14px;
+    background: rgba(16, 20, 30, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .sgm-bench-note strong { color: #f8fafc; }
+  .sgm-bar-fill.alt {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+  }
+  .sgm-bar-fill.warn {
+    background: linear-gradient(90deg, #f59e0b, #fb7185);
+  }
+
   /* ---- Screenshots & Lightbox ---- */
   .sgm-shots-grid {
     display: grid;
@@ -990,7 +1149,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software",
       "name": "Sintaxis G Music",
-      "softwareVersion": "7.8.0 (Android) / 0.2.0 (Escritorio)",
+      "softwareVersion": "7.8.1 (Android) / 0.3.0 (Escritorio)",
       "description": "Reproductor de música offline 100 % gratuito para Android, Windows, macOS y Linux: sonido de estudio (C++17 Oboe 64-bit / Rust 32-bit float), karaoke y separación de voces con IA offline, portadas oficiales HD, 14 estilos visuales con 12 shaders HDR, letras sincronizadas, Sintaxis G Pulse 2.0 y conexión Wi-Fi privada Sintaxis Connect.",
       "applicationCategory": "MusicApplication",
       "operatingSystem": "Android 8.0+ (arm64-v8a), Windows 10/11, macOS (Apple Silicon), Linux (x86_64)",
@@ -1063,10 +1222,10 @@
         </p>
 
         <div class="sgm-hud-ribbon" aria-label="Estado técnico del sistema">
-          <span class="sgm-hud-pill"><span class="sgm-dot"></span>155 / 155 TESTS EN VERDE</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot"></span>165 / 165 TESTS EN VERDE</span>
           <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>0 / 117 VSYNCS SALTADOS (PRUEBA 60 FPS)</span>
           <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>WIN x64 · MAC APPLE SILICON · LINUX x64</span>
-          <span class="sgm-hud-pill">76.9 MB RAM · 0 ANUNCIOS</span>
+          <span class="sgm-hud-pill">97.8 MB ACTIVOS · 0.00% REPOSO · 0 ANUNCIOS</span>
         </div>
 
         <div class="sgm-cta-row">
@@ -1080,7 +1239,7 @@
       <aside class="sgm-hero-spec" aria-label="Especificaciones verificadas">
         <div class="sgm-spec-top">
           <span>TELEMETRÍA AUDITADA · ECOSISTEMA</span>
-          <span class="sgm-spec-badge">Android v7.8.0 · PC v0.2.0</span>
+          <span class="sgm-spec-badge">Android v7.8.1 · PC v0.3.0</span>
         </div>
         <div class="sgm-stat-grid">
           <div class="sgm-stat">
@@ -1092,16 +1251,16 @@
             <span>Portada Pura, Sinestesia + 12 máscaras y 14 botoneras</span>
           </div>
           <div class="sgm-stat">
-            <strong>76.9 <em>MB</em></strong>
-            <span>RAM total en Android (4.8× menos que Spotify)</span>
+            <strong>97.8 <em>MB</em></strong>
+            <span>RAM reproduciendo (76.9 MB en frío · 0.00% CPU reposo)</span>
           </div>
           <div class="sgm-stat">
             <strong>43.8 <em>MiB</em></strong>
-            <span>APK arm64 (45.9 MB) · Escritorio nativo 40 MB</span>
+            <span>APK arm64 (45.9 MB) · Hot Resume 53 ms (#1)</span>
           </div>
           <div class="sgm-stat">
-            <strong>123,125 <em>LOC</em></strong>
-            <span>91,979 Android (Kotlin + C++17) · 31,146 PC (Rust + Tauri)</span>
+            <strong>133,658 <em>LOC</em></strong>
+            <span>97,567 Android (Kotlin + C++17) · 36,091 PC (Rust + Tauri)</span>
           </div>
           <div class="sgm-stat">
             <strong>0 <em>bytes GMS</em></strong>
@@ -1165,7 +1324,7 @@
       </article>
     </div>
 
-    <p class="sgm-human-foot">¿Te interesa ver cómo funciona por dentro? Abajo puedes <strong>jugar en vivo con los visuales</strong> directo en tu navegador, ver capturas reales y consultar los benchmarks técnicos contra Spotify y YouTube Music.</p>
+    <p class="sgm-human-foot">¿Te interesa ver cómo funciona por dentro? Abajo puedes <strong>jugar en vivo con los visuales</strong> directo en tu navegador, ver capturas reales y consultar la comparativa auditada contra los <strong>5 reproductores locales líderes de Play Store</strong>, Spotify y YouTube Music.</p>
   </div>
 </section>
 
@@ -1543,91 +1702,406 @@
 <!-- 7. BENCHMARKS AUDITADOS EN HARDWARE REAL -->
 <section class="proj-block" id="benchmarks">
   <div class="wrap">
-    <p class="section-label">07 · Telemetría real en hardware (ADB)</p>
-    <h2>Auditada en un Realme RMX3760 vs. Spotify y YT Music</h2>
-    <p class="lede">Mediciones directas con <code>am start -W</code>, <code>dumpsys gfxinfo framestats</code>, <code>dumpsys meminfo</code> y <code>media.audio_flinger</code> en gama media real (Unisoc T612 · Mali-G57 MP1 · Android 15 · AOT <code>speed-profile</code>):</p>
+    <p class="section-label">07 · Comparativa real en hardware (ADB · 6 reproductores locales + streaming)</p>
+    <h2>Auditada en un Realme RMX3760: qué ofrece cada app y cuánto cuesta en RAM, CPU y taps</h2>
+    <p class="lede">Medir velocidad sin ver qué entrega cada reproductor cuenta solo la mitad de la historia. Auditamos en vivo las <strong>6 apps locales de Android</strong> en un mismo equipo real (Unisoc T612 · 6 GB RAM · Android 15 · misma biblioteca en <code>/sdcard/Music</code>) usando <code>am start -W</code>, <code>dumpsys package/meminfo/audio/jobscheduler</code>, <code>top</code> y <strong>65+ capturas paso a paso</strong>.</p>
 
-    <div class="sgm-bench-bars">
-      <div class="sgm-bench-card">
-        <h3>Memoria RAM Total (TOTAL PSS — menor es mejor)</h3>
-        <div class="sgm-bar-row">
-          <div class="sgm-bar-meta"><span>Sintaxis G Music (con Oboe + ONNX)</span><strong>76.9 MB</strong></div>
-          <div class="sgm-bar-track"><div class="sgm-bar-fill win" style="width:18.3%;"></div></div>
+    <div class="sgm-bench-tabs" role="tablist" aria-label="Tipo de comparativa">
+      <button type="button" class="sgm-bench-tab" role="tab" id="tab-local" aria-selected="true" aria-controls="panel-local">vs. 5 Reproductores Locales (Play Store)</button>
+      <button type="button" class="sgm-bench-tab" role="tab" id="tab-streaming" aria-selected="false" aria-controls="panel-streaming">vs. Spotify y YouTube Music (Eficiencia)</button>
+    </div>
+
+    <!-- PANEL 1: 6 REPRODUCTORES LOCALES -->
+    <div class="sgm-bench-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
+      <div class="sgm-bench-subhead">
+        <h3>A · ¿Qué estás cargando en 97.8 MB? (Matriz de capacidades reales)</h3>
+        <span>Auditado sobre versiones instaladas el 2026-12-04</span>
+      </div>
+
+      <div class="sgm-table-wrap">
+        <table class="sgm-table sgm-table-matrix">
+          <thead>
+            <tr>
+              <th>Capacidad real</th>
+              <th class="is-sgm">Sintaxis G Music<br><small>v7.8.1 · Gratis</small></th>
+              <th>Poweramp<br><small>b1035 · Pago</small></th>
+              <th>Musicolet<br><small>6.14.1 · Freemium</small></th>
+              <th>foobar2000<br><small>2.26.3 · Gratis</small></th>
+              <th>AIMP<br><small>4.31 · Gratis</small></th>
+              <th>Symfonium<br><small>15.1.0 · Pago</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>100 % gratis, sin anuncios ni trial</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ Gratis total</span></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Trial 15 d</span></td>
+              <td><span class="sgm-chip sgm-chip-part">✓ + Pro pago</span></td>
+              <td><span class="sgm-chip sgm-chip-yes">✓ Gratis</span></td>
+              <td><span class="sgm-chip sgm-chip-yes">✓ Gratis</span></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Trial 14 d</span></td>
+            </tr>
+            <tr>
+              <td><strong>DSP 64-bit propio + PEQ + AutoEQ + Crossfeed</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ Completo</span><small>64-bit + AutoEQ + BS2B + FIR</small></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Completo</span><small>64-bit + PEQ + AutoEQ + DVC</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ EQ sistema</span><small>10 bandas Android</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ DSP básico</span><small>Resampler / pitch</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ EQ gráfico</span><small>20 bandas</small></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Completo</span><small>64-bit + PEQ + AutoEQ</small></td>
+            </tr>
+            <tr>
+              <td><strong>Stems / Karaoke con IA 100 % local</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ UVR5 ONNX</span><small>On-device + PC Offload</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+            </tr>
+            <tr>
+              <td><strong>Visualizadores HDR en vivo + estilos Hi-Fi</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ 12 GLSL HDR</span><small>+ 14 estilos / decks</small></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Milkdrop</span><small>Presets .milk</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+            </tr>
+            <tr>
+              <td><strong>Letras sincronizadas LRC + búsqueda integrada</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ LRC + LRCLIB</span><small>Karaoke + ajuste ±2 s</small></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Local/plugin</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Solo local</span><small>LRC + editor manual</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Solo tags</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Solo local</span><small>LRC / SRT</small></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Local/server</span></td>
+            </tr>
+            <tr>
+              <td><strong>Chromecast / DLNA nativo</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ Cast v2 + DLNA</span></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Chromecast</span></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Solo Pro</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ UPnP</span><small>Sin Google Cast</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-paid">$ Cast + Sonos</span></td>
+            </tr>
+            <tr>
+              <td><strong>Sync Wi-Fi directa Celular ↔ PC (sin servidor)</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ TLS 1.3 + QR</span><small>Biblioteca + Bocina LAN</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ SMB / UPnP</span><small>Config. manual</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ SMB/WebDAV</span><small>Config. manual</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Requiere server</span></td>
+            </tr>
+            <tr>
+              <td><strong>Doctor de Biblioteca (duplicados + portadas IA + ID3 + respaldo)</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ Completo</span><small>Duplicados + Real-ESRGAN 4×</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Tags básicos</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Batch ID3</span><small>+ respaldo (sin duplicados/IA)</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Editor ID3</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Vía servidor</span></td>
+            </tr>
+            <tr>
+              <td><strong>Resumen musical privado («Wrapped»)</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ Pulse 2.0</span><small>Tarjetas + rachas + mezclas</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Contadores</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Estadísticas</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ecosistema propio Android + Win + macOS + Linux</strong></td>
+              <td class="is-sgm"><span class="sgm-chip sgm-chip-yes">✓ 4 plataformas</span><small>Kotlin/C++17 + Rust/Tauri</small></td>
+              <td><span class="sgm-chip-no">—</span><small>Solo Android</small></td>
+              <td><span class="sgm-chip-no">—</span><small>Solo Android</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Desktop clásico</span><small>Sin sync P2P</small></td>
+              <td><span class="sgm-chip sgm-chip-part">~ Solo Windows</span></td>
+              <td><span class="sgm-chip-no">—</span><small>Solo Android</small></td>
+            </tr>
+            <tr class="is-honest-row">
+              <td><strong>Dónde otros destacan · Servidores Plex / Jellyfin / Subsonic</strong></td>
+              <td class="is-sgm"><span class="sgm-chip-no">—</span><small>Usa Connect P2P</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ UPnP / SMB</span></td>
+              <td><span class="sgm-chip sgm-chip-part">~ SMB / WebDAV</span></td>
+              <td><span class="sgm-chip sgm-chip-honest">★ Líder</span><small>Plex, Jellyfin, Emby, Kodi</small></td>
+            </tr>
+            <tr class="is-honest-row">
+              <td><strong>Dónde otros destacan · Cero permiso <code>INTERNET</code> estricto</strong></td>
+              <td class="is-sgm"><span class="sgm-chip-no">—</span><small>Solo bajo demanda</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip sgm-chip-honest">★ Estricto</span><small>Sin red en versión Free</small></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+              <td><span class="sgm-chip-no">—</span></td>
+            </tr>
+            <tr class="is-honest-row">
+              <td><strong>Dónde otros destacan · Minimalismo extremo sin visuales ni IA</strong></td>
+              <td class="is-sgm"><small>97.8 MB con todo arriba</small></td>
+              <td><small>97.7 MB</small></td>
+              <td><small>112.8 MB</small></td>
+              <td><span class="sgm-chip sgm-chip-honest">★ 68.6 MB</span><small>269 ms · 100 % inglés</small></td>
+              <td><span class="sgm-chip sgm-chip-honest">★ 14.1 MiB APK</span><small>86.9 MB RAM</small></td>
+              <td><small>133.7 MB</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgm-bench-legend" aria-label="Leyenda de la matriz">
+        <span><span class="sgm-chip sgm-chip-yes">✓ Gratis</span> Incluido sin pago</span>
+        <span><span class="sgm-chip sgm-chip-paid">$ Pago / Trial</span> Requiere licencia o versión Pro</span>
+        <span><span class="sgm-chip sgm-chip-part">~ Parcial</span> Función limitada o manual</span>
+        <span><span class="sgm-chip sgm-chip-honest">★ Líder</span> Ventaja real de la competencia</span>
+      </div>
+
+      <div class="sgm-bench-subhead">
+        <h3>B · Fricción de entrada y consumo real en vivo (RMX3760 · Android 15)</h3>
+        <span>Menor es mejor en ambas gráficas</span>
+      </div>
+
+      <div class="sgm-bench-bars">
+        <div class="sgm-bench-card">
+          <h3>CPU Activa reproduciendo (top · % de 1 núcleo)</h3>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>foobar2000 <small>(sin visuales ni IA)</small></span><strong>6.3%</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill alt" style="width:7.0%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Musicolet <small>(EQ sistema)</small></span><strong>7.0%</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill alt" style="width:7.8%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span><strong>Sintaxis G Music v7.8.1</strong> <small>(C++17 + NEON)</small></span><strong>15.0% (1.88% de 8c)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill win" style="width:16.6%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>AIMP</span><strong>32.7% (2.2×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:36.2%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Poweramp</span><strong>49.3% (3.3×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill warn" style="width:54.6%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Symfonium</span><strong>90.3% (6.0×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill warn" style="width:100%;"></div></div>
+          </div>
         </div>
-        <div class="sgm-bar-row">
-          <div class="sgm-bar-meta"><span>Spotify</span><strong>365.7 MB (4.8×)</strong></div>
-          <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:86.9%;"></div></div>
-        </div>
-        <div class="sgm-bar-row">
-          <div class="sgm-bar-meta"><span>YT Music Oficial</span><strong>420.9 MB (5.5×)</strong></div>
-          <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:100%;"></div></div>
+
+        <div class="sgm-bench-card">
+          <h3>Taps desde cero hasta oír música (Android 15)</h3>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span><strong>Sintaxis G Music</strong> <small>(0 wizards, 0 SAF)</small></span><strong>5 taps (4 tras política)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill win" style="width:33.3%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Symfonium <small>(+ 1 scroll oculto)</small></span><strong>6 taps (~10 con SAF)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:40.0%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Musicolet <small>(wizard 5 pasos)</small></span><strong>7 taps</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:46.7%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Poweramp <small>(+ SAF + 9 globos)</small></span><strong>8 taps</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:53.3%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>AIMP <small>(+ 3 overlays bloqueantes)</small></span><strong>12 taps mín.</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill warn" style="width:80.0%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>foobar2000 <small>(inglés + Ajustes + SAF)</small></span><strong>15 taps</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill warn" style="width:100%;"></div></div>
+          </div>
         </div>
       </div>
 
-      <div class="sgm-bench-card">
-        <h3>Java Heap en RAM (menor es mejor)</h3>
-        <div class="sgm-bar-row">
-          <div class="sgm-bar-meta"><span>Sintaxis G Music</span><strong>5.1 MB</strong></div>
-          <div class="sgm-bar-track"><div class="sgm-bar-fill win" style="width:4.4%;"></div></div>
-        </div>
-        <div class="sgm-bar-row">
-          <div class="sgm-bar-meta"><span>Spotify</span><strong>79.4 MB (15.6×)</strong></div>
-          <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:68.4%;"></div></div>
-        </div>
-        <div class="sgm-bar-row">
-          <div class="sgm-bar-meta"><span>YT Music Oficial</span><strong>116.0 MB (22.7×)</strong></div>
-          <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:100%;"></div></div>
-        </div>
+      <div class="sgm-bench-subhead">
+        <h3>C · Privacidad (<code>dumpsys package</code>) y rendimiento medido en vivo</h3>
+        <span>Mismo RMX3760 · Mediana 3 corridas · Audio confirmado en <code>dumpsys audio</code></span>
+      </div>
+
+      <div class="sgm-table-wrap">
+        <table class="sgm-table sgm-table-matrix">
+          <thead>
+            <tr>
+              <th>Métrica verificada</th>
+              <th class="is-sgm">Sintaxis G Music v7.8.1</th>
+              <th>Poweramp</th>
+              <th>Musicolet</th>
+              <th>foobar2000</th>
+              <th>AIMP</th>
+              <th>Symfonium</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Permisos / GMS / <code>AD_ID</code></strong></td>
+              <td class="is-sgm sgm-win">12 · 0 GMS · No</td>
+              <td>21 · 1 GMS · No</td>
+              <td>16 · 1 GMS · No</td>
+              <td>15 · 0 GMS<small><span class="sgm-chip sgm-chip-warn">MANAGE_ALL_FILES</span></small></td>
+              <td>18 · 0 GMS · No</td>
+              <td>18 · <strong>8 GMS</strong><small><span class="sgm-chip sgm-chip-warn">AD_ID + ADSERVICES</span></small></td>
+            </tr>
+            <tr>
+              <td><strong>Cold Start</strong> (mediana 3×)</td>
+              <td class="is-sgm sgm-win">417 ms<small>379 ms en perfil tibio</small></td>
+              <td>412 ms</td>
+              <td>507 ms</td>
+              <td><strong>269 ms</strong></td>
+              <td>368 ms</td>
+              <td>611 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Hot Resume</strong> (Home → App)</td>
+              <td class="is-sgm sgm-win">53 ms (#1)</td>
+              <td>60 ms</td>
+              <td>68 ms</td>
+              <td>56 ms</td>
+              <td>88 ms</td>
+              <td>85 ms</td>
+            </tr>
+            <tr>
+              <td><strong>RAM Activa</strong> (TOTAL PSS)</td>
+              <td class="is-sgm sgm-win">97.8 MB<small>Native 35.3 · GFX 16.5 MB</small></td>
+              <td>97.7 MB</td>
+              <td>112.8 MB</td>
+              <td><strong>68.6 MB</strong></td>
+              <td>86.9 MB</td>
+              <td>133.7 MB</td>
+            </tr>
+            <tr>
+              <td><strong>CPU Activa</strong> (1 core / total 8c)</td>
+              <td class="is-sgm sgm-win">15.0% / 1.88%<small>RT AudioTrack: 3.5%</small></td>
+              <td>49.3% / 6.17%</td>
+              <td>7.0% / 0.88%</td>
+              <td><strong>6.3% / 0.79%</strong></td>
+              <td>32.7% / 4.08%</td>
+              <td>90.3% / 11.29%</td>
+            </tr>
+            <tr>
+              <td><strong>CPU Reposo 12 s tras pausar</strong></td>
+              <td class="is-sgm sgm-win">0.00% / 0.00%<small>HAL AAudio tracks=0</small></td>
+              <td>0.00% / 0.00%</td>
+              <td>0.33% / 0.04%</td>
+              <td>0.67% / 0.08%</td>
+              <td>0.67% / 0.08%</td>
+              <td>0.00% / 0.00%</td>
+            </tr>
+            <tr>
+              <td><strong>Jobs en segundo plano / Hilos</strong></td>
+              <td class="is-sgm sgm-win">4 jobs · 54 hilos</td>
+              <td>17 jobs · 54 hilos</td>
+              <td>16 jobs · 58 hilos</td>
+              <td>4 jobs · 41 hilos</td>
+              <td>4 jobs · 61 hilos</td>
+              <td>34 jobs · 97 hilos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgm-bench-note">
+        <strong>Lectura honesta del resultado:</strong> si buscas un reproductor minimalista en inglés sin extras visuales ni IA, <strong>foobar2000</strong> es el más liviano; si necesitas 0 permiso de red estricto, <strong>Musicolet Free</strong> destaca; y si tu música vive en servidores <strong>Plex / Jellyfin / Subsonic</strong>, <strong>Symfonium</strong> es la referencia de pago. <strong>Sintaxis G Music v7.8.1</strong> entrega el mayor paquete completo 100 % gratis (DSP 64-bit, IA local, 12 shaders HDR, Cast, Sync PC multiplataforma, Doctor y Pulse) con la <strong>menor fricción de entrada</strong>, los <strong>menores permisos (12, 0 GMS)</strong>, el <strong>Hot Resume #1 (53 ms)</strong>, <strong>3.3× menos CPU que Poweramp</strong>, <strong>15 MB menos RAM que Musicolet</strong> y <strong>0.00 % en reposo</strong>.
       </div>
     </div>
 
-    <div class="sgm-table-wrap">
-      <table class="sgm-table">
-        <thead>
-          <tr>
-            <th>Métrica medida en RMX3760</th>
-            <th>Sintaxis G Music</th>
-            <th>Spotify</th>
-            <th>YT Music Oficial</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Cold Start AOT</strong> (prom. 3 corridas)</td>
-            <td class="sgm-win">561 ms (mín. 387 ms)</td>
-            <td>752 ms</td>
-            <td>1,289 ms</td>
-          </tr>
-          <tr>
-            <td><strong>Hot Resume</strong> (Home → App)</td>
-            <td class="sgm-win">64 ms</td>
-            <td>158 ms</td>
-            <td>136 ms</td>
-          </tr>
-          <tr>
-            <td><strong>Stress Scroll</strong> (8 flings rápidos)</td>
-            <td class="sgm-win">0.00% jank · p99 = 12 ms</td>
-            <td>2.27% jank · p99 = 42 ms</td>
-            <td>3.33% jank · p99 = 57 ms</td>
-          </tr>
-          <tr>
-            <td><strong>CPU en reposo (60 s sin reproducir · picos de tareas en 2.º plano)</strong></td>
-            <td class="sgm-win">0.0% / 5 jobs</td>
-            <td>pico 57.1% / 48 jobs</td>
-            <td>pico 46.4% / 117 jobs</td>
-          </tr>
-          <tr>
-            <td><strong>Peso APK / Hilos / Views</strong></td>
-            <td class="sgm-win">43.8 MiB / 43 / 13</td>
-            <td>134 MiB / 233 / 481</td>
-            <td>80 MiB / 158 / 658</td>
-          </tr>
-          <tr>
-            <td><strong>Estabilidad en prueba medida (Realme RMX3760)</strong></td>
-            <td class="sgm-win" colspan="3">0 / 117 VSyncs saltados en la corrida medida · ΔPresent p50 = 16.62 ms · 0 underruns en AudioOut_D</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- PANEL 2: SPOTIFY Y YOUTUBE MUSIC -->
+    <div class="sgm-bench-panel" id="panel-streaming" role="tabpanel" aria-labelledby="tab-streaming" hidden>
+      <div class="sgm-bench-bars">
+        <div class="sgm-bench-card">
+          <h3>Memoria RAM en reposo frío (TOTAL PSS — menor es mejor)</h3>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Sintaxis G Music (reposo frío · 97.8 MB reproduciendo)</span><strong>76.9 MB</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill win" style="width:18.3%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Spotify</span><strong>365.7 MB (4.8×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:86.9%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>YT Music Oficial</span><strong>420.9 MB (5.5×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="sgm-bench-card">
+          <h3>Java Heap en RAM (menor es mejor)</h3>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Sintaxis G Music</span><strong>4.6–5.1 MB</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill win" style="width:4.4%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>Spotify</span><strong>79.4 MB (15.6×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:68.4%;"></div></div>
+          </div>
+          <div class="sgm-bar-row">
+            <div class="sgm-bar-meta"><span>YT Music Oficial</span><strong>116.0 MB (22.7×)</strong></div>
+            <div class="sgm-bar-track"><div class="sgm-bar-fill" style="width:100%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sgm-table-wrap">
+        <table class="sgm-table">
+          <thead>
+            <tr>
+              <th>Métrica medida en RMX3760</th>
+              <th>Sintaxis G Music (v7.8.1)</th>
+              <th>Spotify</th>
+              <th>YT Music Oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cold Start AOT</strong> (mediana 3 corridas)</td>
+              <td class="sgm-win">417 ms (379 ms perfil tibio)</td>
+              <td>752 ms</td>
+              <td>1,289 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Hot Resume</strong> (Home → App)</td>
+              <td class="sgm-win">53 ms</td>
+              <td>158 ms</td>
+              <td>136 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Stress Scroll</strong> (8 flings rápidos)</td>
+              <td class="sgm-win">0.00% jank · p99 = 12 ms</td>
+              <td>2.27% jank · p99 = 42 ms</td>
+              <td>3.33% jank · p99 = 57 ms</td>
+            </tr>
+            <tr>
+              <td><strong>CPU en reposo / Jobs programados</strong></td>
+              <td class="sgm-win">0.0% / 4 jobs</td>
+              <td>pico 57.1% / 48 jobs</td>
+              <td>pico 46.4% / 117 jobs</td>
+            </tr>
+            <tr>
+              <td><strong>Peso APK / Hilos / Views</strong></td>
+              <td class="sgm-win">43.8 MiB / 54 / 13</td>
+              <td>134 MiB / 233 / 481</td>
+              <td>80 MiB / 158 / 658</td>
+            </tr>
+            <tr>
+              <td><strong>Estabilidad medida (Realme RMX3760)</strong></td>
+              <td class="sgm-win" colspan="3">0 / 117 VSyncs saltados en prueba 60 FPS · ΔPresent p50 = 16.62 ms · 0 underruns en AudioOut_D</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgm-bench-note">
+        <strong>Aclaración justa sobre esta pestaña:</strong> Spotify y YouTube Music ofrecen catálogos masivos en streaming por suscripción (algo que Sintaxis G Music no intenta replicar: es un reproductor para tu propia biblioteca local). Esta tabla mide exclusivamente la eficiencia de memoria, arranque, fluidez y carga en segundo plano sobre el mismo dispositivo Android 15.
+      </div>
     </div>
   </div>
 </section>
@@ -1637,11 +2111,11 @@
   <div class="wrap">
     <p class="section-label">08 · Ecosistema PC + Celular (Windows · macOS · Linux)</p>
     <h2>App de Escritorio nativa + Sintaxis Connect en tu Wi-Fi</h2>
-    <p class="lede">Construida en <strong>Rust + Tauri v2</strong> (<code>31,146 LOC</code> · <code>39</code> tests), la versión de escritorio te da la misma experiencia Obsidiana en tu computadora y se enlaza con tu teléfono por <strong>TLS 1.3 privado en tu Wi-Fi</strong> — sin cuentas, sin nube y sin cables.</p>
+    <p class="lede">Construida en <strong>Rust + Tauri v2</strong> (<code>36,091 LOC</code> · <code>47</code> tests), la versión de escritorio <strong>v0.3.0</strong> te da la misma experiencia Obsidiana en tu computadora y se enlaza con tu teléfono por <strong>TLS 1.3 privado en tu Wi-Fi</strong> — sin cuentas, sin nube y sin cables.</p>
     <div class="pillars">
       <div class="pillar">
-        <div class="name">Reproductor 32-bit Float + Sinestesia + Sync 🎯</div>
-        <p>Motor audiófilo en <code>32-bit float</code> con Consola DSP de 5 bandas en vivo, los <strong>12 shaders WebGL HDR</strong>, <strong>5 decks Hi-Fi</strong> (vinilo, cassette, carrete, VU y mesa de mezcla), <strong>Pulse 2.0</strong> compatible por JSON con Android y sincronización de letras en 1 clic (<code>🎯 Aquí</code> + <code>±2s</code>).</p>
+        <div class="name">Reproductor 32-bit Float + EQ Pro 31 Bandas + Sinestesia</div>
+        <p>Motor audiófilo en <code>32-bit float</code> con <strong>Ecualizador Pro 10/15/31 bandas</strong> (PEQ + AutoEQ + Crossfeed BS2B), los <strong>12 shaders WebGL HDR</strong>, <strong>6 decks Hi-Fi</strong> (vinilo, cassette, carrete, VU, mesa de mezcla y <strong>Rack G-31</strong>), <strong>Pulse 2.0</strong> compatible por JSON con Android y sincronización de letras en 1 clic (<code>🎯 Aquí</code> + <code>±2s</code>).</p>
       </div>
       <div class="pillar">
         <div class="name">Doctor de Biblioteca + Portadas Oficiales 1000×1000</div>
@@ -1662,14 +2136,14 @@
       <span class="sgm-shot-pill">8 capturas reales · clic para ampliar</span>
     </div>
     <p class="sgm-desk-note">
-      Capturas reales tomadas directo sobre la app nativa en Linux x64 (sin mockups). Las vistas del nuevo <strong>Ecualizador Pro 10/15/31 bandas</strong>, <strong>Crossfeed BS2B</strong>, <strong>AutoEQ</strong> y la máscara <strong>Rack G-31</strong> ya están terminadas en la rama de desarrollo <code>v0.3.0</code>; los instaladores públicos de la sección de descarga corresponden actualmente a <code>v0.2.0</code> y recibirán estas mejoras en el siguiente release.
+      Capturas reales tomadas directo sobre <strong>Sintaxis G Music Desktop v0.3.0</strong> en Linux x64 (sin mockups): el <strong>Ecualizador Pro 10/15/31 bandas</strong>, <strong>Crossfeed BS2B</strong>, <strong>AutoEQ</strong>, la máscara <strong>Rack G-31</strong> y <strong>Sintaxis Cast v2 blindado</strong> ya vienen incluidos en los instaladores públicos de abajo.
     </p>
 
     <div class="sgm-desk-grid">
       <figure class="sgm-shot-card">
         <img src="../assets/img/sintaxis-g-music-desktop-rack-g31.webp" alt="Sintaxis G Music Desktop — Máscara PBR Rack G-31 de 31 bandas con analizador RTA y medidores IN/OUT" loading="lazy" width="1280" height="671">
         <figcaption>
-          <span class="sgm-shot-pill hdr">Próx. v0.3.0 · Rack G-31</span>
+          <span class="sgm-shot-pill hdr">v0.3.0 · Rack G-31</span>
           <strong>Máscara Rack G-31 (10 / 15 / 31 bandas 64-bit)</strong>
           Chasis rack 19" en aluminio cepillado con faders LED sobre analizador RTA a 60 FPS, modo <em>Draw</em>, comparador A/B, Auto-Headroom y medidores estéreo IN/OUT.
         </figcaption>
@@ -1705,7 +2179,7 @@
       <figure class="sgm-shot-card">
         <img src="../assets/img/sintaxis-g-music-desktop-dsp.webp" alt="Sintaxis G Music Desktop — Pestaña Audio DSP con gráfica de frecuencia H(f) y 31 bandas ISO" loading="lazy" width="1280" height="671">
         <figcaption>
-          <span class="sgm-shot-pill">Próx. v0.3.0 · Audio DSP</span>
+          <span class="sgm-shot-pill">v0.3.0 · Audio DSP</span>
           <strong>Audio DSP · Interruptor 10 / 15 / 31 bandas + AutoEQ</strong>
           Motor Biquad <code>f64</code> en Rust con curva interactiva <code>H(f)</code>, espectro FFT en vivo, importador AutoEQ <code>.txt</code>, Crossfeed BS2B y Mesa SSL superpuesta.
         </figcaption>
@@ -1774,8 +2248,8 @@
     <h2>Kotlin + C++17 en Android, Rust + Tauri en PC — cero rastreo</h2>
     <div class="proj-split">
       <div class="proj-split-text">
-        <p><strong class="k-strong">123,125 líneas verificadas en el ecosistema:</strong> <code>91,979 LOC</code> en Android (138 archivos Kotlin + 19 C++17, 7 librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>31,146 LOC</code> en la app de escritorio (23 archivos Rust + 11 UI Tauri/WebGL).</p>
-        <p><strong class="k-strong">155 pruebas unitarias en verde (0 fallos):</strong> <strong>116 pruebas JUnit4 en 16 suites</strong> en Android + <strong>39 pruebas Rust</strong> en escritorio cubriendo Cast v2, aislamiento LAN RFC 1918, Sintaxis Connect TLS 1.3 + QR ISO 18004, fidelidad DSP, shaders GLSL HDR, ONNX Stems/Real-ESRGAN, Doctor SHA-256, Pulse 2.0 y escritor binario de etiquetas.</p>
+        <p><strong class="k-strong">133,658 líneas verificadas en el ecosistema:</strong> <code>97,567 LOC</code> en Android (154 archivos Kotlin + 19 C++17, 7 librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>36,091 LOC</code> en la app de escritorio (22 archivos Rust + 12 UI Tauri/WebGL).</p>
+        <p><strong class="k-strong">165 pruebas unitarias en verde (0 fallos):</strong> <strong>118 pruebas JUnit4 en 16 suites</strong> en Android + <strong>47 pruebas Rust</strong> en escritorio cubriendo Cast v2, aislamiento LAN RFC 1918, Sintaxis Connect TLS 1.3 + QR ISO 18004, fidelidad DSP 10/15/31 bandas + AutoEQ + BS2B, shaders GLSL HDR, ONNX Stems/Real-ESRGAN, Doctor de duplicados + SHA-256, Pulse 2.0 y escritor binario de etiquetas.</p>
         <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse nunca salen de tus equipos. La red solo se usa si tú activas una función opcional puntual. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
       </div>
       <div class="note-box note-box-flush">
@@ -1791,46 +2265,46 @@
   <div class="wrap">
     <p class="section-label">11 · Descarga directa</p>
     <h2>100 % gratis, sin anuncios, sin cuentas ni suscripciones</h2>
-    <p class="lede"><strong class="k-strong">Android (v7.8.0 · <code>arm64-v8a</code>):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe, ONNX Runtime y Real-ESRGAN 4× embebido). También en revisión en <strong>HUAWEI AppGallery</strong>.</p>
+    <p class="lede"><strong class="k-strong">Android (v7.8.1 · <code>arm64-v8a</code>):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe Auto-Standby 0.00%, ARM64 NEON, Doctor de Duplicados PRO, ONNX Runtime y Real-ESRGAN 4× embebido). También en revisión en <strong>HUAWEI AppGallery</strong>.</p>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.0-arm64.apk">⬇ Descargar APK Android (45.9 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-arm64.apk">⬇ Descargar APK Android v7.8.1 (45.9 MB)</a>
       <a class="sgm-btn-ghost" href="#sinestesia">↑ Probar Estudio Sinestesia</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Política de privacidad</a>
     </div>
 
-    <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">App de Escritorio + Sintaxis Connect (v0.2.0):</strong> reproductor nativo con biblioteca compartida, Estudio IA (Stems + PC Offload), Pulse 2.0, Doctor de Biblioteca 1000×1000 y envío por Wi-Fi sin cables.</p>
+    <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">App de Escritorio + Sintaxis Connect (v0.3.0):</strong> reproductor nativo con <strong>Ecualizador Pro 10/15/31 bandas</strong> (PEQ + AutoEQ + Crossfeed BS2B), máscara <strong>Rack G-31</strong>, <strong>Sintaxis Cast v2</strong>, biblioteca compartida, Estudio IA (Stems + PC Offload), Pulse 2.0, Doctor de Biblioteca 1000×1000 y envío por Wi-Fi sin cables.</p>
 
     <div class="sgm-platform-strip" aria-label="Arquitecturas soportadas">
       <div class="sgm-platform-item">
         <strong>Android</strong>
         <span>arm64-v8a · Android 8.0+</span>
-        <small>APK nativo (v7.8.0)</small>
+        <small>APK nativo (v7.8.1)</small>
       </div>
       <div class="sgm-platform-item">
         <strong>Windows</strong>
         <span>x64 (64-bit) · Win 10/11</span>
-        <small>Instalador .exe y .msi</small>
+        <small>Instalador .exe y .msi (v0.3.0)</small>
       </div>
       <div class="sgm-platform-item">
         <strong>macOS</strong>
         <span>Apple Silicon (M1–M4)</span>
-        <small>aarch64 .dmg · Mac Intel no soportada</small>
+        <small>aarch64 .dmg (v0.3.0) · Intel no soportada</small>
       </div>
       <div class="sgm-platform-item">
         <strong>Linux</strong>
         <span>x64 (amd64)</span>
-        <small>.deb (Ubuntu/Debian) y AppImage</small>
+        <small>.deb y AppImage (v0.3.0)</small>
       </div>
     </div>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64-setup.exe">⬇ Windows (.exe · 11 MB)</a>
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg · 14.8 MB)</a>
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_amd64.deb">⬇ Linux Ubuntu/Debian (.deb · 16.6 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_x64-setup.exe">⬇ Windows (.exe · 11.1 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg · 14.9 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_amd64.deb">⬇ Linux Ubuntu/Debian (.deb · 16.7 MB)</a>
     </div>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_amd64.AppImage">Linux AppImage (93.7 MB)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.2.0_x64_en-US.msi">Windows (.msi · 25 MB)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.0">Ver todos los instaladores y CLI</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_amd64.AppImage">Linux AppImage (93.9 MB)</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_x64_en-US.msi">Windows (.msi · 25.3 MB)</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.1">Ver todos los instaladores y CLI</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
       <a class="sgm-btn-ghost" href="../index.html">← Volver al ecosistema SINTAXIS G</a>
     </div>
@@ -1866,5 +2340,30 @@
 <script src="../js/main.js"></script>
 <script src="../js/blueprint-fx.js"></script>
 <script src="../js/music-shader-studio.js?v=7.8.1"></script>
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('.sgm-bench-tab'));
+  if (!tabs.length) return;
+  function activate(tab) {
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !active;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => activate(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        activate(next);
+        next.focus();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
