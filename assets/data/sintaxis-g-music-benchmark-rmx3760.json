@@ -628,5 +628,66 @@
     "idle_threads": 53,
     "resume_post_standby_ok": true
   },
-  "full_evidence_archive_url": "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-benchmark-evidencia-RMX3760.zip"
+  "full_evidence_archive_url": "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-benchmark-evidencia-RMX3760.zip",
+  "test_conditions_local_players": {
+    "audio_output": "Internal phone speaker (Realme RMX3760, Android 15)",
+    "equalizer_and_dsp": "Default / flat EQ across all 6 players (no extra bass boost, reverb or convolver enabled)",
+    "visualizers": "Disabled / standard library or now-playing UI in foreground (no live HDR shader running during CPU benchmark)",
+    "test_track": "Same local .m4a (AAC 128 kbps, 44.1 kHz) stored in /sdcard/Music",
+    "playback_verification": "Confirmed via adb shell dumpsys audio (state:started >= 1) during active sample and state:started == 0 after 12s pause",
+    "multi_process_accounting": "All matching process PIDs summed via ps -A (e.g. in.krosbits.musicolet + :musicolet)",
+    "art_compilation": "speed-profile AOT compiled prior to final cold/hot/active measurements"
+  },
+  "streaming_efficiency_and_framestats_audit": {
+    "note": "Separate benchmark suite on the same Realme RMX3760 (Android 15, speed-profile AOT) comparing cold-idle memory, Java Heap, scroll framestats (gfxinfo) and 60 FPS shader VSync stability against Spotify and YouTube Music. Cold-idle RAM (76.9 MB) was measured without active playback or Connect LAN library linked; active playback RAM in v7.8.1 with Connect LAN linked is 97.8 MB (102.4 MB after pause) as recorded in sintaxis_g_music_v781_final.",
+    "commands": {
+      "scroll_framestats": "adb shell dumpsys gfxinfo <pkg> framestats",
+      "audio_flinger": "adb shell dumpsys media.audio_flinger",
+      "memory_cold_idle": "adb shell dumpsys meminfo <pkg>"
+    },
+    "cold_idle_memory_pss_mb": {
+      "sintaxis_g_music": 76.9,
+      "spotify": 365.7,
+      "yt_music_official": 420.9
+    },
+    "java_heap_mb": {
+      "sintaxis_g_music": 5.1,
+      "spotify": 79.4,
+      "yt_music_official": 116.0
+    },
+    "streaming_competitors_reference": {
+      "spotify": {
+        "cold_start_avg_ms": 752,
+        "hot_resume_ms": 158,
+        "stress_scroll_jank_pct": 2.27,
+        "stress_scroll_p99_ms": 42,
+        "idle_cpu_peak_pct": 57.1,
+        "scheduled_jobs": 48,
+        "threads": 233,
+        "views": 481,
+        "apk_mib": 134
+      },
+      "yt_music_official": {
+        "cold_start_avg_ms": 1289,
+        "hot_resume_ms": 136,
+        "stress_scroll_jank_pct": 3.33,
+        "stress_scroll_p99_ms": 57,
+        "idle_cpu_peak_pct": 46.4,
+        "scheduled_jobs": 117,
+        "threads": 158,
+        "views": 658,
+        "apk_mib": 80
+      }
+    },
+    "sintaxis_g_music_framestats_and_vsync": {
+      "stress_scroll_8_flings_jank_pct": 0.0,
+      "stress_scroll_p50_ms": 8,
+      "stress_scroll_p99_ms": 12,
+      "vsync_dropped": 0,
+      "vsync_total": 117,
+      "delta_display_present_p50_ms": 16.62,
+      "delta_display_present_max_ms": 16.64,
+      "audio_out_d_underruns": 0
+    }
+  }
 }

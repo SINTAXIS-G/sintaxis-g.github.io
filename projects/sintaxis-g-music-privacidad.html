@@ -242,18 +242,30 @@
       <li><strong class="k-strong">Ajustes de audio y DSP:</strong> perfiles del ecualizador paramétrico de 10 bandas (incluyendo memoria por dispositivo de salida), perfiles AutoEQ (catálogo de 54 perfiles 100 % offline), crossfeed, ReplayGain, Convolver FIR (<code>.wav</code> locales), crossfade y posición de faders de la Consola SSL-4000.</li>
       <li><strong class="k-strong">Preferencias visuales y caché GPU:</strong> estilo activo (los 14 estilos incluido <em>Sinestesia</em>), shader HDR seleccionado, perillas del Modularizador Visual y una caché local acotada de programas GLSL compilados (<code>*.glbin</code>, máximo 24 archivos en la caché interna de la app) para acelerar el arranque gráfico sin recomponer shaders.</li>
       <li><strong class="k-strong">Historial de Sintaxis G Pulse:</strong> registro local de qué pistas escuchaste, cuándo y cuánto tiempo, guardado en un archivo privado y recortado automáticamente a los últimos 6,000 eventos.</li>
-      <li><strong class="k-strong">Modelos y archivos de IA on-device:</strong> el modelo Real-ESRGAN 4× de mejora de carátulas viene embebido en el APK y corre 100 % offline; los modelos opcionales UVR5 de separación de Stems y los WAV exportados se guardan únicamente en tu teléfono.</li>
-      <li><strong class="k-strong">Caché de carátulas, letras y huellas TLS TOFU:</strong> carátulas/letras locales y huellas criptográficas de dispositivos Cast o PCs autorizadas vía Sintaxis Connect.</li>
+      <li><strong class="k-strong">Modelos y archivos de IA on-device:</strong> el modelo Real-ESRGAN 4× de mejora de carátulas viene embebido en el APK y corre 100 % offline; los modelos opcionales UVR5 de separación de Stems y los WAV/stems generados en el teléfono se guardan en tu almacenamiento local (y si optas por acelerarlos en tu PC mediante PC Offload, el flujo queda detallado en la sección D).</li>
+      <li><strong class="k-strong">Caché de carátulas, letras, duplicados ocultos y huellas TLS TOFU:</strong> carátulas/letras locales, la lista local de copias duplicadas ocultas en el Doctor de Biblioteca (<code>hiddenTrackIds</code>, sin borrar archivos de tu PC) y huellas criptográficas de dispositivos Cast o PCs autorizadas vía Sintaxis Connect.</li>
       <li><strong class="k-strong">Credenciales de scrobbling (solo si lo activas):</strong> clave de sesión de Last.fm (nunca tu contraseña) o token personal de ListenBrainz, junto con la cola offline local de envíos pendientes.</li>
     </ul>
 
     <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">B · Almacenamiento exclusivo en Escritorio (Windows, macOS y Linux)</h3>
     <ul class="legal-list">
-      <li><strong class="k-strong">Carpeta de configuración local:</strong> en Linux (<code>~/.config/sintaxis-connect/</code>), Windows (<code>%APPDATA%\sintaxis-connect\</code>) y macOS (<code>~/Library/Application Support/sintaxis-connect/</code>), la app guarda <code>config.json</code> (carpetas de música, nombre del equipo y dispositivos emparejados con hashes SHA-256 de sus tokens), <code>user_data.json</code> (favoritos, playlists, recientes y offsets de letras), <code>pulse_history.json</code> (mismo formato compatible con Android, acotado a 6,000 eventos) y <code>eq_config.json</code> (tu curva de ecualización y BS2B).</li>
+      <li><strong class="k-strong">Carpeta de configuración local:</strong> en Linux (<code>~/.config/sintaxis-connect/</code>), Windows (<code>%APPDATA%\sintaxis-connect\</code>) y macOS (<code>~/Library/Application Support/sintaxis-connect/</code>), la app guarda <code>config.json</code> (carpetas de música, nombre del equipo y dispositivos emparejados con hashes SHA-256 de sus tokens), <code>user_data.json</code> (favoritos, playlists, recientes y offsets de letras), <code>pulse_history.json</code> (mismo formato JSON compatible con Android, acotado a 6,000 eventos) y <code>eq_config.json</code> (tu Ecualizador Pro de 10/15/31 bandas, perfiles AutoEQ y Crossfeed BS2B).</li>
       <li><strong class="k-strong">Certificado TLS 1.3 propio:</strong> generado localmente una sola vez para cifrar Sintaxis Connect en tu red LAN. Nunca se comparte fuera de tu red local.</li>
       <li><strong class="k-strong">Cachés de Doctor, letras e IA local:</strong> subcarpetas locales para letras (<code>lyrics_cache/</code>), portadas oficiales 1000×1000 (<code>official_art/</code>), carátulas restauradas 4× (<code>ai_artwork/</code>), modelos ONNX descargados bajo demanda (<code>ai_models/</code>) y stems separados (<code>ai_stems/</code>) que puedes eliminar en 1 clic desde Estudio IA.</li>
       <li><strong class="k-strong">Archivos temporales de procesamiento IA y Cast:</strong> al recibir audio en modo altavoz, separar stems o adaptar un archivo a WAV PCM para Google Cast, los temporales se crean en la carpeta temporal del sistema operativo (<code>/tmp</code> o equivalente), se reemplazan al cambiar de pista y jamás salen de tu red local.</li>
       <li><strong class="k-strong">Edición de etiquetas (Doctor):</strong> solo modifica metadatos o portadas dentro de tus propios archivos MP3/FLAC/M4A cuando tú lo ejecutas explícitamente.</li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">C · Datos transferidos entre Android y PC cuando autorizas Sintaxis Connect</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Solo bajo aprobación explícita en tu Wi-Fi:</strong> nada se transfiere hasta que vinculas ambos equipos mediante aprobación en 1 toque o código QR/PIN efímero sobre <strong>TLS 1.3 con pinning SHA-256 (TOFU)</strong> dentro de tu red privada LAN (<code>RFC 1918</code>), sin pasar por nube ni servidores externos.</li>
+      <li><strong class="k-strong">Qué viaja en la red local:</strong> catálogo de metadatos de tu PC para navegarlo desde el celular, transmisión de audio en vivo (biblioteca de PC → celular o celular → bocinas de PC), envío voluntario de archivos de música (QR / lote PC → celular) e intercambio manual de respaldos <code>JSON</code> de Sintaxis G Pulse cuando tú decides exportarlos o importarlos entre equipos.</li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">D · Procesamiento IA delegado al PC (PC Offload) y sus resultados</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Aceleración local opcional:</strong> si eliges separar voces/stems (UVR5) usando tu computadora conectada en el mismo Wi-Fi, Android envía temporalmente el archivo de audio por la sesión cifrada TLS 1.3 de Sintaxis Connect directamente a tu propia PC.</li>
+      <li><strong class="k-strong">Procesamiento y almacenamiento del resultado:</strong> la PC ejecuta el modelo ONNX 100 % offline en su CPU, devuelve las pistas separadas al teléfono para que queden guardadas en tu almacenamiento local de Android (con copia local opcional en <code>ai_stems/</code> del escritorio) y nunca sube el audio a Internet ni a servidores de terceros.</li>
     </ul>
   </div>
 </section>
@@ -290,7 +302,7 @@
           <tr>
             <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
             <td>Solicitud del archivo ONNX del modelo UVR5 elegido y tu IP.</td>
-            <td>Solo cuando decides descargar un modelo de Stems IA. Se verifica su hash <strong>SHA-256</strong> antes de instalarlo; la separación de audio ocurre 100 % en el teléfono.</td>
+            <td>Solo cuando decides descargar un modelo de Stems IA. Se verifica su hash <strong>SHA-256</strong> antes de instalarlo; la separación de audio ocurre 100 % en tu propio equipo (en tu teléfono o, si activas PC Offload, en tu propia computadora vía LAN privada).</td>
             <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
           </tr>
           <tr>
