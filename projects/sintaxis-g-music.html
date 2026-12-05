@@ -2281,8 +2281,8 @@
         <p><strong>Freeware propietario (código cerrado, no open source)</strong> — igual que Poweramp, Musicolet o AIMP. Nació para uso diario personal y como carta de presentación técnica real de ingeniería local-first de SINTAXIS G: sin inversionistas, sin anuncios, sin suscripciones y sin necesidad de vender ni recolectar tus datos.</p>
       </div>
       <div class="pillar">
-        <div class="name">Integridad, builds y reportes de seguridad</div>
-        <p>Los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y cada archivo incluye su huella verificable en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (comprobable con <code>sha256sum -c</code> o subiendo el binario/hash a VirusTotal). Reportes de seguridad vía <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
+        <div class="name">Integridad, VirusTotal y reportes de seguridad</div>
+        <p>Los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y cada archivo incluye su huella en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> junto a sus reportes públicos en <strong>VirusTotal</strong> (<strong>0/67</strong> Android APK, <strong>0/62</strong> Windows MSI y <strong>0/61</strong> Linux DEB). Reportes de seguridad vía <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
       </div>
       <div class="pillar">
         <div class="name">Evidencia auditable y reproducible</div>
@@ -2329,25 +2329,26 @@
       </div>
     </div>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_x64-setup.exe">⬇ Windows (.exe · 11.1 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_x64_en-US.msi">⬇ Windows (.msi · 25.3 MB · 0/62 VT)</a>
       <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg · 14.9 MB)</a>
       <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_amd64.deb">⬇ Linux Ubuntu/Debian (.deb · 16.7 MB)</a>
     </div>
     <div class="sgm-cta-row">
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_x64-setup.exe">Windows NSIS (.exe · 11.1 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_amd64.AppImage">Linux AppImage (93.9 MB)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.3.0_x64_en-US.msi">Windows (.msi · 25.3 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.1">Ver todos los instaladores y CLI</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
       <a class="sgm-btn-ghost" href="../index.html">← Volver al ecosistema SINTAXIS G</a>
     </div>
 
     <div class="sgm-install-note">
-      <strong>Nota rápida al instalar (software independiente sin firma comercial):</strong>
+      <strong>Nota rápida al instalar y escaneos públicos en VirusTotal (auditados el 4 de diciembre de 2026):</strong>
       <ul>
-        <li><strong>Android:</strong> al abrir el APK, tu teléfono te pedirá habilitar <em>«Instalar apps desconocidas»</em> una sola vez.</li>
-        <li><strong>Windows:</strong> si SmartScreen muestra aviso de editor independiente, toca <em>Más información → Ejecutar de todas formas</em>.</li>
-        <li><strong>macOS (Apple Silicon):</strong> arrastra la app a <em>Aplicaciones</em>; la primera vez ábrela con clic derecho → <em>Abrir</em>.</li>
-        <li><strong>Verificación de integridad:</strong> puedes comprobar cada instalador contra las huellas publicadas en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</li>
+        <li><strong>Android:</strong> al abrir el APK, tu teléfono te pedirá habilitar <em>«Instalar apps desconocidas»</em> una sola vez. Reporte VirusTotal: <a href="https://www.virustotal.com/gui/file/6aafa0ee8710eacc03d250aa5665084bab1ddf6544243c3d6a176a1ee6e25e98" target="_blank" rel="noopener"><strong>0 / 67 limpio</strong> (<code>SintaxisGMusic-v7.8.1-arm64.apk</code>)</a>.</li>
+        <li><strong>Windows:</strong> si SmartScreen muestra aviso de editor independiente, toca <em>Más información → Ejecutar de todas formas</em>. Reportes VirusTotal: <a href="https://www.virustotal.com/gui/file/64754e51c7ac41e4c51b9a2f0a58f858cc217eeed4ae3bdd7aa6811a48e5ac4c" target="_blank" rel="noopener"><strong>0 / 62 limpio</strong> (<code>.msi</code> recomendado)</a> · <a href="https://www.virustotal.com/gui/file/e2f51a7ded19fd5ac9ba45e7e5441043c1be69667261a2e19dbaa6d00157e81f" target="_blank" rel="noopener">1 / 69 (<code>.exe</code> NSIS)</a> — único falso positivo heurístico <code>.susgen</code> de MaxSecure en el empaquetador NSIS sin firma EV; el <code>.msi</code> contiene el mismo binario compilado en GitHub Actions con 0 detecciones.</li>
+        <li><strong>Linux:</strong> reporte VirusTotal <a href="https://www.virustotal.com/gui/file/eb59324bc7994dd2d7cf01def007591709f973ee26f80ec25607d26ee82a2cd2" target="_blank" rel="noopener"><strong>0 / 61 limpio</strong> (<code>.deb</code>)</a>.</li>
+        <li><strong>macOS (Apple Silicon):</strong> arrastra la app a <em>Aplicaciones</em>; la primera vez ábrela con clic derecho → <em>Abrir</em>. Reporte VirusTotal: <a href="https://www.virustotal.com/gui/file/d9774f9472b6edb82ff64d812d08eb99bd8ff2f8542fedc92c17236097ba2db2" target="_blank" rel="noopener">1 / 61 (<code>.dmg</code>)</a> — único falso positivo genérico de machine learning (<code>Wacatac.C!ml</code>) en contenedor sin notarización Apple; 60/61 motores limpios.</li>
+        <li><strong>Verificación de integridad:</strong> puedes comprobar cada instalador contra las huellas publicadas en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (coinciden exactamente con los hashes de los reportes de arriba).</li>
       </ul>
     </div>
   </div>
