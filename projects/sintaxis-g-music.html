@@ -190,62 +190,51 @@
   .sgm-devices-stage {
     position: relative;
     z-index: 1;
-    padding: 0 5% 36px 2%;
+    padding: 0 3% 28px 0;
   }
-  .sgm-laptop {
+  .sgm-desktop-win {
     position: relative;
     width: 92%;
-  }
-  .sgm-laptop-lid {
-    position: relative;
-    background: #07080c;
-    padding: 9px 9px 11px;
-    border-radius: 15px 15px 4px 4px;
+    background: #0b0e16;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.24);
     box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
-      0 0 0 1.5px rgba(203, 213, 225, 0.34),
-      0 22px 54px rgba(0, 0, 0, 0.72);
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 26px 60px rgba(0, 0, 0, 0.78);
   }
-  .sgm-laptop-lid::before {
-    content: "";
-    position: absolute;
-    top: 3.5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
+  .sgm-win-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.5rem 0.78rem;
+    background: linear-gradient(180deg, rgba(22, 27, 40, 0.96), rgba(13, 17, 26, 0.96));
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .sgm-win-dot {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #1e293b;
-    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
+    background: rgba(148, 163, 184, 0.32);
+  }
+  .sgm-win-dot:nth-child(1) { background: rgba(251, 113, 133, 0.65); }
+  .sgm-win-dot:nth-child(2) { background: rgba(251, 191, 36, 0.65); }
+  .sgm-win-dot:nth-child(3) { background: rgba(52, 211, 153, 0.65); }
+  .sgm-win-title {
+    margin-left: 0.38rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .sgm-laptop-screen {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 6px;
     background: #07080d;
-  }
-  .sgm-laptop-base {
-    position: relative;
-    width: 112%;
-    margin-left: -6%;
-    height: 13px;
-    border-radius: 2px 2px 11px 11px;
-    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 38%, #94a3b8 72%, #475569 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.75),
-      0 20px 44px rgba(0, 0, 0, 0.85);
-  }
-  .sgm-laptop-base::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 15%;
-    height: 4px;
-    border-radius: 0 0 5px 5px;
-    background: linear-gradient(180deg, #64748b, #94a3b8);
   }
   .sgm-phone {
     position: absolute;
@@ -1501,11 +1490,14 @@
 
       <aside class="sgm-hero-showcase" aria-label="Vista previa real de Sintaxis G Music en PC y Android">
         <div class="sgm-devices-stage">
-          <div class="sgm-laptop">
-            <div class="sgm-laptop-lid">
-              <img class="sgm-laptop-screen" src="../assets/img/sintaxis-g-music-desktop-sinestesia.webp" alt="Sintaxis G Music Desktop v0.3.0 reproduciendo en modo Sinestesia Horizonte Synth" width="1280" height="671">
+          <div class="sgm-desktop-win">
+            <div class="sgm-win-bar" aria-hidden="true">
+              <span class="sgm-win-dot"></span>
+              <span class="sgm-win-dot"></span>
+              <span class="sgm-win-dot"></span>
+              <span class="sgm-win-title">Sintaxis G Music · Escritorio v0.3.0</span>
             </div>
-            <div class="sgm-laptop-base" aria-hidden="true"></div>
+            <img class="sgm-laptop-screen" src="../assets/img/sintaxis-g-music-desktop-sinestesia.webp" alt="Sintaxis G Music Desktop v0.3.0 reproduciendo en modo Sinestesia Horizonte Synth" width="1280" height="671">
           </div>
           <a class="sgm-phone" href="#capturas" aria-label="Ver galería completa de capturas reales">
             <div class="sgm-phone-screen-wrap">
