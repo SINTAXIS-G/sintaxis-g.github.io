@@ -172,52 +172,144 @@
   }
   .sgm-dl-micro strong { color: #cbd5e1; }
 
-  /* ---- Hero Visual Showcase (Real Desktop + Android Screenshots) ---- */
+  /* ---- Hero Visual Showcase (Realistic Floating Laptop + Phone) ---- */
   .sgm-hero-showcase {
-    background: linear-gradient(160deg, rgba(16, 22, 36, 0.92), rgba(9, 12, 20, 0.96));
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    border-radius: 22px;
-    padding: 1rem 1.05rem 1.05rem;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
-  }
-  .sgm-showcase-stage {
     position: relative;
-    padding: 0 0 1.4rem 0;
+    padding: 0.4rem 0.6rem 0;
   }
-  .sgm-showcase-desk {
+  .sgm-hero-showcase::before {
+    content: "";
+    position: absolute;
+    inset: -10% -6% 12% -6%;
+    background:
+      radial-gradient(ellipse 68% 55% at 46% 45%, rgba(217, 179, 86, 0.16), transparent 68%),
+      radial-gradient(ellipse 52% 48% at 78% 62%, rgba(56, 189, 248, 0.14), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .sgm-devices-stage {
+    position: relative;
+    z-index: 1;
+    padding: 0 5% 36px 2%;
+  }
+  .sgm-laptop {
+    position: relative;
+    width: 92%;
+  }
+  .sgm-laptop-lid {
+    position: relative;
+    background: #07080c;
+    padding: 9px 9px 11px;
+    border-radius: 15px 15px 4px 4px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+      0 0 0 1.5px rgba(203, 213, 225, 0.34),
+      0 22px 54px rgba(0, 0, 0, 0.72);
+  }
+  .sgm-laptop-lid::before {
+    content: "";
+    position: absolute;
+    top: 3.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #1e293b;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
+  }
+  .sgm-laptop-screen {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 13px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
-  }
-  .sgm-showcase-phone {
-    position: absolute;
-    right: 0.65rem;
-    bottom: 0;
-    width: clamp(108px, 28%, 146px);
-    height: auto;
-    display: block;
-    border-radius: 16px;
-    border: 2px solid rgba(56, 189, 248, 0.55);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.82), 0 0 22px rgba(56, 189, 248, 0.24);
+    border-radius: 6px;
     background: #07080d;
   }
+  .sgm-laptop-base {
+    position: relative;
+    width: 112%;
+    margin-left: -6%;
+    height: 13px;
+    border-radius: 2px 2px 11px 11px;
+    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 38%, #94a3b8 72%, #475569 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      0 20px 44px rgba(0, 0, 0, 0.85);
+  }
+  .sgm-laptop-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 4px;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(180deg, #64748b, #94a3b8);
+  }
+  .sgm-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 31%;
+    min-width: 118px;
+    max-width: 162px;
+    padding: 5px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #272d3a, #090b10 42%, #1a1f2b);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 0 0 1.5px rgba(203, 213, 225, 0.34),
+      0 26px 56px rgba(0, 0, 0, 0.90),
+      0 0 28px rgba(217, 179, 86, 0.16);
+    z-index: 3;
+    transition: transform 0.24s ease;
+  }
+  .sgm-phone:hover { transform: translateY(-4px); }
+  .sgm-phone-screen-wrap {
+    position: relative;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #07080d;
+  }
+  .sgm-phone-screen-wrap::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24%;
+    height: 5px;
+    border-radius: 999px;
+    background: #050608;
+    z-index: 2;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .sgm-phone-screen {
+    width: 100%;
+    height: auto;
+    display: block;
+    padding-top: 8px;
+    background: #090b08;
+  }
   .sgm-changelog-mini {
-    margin-top: 0.75rem;
-    padding-top: 0.72rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
-    font-size: 0.77rem;
-    line-height: 1.52;
+    position: relative;
+    z-index: 1;
+    margin-top: 1.05rem;
+    padding: 0.78rem 0.95rem;
+    border-radius: 14px;
+    background: rgba(12, 16, 26, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.76rem;
+    line-height: 1.5;
     color: var(--text-dim);
   }
   .sgm-changelog-mini strong { color: #f8fafc; }
   .sgm-changelog-mini ul {
-    margin: 0.3rem 0 0.45rem 1rem;
+    margin: 0.28rem 0 0.42rem 1rem;
     padding: 0;
   }
-  .sgm-changelog-mini li { margin-bottom: 0.15rem; }
+  .sgm-changelog-mini li { margin-bottom: 0.14rem; }
   .sgm-changelog-foot {
     display: flex;
     justify-content: space-between;
@@ -225,7 +317,7 @@
     gap: 0.5rem;
     flex-wrap: wrap;
     font-family: var(--font-mono);
-    font-size: 0.71rem;
+    font-size: 0.7rem;
   }
   .sgm-changelog-foot a {
     color: var(--accent);
@@ -1408,23 +1500,28 @@
       </div>
 
       <aside class="sgm-hero-showcase" aria-label="Vista previa real de Sintaxis G Music en PC y Android">
-        <div class="sgm-spec-top">
-          <span>EN PANTALLA REAL · SIN MOCKUPS</span>
-          <span class="sgm-spec-badge">v7.8.1 · v0.3.0</span>
-        </div>
-        <div class="sgm-showcase-stage">
-          <img class="sgm-showcase-desk" src="../assets/img/sintaxis-g-music-desktop-sinestesia.webp" alt="Sintaxis G Music Desktop v0.3.0 con Estudio Sinestesia WebGL HDR" width="1280" height="671">
-          <img class="sgm-showcase-phone" src="../assets/img/sintaxis-g-music-screenshot-sinestesia.webp" alt="Sintaxis G Music Android v7.8.1 en modo Sinestesia HDR" width="720" height="1600">
+        <div class="sgm-devices-stage">
+          <div class="sgm-laptop">
+            <div class="sgm-laptop-lid">
+              <img class="sgm-laptop-screen" src="../assets/img/sintaxis-g-music-desktop-sinestesia.webp" alt="Sintaxis G Music Desktop v0.3.0 reproduciendo en modo Sinestesia Horizonte Synth" width="1280" height="671">
+            </div>
+            <div class="sgm-laptop-base" aria-hidden="true"></div>
+          </div>
+          <a class="sgm-phone" href="#capturas" aria-label="Ver galería completa de capturas reales">
+            <div class="sgm-phone-screen-wrap">
+              <img class="sgm-phone-screen" src="../assets/img/sintaxis-g-music-hero-android-horizonte.webp" alt="Sintaxis G Music Android v7.8.1 reproduciendo la misma canción en modo Sinestesia Horizonte Synth" width="720" height="1440">
+            </div>
+          </a>
         </div>
         <div class="sgm-changelog-mini">
-          <strong>Novedades del lanzamiento (4 dic 2026):</strong>
+          <strong>Novedades del lanzamiento (4 dic 2026) · Capturas reales en vivo:</strong>
           <ul>
             <li><strong>Android v7.8.1:</strong> reposo real en <code>0.00 %</code> CPU, arranque en <code>417 ms</code> (Hot Resume <code>53 ms</code>) y Doctor de Duplicados PRO (Local + PC).</li>
             <li><strong>Escritorio v0.3.0:</strong> Ecualizador Pro 10/15/31 bandas (PEQ + AutoEQ + BS2B), máscara Rack G-31 y Cast v2 blindado.</li>
           </ul>
           <div class="sgm-changelog-foot">
-            <span>23 capturas reales abajo · APK 45.9 MB</span>
-            <a href="#capturas">Ver galería completa ↓</a>
+            <span>Misma canción en PC y cel · APK 45.9 MB</span>
+            <a href="#capturas">Ver 23 capturas reales ↓</a>
           </div>
         </div>
       </aside>
