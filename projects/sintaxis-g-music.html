@@ -55,10 +55,42 @@
     --sgm-border: rgba(148, 163, 184, 0.16);
   }
 
+  /* ---- Quick Nav in Topbar ---- */
+  .sgm-quick-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 auto 0 1.2rem;
+  }
+  .sgm-quick-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.34rem 0.65rem;
+    border-radius: 999px;
+    transition: color 0.16s ease, background 0.16s ease;
+    white-space: nowrap;
+  }
+  .sgm-quick-nav a:hover {
+    color: #fff;
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .sgm-quick-nav a.is-dl {
+    color: var(--sgm-emerald);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+    font-weight: 600;
+  }
+  .sgm-quick-nav a.is-dl:hover {
+    background: rgba(52, 211, 153, 0.18);
+    color: #ecfdf5;
+  }
+
   /* ---- Hero flagship ---- */
   .sgm-hero {
-    min-height: clamp(620px, 84vh, 920px);
-    padding: 5.5rem 0 4rem;
+    min-height: auto;
+    padding: 4.8rem 0 3.2rem;
     position: relative;
     overflow: hidden;
     background:
@@ -68,61 +100,182 @@
   }
   .sgm-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 2.2rem;
     align-items: center;
   }
   .sgm-brand-row {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    margin-bottom: 1.1rem;
-    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin-bottom: 1rem;
+    flex-wrap: nowrap;
   }
+  .sgm-brand-row > div { min-width: 0; }
   .sgm-logo {
-    width: 88px;
-    height: 88px;
-    border-radius: 22px;
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    border-radius: 20px;
     border: 1px solid rgba(56, 189, 248, 0.35);
     box-shadow: 0 12px 36px rgba(56, 189, 248, 0.18);
     object-fit: cover;
   }
   .sgm-eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 0.25rem;
+    color: var(--sgm-emerald);
+    margin: 0 0 0.3rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
   }
   .sgm-hero h1 {
-    font-size: clamp(2.5rem, 5.2vw, 4.2rem);
-    line-height: 0.98;
+    font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+    line-height: 1.04;
     margin: 0;
     letter-spacing: -0.025em;
   }
   .sgm-lema {
-    margin: 1.2rem 0 1rem;
-    padding: 0.8rem 1.1rem;
+    margin: 1.05rem 0 0.95rem;
+    padding: 0.78rem 1.05rem;
     border-left: 3px solid var(--accent);
     background: linear-gradient(90deg, rgba(56, 189, 248, 0.09), transparent);
     border-radius: 0 10px 10px 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .sgm-lema p {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     font-weight: 600;
     color: #fff;
   }
   .sgm-lema span {
     display: block;
-    margin-top: 0.3rem;
+    margin-top: 0.32rem;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
+    font-size: 0.73rem;
+    line-height: 1.48;
+    letter-spacing: 0.03em;
     color: var(--accent);
     text-transform: uppercase;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
+  .sgm-dl-micro {
+    margin: 0.65rem 0 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .sgm-dl-micro strong { color: #cbd5e1; }
+
+  /* ---- Hero Visual Showcase (Real Desktop + Android Screenshots) ---- */
+  .sgm-hero-showcase {
+    background: linear-gradient(160deg, rgba(16, 22, 36, 0.92), rgba(9, 12, 20, 0.96));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 22px;
+    padding: 1rem 1.05rem 1.05rem;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+  }
+  .sgm-showcase-stage {
+    position: relative;
+    padding: 0 0 1.4rem 0;
+  }
+  .sgm-showcase-desk {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 13px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  }
+  .sgm-showcase-phone {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0;
+    width: clamp(108px, 28%, 146px);
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    border: 2px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.82), 0 0 22px rgba(56, 189, 248, 0.24);
+    background: #07080d;
+  }
+  .sgm-changelog-mini {
+    margin-top: 0.75rem;
+    padding-top: 0.72rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.77rem;
+    line-height: 1.52;
+    color: var(--text-dim);
+  }
+  .sgm-changelog-mini strong { color: #f8fafc; }
+  .sgm-changelog-mini ul {
+    margin: 0.3rem 0 0.45rem 1rem;
+    padding: 0;
+  }
+  .sgm-changelog-mini li { margin-bottom: 0.15rem; }
+  .sgm-changelog-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+  }
+  .sgm-changelog-foot a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .sgm-changelog-foot a:hover { text-decoration: underline; }
+
+  /* ---- FAQ Accordion ---- */
+  .sgm-faq-list {
+    display: grid;
+    gap: 0.72rem;
+    margin-top: 1.35rem;
+  }
+  .sgm-faq-item {
+    background: var(--sgm-card);
+    border: 1px solid var(--sgm-border);
+    border-radius: 14px;
+    padding: 0.95rem 1.15rem;
+    transition: border-color 0.16s ease;
+  }
+  .sgm-faq-item[open] {
+    border-color: rgba(56, 189, 248, 0.42);
+  }
+  .sgm-faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #f8fafc;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .sgm-faq-item summary::-webkit-details-marker { display: none; }
+  .sgm-faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .sgm-faq-item[open] summary::after { content: "−"; }
+  .sgm-faq-item p {
+    margin: 0.72rem 0 0;
+    font-size: 0.89rem;
+    line-height: 1.62;
+    color: var(--text-dim);
+  }
+  .sgm-faq-item p strong { color: #f8fafc; }
   .sgm-hero-desc {
     color: var(--text-dim);
     font-size: 1.06rem;
@@ -1106,6 +1259,7 @@
 
   /* ---- Responsive ---- */
   @media (max-width: 980px) {
+    .sgm-quick-nav { display: none; }
     .sgm-hero-grid, .sgm-studio-shell, .sgm-bench-bars {
       grid-template-columns: 1fr;
     }
@@ -1124,6 +1278,7 @@
     .sgm-desk-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
+    .sgm-brand-row { flex-wrap: wrap; }
     .sgm-stat-grid, .sgm-sliders-grid, .sgm-human-grid, .sgm-platform-strip { grid-template-columns: 1fr; }
     .sgm-preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sgm-shots-grid { grid-template-columns: 1fr; }
@@ -1186,6 +1341,13 @@
 <nav class="nav proj-nav">
   <div class="wrap">
     <a class="proj-back" href="../index.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/logo-sintaxis-g-v2.webp" alt="" aria-hidden="true" style="height:1.8rem;width:1.8rem;border-radius:50%;display:block;" width="804" height="813"><span>← SINTAXIS G</span></a>
+    <div class="sgm-quick-nav" aria-label="Accesos rápidos">
+      <a href="#para-ti">Qué hace</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#benchmarks">Comparativa</a>
+      <a href="#faq">FAQ</a>
+      <a href="#descarga" class="is-dl">⬇ Descargar</a>
+    </div>
     <div class="mode-toggles">
       <div class="toc-wrap">
         <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">índice ▾</button>
@@ -1197,11 +1359,12 @@
           <a href="#ia">4. Doble IA + PC Offload</a>
           <a href="#skins">5. 14 Estilos &amp; Botoneras</a>
           <a href="#pulse">6. Sintaxis G Pulse 2.0</a>
-          <a href="#benchmarks">7. Benchmarks Reales</a>
+          <a href="#benchmarks">7. Comparativa Real</a>
           <a href="#connect">8. App de PC &amp; Connect</a>
           <a href="#biblioteca">9. Biblioteca &amp; Cast v2</a>
-          <a href="#arquitectura">10. Arquitectura &amp; Privacidad</a>
-          <a href="#descarga">11. Descarga gratis</a>
+          <a href="#arquitectura">10. Arquitectura &amp; Transparencia</a>
+          <a href="#faq">11. Preguntas frecuentes (FAQ)</a>
+          <a href="#descarga">12. Descarga gratis</a>
         </nav>
       </div>
       <button type="button" class="mode-btn" id="focus-toggle">modo lectura</button>
@@ -1216,73 +1379,57 @@
         <div class="sgm-brand-row">
           <img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="Logotipo de Sintaxis G Music" class="sgm-logo" width="512" height="512">
           <div>
-            <p class="sgm-eyebrow">SYS-08 // ANDROID · WINDOWS x64 · MACOS (APPLE SILICON) · LINUX x64 // LOCAL-FIRST</p>
+            <p class="sgm-eyebrow">v7.8.1 (Android) · v0.3.0 (PC) · 4 dic 2026 · AppGallery en revisión</p>
             <h1>Sintaxis G Music</h1>
           </div>
         </div>
 
         <div class="sgm-lema">
           <p>«Tu música, en tu cel y tu computadora, sin anuncios ni suscripciones.»</p>
-          <span>Local-first · reproducción sin conexión · internet solo bajo demanda · sin analítica ni telemetría propia</span>
+          <span>100 % offline · internet solo bajo demanda · sin cuentas ni telemetría propia</span>
         </div>
 
         <p class="sgm-hero-desc">
-          Un reproductor pensado para quienes aman tener su propia música (MP3, FLAC, M4A y más) con <strong>sonido de estudio</strong>, <strong>portadas oficiales en alta definición</strong>, <strong>letras sincronizadas para cantar</strong> y <strong>fondos animados que bailan al ritmo de cada canción</strong>. Quita la voz de cualquier tema para hacer <strong>karaoke con IA sin internet</strong>, descubre tu <strong>resumen musical mensual tipo Wrapped</strong> y conecta tu celular con tu computadora por Wi-Fi sin cables.
+          Reproduce tus archivos MP3, FLAC, M4A o WAV con <strong>sonido de estudio</strong>, <strong>portadas HD</strong>, <strong>letras sincronizadas</strong> y <strong>fondos animados al ritmo de cada canción</strong>. Quita la voz para hacer <strong>karaoke con IA sin internet</strong>, consulta tu <strong>resumen mensual tipo Wrapped</strong> y conecta tu celular con tu PC por Wi-Fi sin cables.
         </p>
 
-        <div class="sgm-hud-ribbon" aria-label="Estado técnico del sistema">
-          <span class="sgm-hud-pill"><span class="sgm-dot"></span>165 / 165 TESTS EN VERDE</span>
-          <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>0 / 117 VSYNCS SALTADOS (PRUEBA 60 FPS)</span>
-          <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>WIN x64 · MAC APPLE SILICON · LINUX x64</span>
-          <span class="sgm-hud-pill">97.8 MB ACTIVOS · 0.00% REPOSO · 0 ANUNCIOS</span>
+        <div class="sgm-hud-ribbon" aria-label="Resumen principal">
+          <span class="sgm-hud-pill"><span class="sgm-dot"></span>100 % GRATIS · SIN ANUNCIOS NI TRIAL</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>ANDROID · WIN · MACOS · LINUX</span>
+          <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>0/67 APK · 0/62 MSI EN VIRUSTOTAL</span>
         </div>
 
-        <div class="sgm-cta-row">
-          <a class="sgm-btn-primary" href="#descarga">⬇ Descargar gratis (Android · PC)</a>
+        <div class="sgm-cta-row" style="margin-top:1.15rem;">
+          <a class="sgm-btn-primary" href="#descarga">⬇ Descargar gratis</a>
           <a class="sgm-btn-ghost" href="#sinestesia">✦ Probar visuales en vivo</a>
-          <a class="sgm-btn-ghost" href="#para-ti">¿Qué hace exactamente?</a>
-          <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Privacidad</a>
+          <a class="sgm-btn-ghost" href="#benchmarks">Comparativa</a>
         </div>
+        <p class="sgm-dl-micro"><strong>Instalación directa sin tienda:</strong> Android pide habilitar «apps desconocidas» una vez · Windows usa instalador <code>.msi</code> (0/62 VT) · macOS clic derecho → Abrir. <a href="#faq" style="color:var(--accent);">Ver guía rápida</a>.</p>
       </div>
 
-      <aside class="sgm-hero-spec" aria-label="Especificaciones verificadas">
+      <aside class="sgm-hero-showcase" aria-label="Vista previa real de Sintaxis G Music en PC y Android">
         <div class="sgm-spec-top">
-          <span>TELEMETRÍA AUDITADA · ECOSISTEMA</span>
-          <span class="sgm-spec-badge">Android v7.8.1 · PC v0.3.0</span>
+          <span>EN PANTALLA REAL · SIN MOCKUPS</span>
+          <span class="sgm-spec-badge">v7.8.1 · v0.3.0</span>
         </div>
-        <div class="sgm-stat-grid">
-          <div class="sgm-stat">
-            <strong>12 <em>HDR</em> + 8 <em>FFT</em></strong>
-            <span>20 visualizadores + Modularizador en vivo</span>
-          </div>
-          <div class="sgm-stat">
-            <strong>14 <em>estilos</em></strong>
-            <span>Portada Pura, Sinestesia + 12 máscaras y 14 botoneras</span>
-          </div>
-          <div class="sgm-stat">
-            <strong>97.8 <em>MB</em></strong>
-            <span>RAM reproduciendo (76.9 MB en frío · 0.00% CPU reposo)</span>
-          </div>
-          <div class="sgm-stat">
-            <strong>43.8 <em>MiB</em></strong>
-            <span>APK arm64 (45.9 MB) · Hot Resume 53 ms (#1)</span>
-          </div>
-          <div class="sgm-stat">
-            <strong>133,658 <em>LOC</em></strong>
-            <span>97,567 Android (Kotlin + C++17) · 36,091 PC (Rust + Tauri)</span>
-          </div>
-          <div class="sgm-stat">
-            <strong>0 <em>bytes GMS</em></strong>
-            <span>Sin Firebase, sin Cast SDK, sin analítica propia</span>
-          </div>
+        <div class="sgm-showcase-stage">
+          <img class="sgm-showcase-desk" src="../assets/img/sintaxis-g-music-desktop-sinestesia.webp" alt="Sintaxis G Music Desktop v0.3.0 con Estudio Sinestesia WebGL HDR" width="1280" height="671">
+          <img class="sgm-showcase-phone" src="../assets/img/sintaxis-g-music-screenshot-sinestesia.webp" alt="Sintaxis G Music Android v7.8.1 en modo Sinestesia HDR" width="720" height="1600">
         </div>
-        <div class="sgm-spec-foot">
-          <span>AutoEQ: 54 perfiles offline + .txt</span>
-          <span>Connect TLS 1.3 · DSD512 · Cast v2</span>
+        <div class="sgm-changelog-mini">
+          <strong>Novedades del lanzamiento (4 dic 2026):</strong>
+          <ul>
+            <li><strong>Android v7.8.1:</strong> reposo real en <code>0.00 %</code> CPU, arranque en <code>417 ms</code> (Hot Resume <code>53 ms</code>) y Doctor de Duplicados PRO (Local + PC).</li>
+            <li><strong>Escritorio v0.3.0:</strong> Ecualizador Pro 10/15/31 bandas (PEQ + AutoEQ + BS2B), máscara Rack G-31 y Cast v2 blindado.</li>
+          </ul>
+          <div class="sgm-changelog-foot">
+            <span>23 capturas reales abajo · APK 45.9 MB</span>
+            <a href="#capturas">Ver galería completa ↓</a>
+          </div>
         </div>
       </aside>
     </div>
-    <p class="bp-caption">SISTEMA: <b>SINTAXIS G MUSIC</b> · ANDROID (C++17 / OPENGL ES HDR) + ESCRITORIO (RUST / TAURI V2)</p>
+    <p class="bp-caption">SISTEMA: <b>SINTAXIS G MUSIC</b> · ANDROID v7.8.1 (C++17 / OPENGL ES HDR) + ESCRITORIO v0.3.0 (RUST / TAURI V2)</p>
   </div>
 </header>
 
@@ -1713,7 +1860,7 @@
   <div class="wrap">
     <p class="section-label">07 · Comparativa real en hardware (ADB · 6 reproductores locales + streaming)</p>
     <h2>Auditada en un Realme RMX3760: qué ofrece cada app y cuánto cuesta en RAM, CPU y taps</h2>
-    <p class="lede">Medir velocidad sin ver qué entrega cada reproductor cuenta solo la mitad de la historia. Auditamos en vivo las <strong>6 apps locales de Android</strong> en un mismo equipo real (Unisoc T612 · 6 GB RAM · Android 15 · misma biblioteca en <code>/sdcard/Music</code>) usando <code>am start -W</code>, <code>dumpsys package/meminfo/audio/jobscheduler</code>, <code>top</code> y <strong>65+ capturas paso a paso</strong>.</p>
+    <p class="lede">Medir velocidad sin ver qué entrega cada reproductor cuenta solo la mitad de la historia. Auditamos en vivo las <strong>6 apps locales de Android</strong> en un mismo equipo real (Unisoc T612 · 6 GB RAM · Android 15 · misma biblioteca en <code>/sdcard/Music</code>) usando <code>am start -W</code>, <code>dumpsys package/meminfo/audio/jobscheduler</code>, <code>top</code> y un paquete descargable con <strong>65+ capturas paso a paso</strong> (además de las 23 capturas visuales de la galería).</p>
 
     <div class="sgm-bench-tabs" role="tablist" aria-label="Tipo de comparativa">
       <button type="button" class="sgm-bench-tab" role="tab" id="tab-local" aria-selected="true" aria-controls="panel-local">vs. 5 Reproductores Locales (Play Store)</button>
@@ -1723,7 +1870,7 @@
     <!-- PANEL 1: 6 REPRODUCTORES LOCALES -->
     <div class="sgm-bench-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
       <div class="sgm-bench-subhead">
-        <h3>A · ¿Qué estás cargando en 97.8 MB? (Matriz de capacidades reales)</h3>
+        <h3>A · ¿Qué estás cargando en 97.8 MB de RAM reproduciendo? (APK de 45.9 MB)</h3>
         <span>Auditado sobre versiones instaladas el 2026-12-04</span>
       </div>
 
@@ -2019,7 +2166,7 @@
       </div>
 
       <div class="sgm-bench-note">
-        <strong>Lectura honesta del resultado:</strong> si buscas un reproductor minimalista en inglés sin extras visuales ni IA, <strong>foobar2000</strong> es el más liviano; si necesitas 0 permiso de red estricto, <strong>Musicolet Free</strong> destaca; y si tu música vive en servidores <strong>Plex / Jellyfin / Subsonic</strong>, <strong>Symfonium</strong> es la referencia de pago. <strong>Sintaxis G Music v7.8.1</strong> entrega el mayor paquete completo 100 % gratis (DSP 64-bit, IA local, 12 shaders HDR, Cast, Sync PC multiplataforma, Doctor y Pulse) con la <strong>menor fricción de entrada</strong>, los <strong>menores permisos (12, 0 GMS)</strong>, el <strong>Hot Resume #1 (53 ms)</strong>, <strong>3.3× menos CPU que Poweramp</strong>, <strong>15 MB menos RAM que Musicolet</strong> y <strong>0.00 % en reposo</strong>.
+        <strong>Lectura honesta del resultado:</strong> <strong>no somos el reproductor más liviano en consumo puro</strong> — <strong>foobar2000</strong> (<code>6.3 %</code> CPU / <code>68.6 MB</code> RAM / <code>269 ms</code>) y <strong>Musicolet</strong> (<code>7.0 %</code> CPU, <code>INTERNET=False</code> en Free) gastan menos cuando solo quieres reproducir sin extras, y <strong>Symfonium</strong> es el rey de pago si tu música vive en servidores <strong>Plex / Jellyfin / Subsonic</strong>. Lo que logra <strong>Sintaxis G Music v7.8.1</strong> es ser <strong>el paquete completo más equilibrado 100 % gratis</strong> (DSP 64-bit, IA local, 12 shaders HDR, Cast, Sync PC multiplataforma, Doctor y Pulse) con la <strong>menor fricción de entrada (5 taps)</strong>, los <strong>menores permisos (12, 0 GMS)</strong>, el <strong>Hot Resume #1 (53 ms)</strong>, <strong>3.3× menos CPU que Poweramp</strong>, <strong>15 MB menos RAM que Musicolet</strong> y <strong>0.00 % en reposo</strong>.
       </div>
       <div class="sgm-cta-row" style="margin-top:0.95rem;">
         <a class="sgm-btn-ghost" href="../assets/data/sintaxis-g-music-benchmark-rmx3760.json" target="_blank" rel="noopener">📄 Ver JSON crudo del benchmark + comandos ADB (19.9 KB)</a>
@@ -2122,9 +2269,9 @@
 <!-- 8. APP DE ESCRITORIO + SINTAXIS CONNECT -->
 <section class="proj-block" id="connect">
   <div class="wrap">
-    <p class="section-label">08 · Ecosistema PC + Celular (Windows · macOS · Linux)</p>
+    <p class="section-label">08 · Ecosistema PC + Celular · Disponible hoy (Android v7.8.1 + PC v0.3.0)</p>
     <h2>App de Escritorio nativa + Sintaxis Connect en tu Wi-Fi</h2>
-    <p class="lede">Construida en <strong>Rust + Tauri v2</strong> (<code>36,091 LOC</code> · <code>47</code> tests), la versión de escritorio <strong>v0.3.0</strong> te da la misma experiencia Obsidiana en tu computadora y se enlaza con tu teléfono por <strong>TLS 1.3 privado en tu Wi-Fi</strong> — sin cuentas, sin nube y sin cables.</p>
+    <p class="lede">Ya disponible para descarga en <strong>Windows, macOS (Apple Silicon) y Linux</strong>: construida en <strong>Rust + Tauri v2</strong> (<code>36,091 LOC</code> · <code>47</code> tests), la versión <strong>v0.3.0</strong> se enlaza con Android <strong>v7.8.1</strong> por <strong>TLS 1.3 privado en tu Wi-Fi</strong> — sin cuentas, sin nube y sin cables.</p>
     <div class="pillars">
       <div class="pillar">
         <div class="name">Reproductor 32-bit Float + EQ Pro 31 Bandas + Sinestesia</div>
@@ -2257,18 +2404,57 @@
 <!-- 10. ARQUITECTURA & PRIVACIDAD -->
 <section class="proj-block" id="arquitectura">
   <div class="wrap">
-    <p class="section-label">10 · Arquitectura y Privacidad</p>
+    <p class="section-label">10 · Arquitectura, Telemetría y Transparencia</p>
     <h2>Kotlin + C++17 en Android, Rust + Tauri en PC — cero rastreo</h2>
+
+    <div class="sgm-hud-ribbon" aria-label="Estado técnico auditado" style="margin:0 0 1.35rem;">
+      <span class="sgm-hud-pill"><span class="sgm-dot"></span>165 / 165 TESTS EN VERDE (118 ANDROID · 47 PC)</span>
+      <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>0 / 117 VSYNCS SALTADOS (PRUEBA 60 FPS)</span>
+      <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>133,658 LOC VERIFICADAS · 0 BYTES GMS</span>
+    </div>
+
     <div class="proj-split">
       <div class="proj-split-text">
         <p><strong class="k-strong">133,658 líneas verificadas en el ecosistema:</strong> <code>97,567 LOC</code> en Android (154 archivos Kotlin + 19 C++17, 7 librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>36,091 LOC</code> en la app de escritorio (22 archivos Rust + 12 UI Tauri/WebGL).</p>
         <p><strong class="k-strong">165 pruebas unitarias en verde (0 fallos):</strong> <strong>118 pruebas JUnit4 en 16 suites</strong> en Android + <strong>47 pruebas Rust</strong> en escritorio cubriendo Cast v2, aislamiento LAN RFC 1918, Sintaxis Connect TLS 1.3 + QR ISO 18004, fidelidad DSP 10/15/31 bandas + AutoEQ + BS2B, shaders GLSL HDR, ONNX Stems/Real-ESRGAN, Doctor de duplicados + SHA-256, Pulse 2.0 y escritor binario de etiquetas.</p>
         <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse nunca salen de tus equipos. La red solo se usa si tú activas una función opcional puntual. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
       </div>
-      <div class="note-box note-box-flush">
-        <div class="name">Lo que jamás existe en Sintaxis G Music</div>
-        <p>No hay cuentas obligatorias, no hay servidor propio recopilando tus gustos, no hay anuncios, no hay compras dentro de la app, no hay Firebase/Crashlytics y hay <strong>0 bytes de Google Play Services</strong>.</p>
-      </div>
+      <aside class="sgm-hero-spec" aria-label="Telemetría técnica verificada">
+        <div class="sgm-spec-top">
+          <span>TELEMETRÍA AUDITADA · ECOSISTEMA</span>
+          <span class="sgm-spec-badge">Android v7.8.1 · PC v0.3.0</span>
+        </div>
+        <div class="sgm-stat-grid">
+          <div class="sgm-stat">
+            <strong>12 <em>HDR</em> + 8 <em>FFT</em></strong>
+            <span>20 visualizadores + Modularizador en vivo</span>
+          </div>
+          <div class="sgm-stat">
+            <strong>14 <em>estilos</em></strong>
+            <span>Portada Pura, Sinestesia + 12 máscaras y 14 botoneras</span>
+          </div>
+          <div class="sgm-stat">
+            <strong>97.8 <em>MB</em></strong>
+            <span>RAM reproduciendo (76.9 MB frío · 0.00% reposo)</span>
+          </div>
+          <div class="sgm-stat">
+            <strong>43.8 <em>MiB</em></strong>
+            <span>APK arm64 (45.9 MB) · Hot Resume 53 ms (#1)</span>
+          </div>
+          <div class="sgm-stat">
+            <strong>133,658 <em>LOC</em></strong>
+            <span>97,567 Android (Kotlin + C++17) · 36,091 PC (Rust)</span>
+          </div>
+          <div class="sgm-stat">
+            <strong>0 <em>bytes GMS</em></strong>
+            <span>Sin Firebase, sin Cast SDK, sin analítica propia</span>
+          </div>
+        </div>
+        <div class="sgm-spec-foot">
+          <span>AutoEQ: 54 perfiles offline + .txt</span>
+          <span>Connect TLS 1.3 · DSD512 · Cast v2</span>
+        </div>
+      </aside>
     </div>
 
     <div class="pillars" id="transparencia" style="margin-top:1.5rem;">
@@ -2292,17 +2478,48 @@
   </div>
 </section>
 
-<!-- 11. DESCARGA -->
+<!-- 11. PREGUNTAS FRECUENTES (FAQ) -->
+<section class="proj-block" id="faq">
+  <div class="wrap">
+    <p class="section-label">11 · Preguntas frecuentes</p>
+    <h2>Dudas rápidas antes de descargar</h2>
+    <div class="sgm-faq-list">
+      <details class="sgm-faq-item" open>
+        <summary>¿Es realmente 100 % gratis? ¿Tiene anuncios, trial o versión Pro?</summary>
+        <p><strong>Sí, 100 % gratis de principio a fin.</strong> No tiene anuncios, no caduca a los 7 o 15 días, no pide tarjeta ni tiene funciones bloqueadas bajo compras dentro de la app. Es software freeware independiente de SINTAXIS G.</p>
+      </details>
+      <details class="sgm-faq-item">
+        <summary>¿Necesita internet o cuenta para escuchar mi música?</summary>
+        <p><strong>No.</strong> Funciona completamente offline con tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) sin registro ni inicio de sesión. Solo usa red si tú eliges buscar una letra (LRCLIB), una portada HD o conectar tu PC / Chromecast en tu Wi-Fi.</p>
+      </details>
+      <details class="sgm-faq-item">
+        <summary>¿Cómo instalo el APK en Android si no está en Google Play?</summary>
+        <p>Descarga <code>SintaxisGMusic-v7.8.1-arm64.apk</code> abajo y ábrelo desde <em>Descargas</em>. Android te pedirá habilitar <em>«Instalar apps desconocidas»</em> una sola vez para tu navegador; acepta, concede permiso de audio al abrir la app y en <strong>5 taps</strong> ya estarás oyendo tu música. También está en proceso de revisión en <strong>HUAWEI AppGallery</strong>.</p>
+      </details>
+      <details class="sgm-faq-item">
+        <summary>¿Funciona en mi celular o computadora?</summary>
+        <p><strong>Android:</strong> cualquier teléfono con Android 8.0 o superior de 64 bits (<code>arm64-v8a</code>, casi todos los equipos desde 2018). <strong>PC:</strong> Windows 10/11 (64 bits), macOS Apple Silicon (M1–M4; Mac Intel no está soportada) y Linux x64 (Ubuntu/Debian <code>.deb</code> o <code>AppImage</code>).</p>
+      </details>
+      <details class="sgm-faq-item">
+        <summary>¿Qué pasa con SmartScreen en Windows o el aviso de macOS? ¿Es seguro?</summary>
+        <p>Al ser software independiente sin certificado comercial pago, Windows SmartScreen y macOS muestran un aviso genérico de editor no registrado (en Windows toca <em>Más información → Ejecutar de todas formas</em>; en macOS clic derecho → <em>Abrir</em> la primera vez). Puedes verificar los escaneos públicos en <strong>VirusTotal</strong> (<strong>0/67</strong> Android APK, <strong>0/62</strong> Windows <code>.msi</code>, <strong>0/61</strong> Linux <code>.deb</code>) y comparar cada archivo con <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 12. DESCARGA -->
 <section class="proj-block proj-block-closing" id="descarga">
   <div class="wrap">
-    <p class="section-label">11 · Descarga directa</p>
+    <p class="section-label">12 · Descarga directa</p>
     <h2>100 % gratis, sin anuncios, sin cuentas ni suscripciones</h2>
     <p class="lede"><strong class="k-strong">Android (v7.8.1 · <code>arm64-v8a</code>):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe Auto-Standby 0.00%, ARM64 NEON, Doctor de Duplicados PRO, ONNX Runtime y Real-ESRGAN 4× embebido). También en revisión en <strong>HUAWEI AppGallery</strong>.</p>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-arm64.apk">⬇ Descargar APK Android v7.8.1 (45.9 MB)</a>
+      <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-arm64.apk">⬇ Descargar APK Android v7.8.1 (45.9 MB · 0/67 VT)</a>
       <a class="sgm-btn-ghost" href="#sinestesia">↑ Probar Estudio Sinestesia</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Política de privacidad</a>
     </div>
+    <p class="sgm-dl-micro"><strong>Antes de instalar en Android:</strong> al abrir el APK, tu teléfono pedirá activar «Instalar apps desconocidas» una sola vez. Reporte VirusTotal: <a href="https://www.virustotal.com/gui/file/6aafa0ee8710eacc03d250aa5665084bab1ddf6544243c3d6a176a1ee6e25e98" target="_blank" rel="noopener" style="color:var(--sgm-emerald);">0/67 limpio</a>.</p>
 
     <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">App de Escritorio + Sintaxis Connect (v0.3.0):</strong> reproductor nativo con <strong>Ecualizador Pro 10/15/31 bandas</strong> (PEQ + AutoEQ + Crossfeed BS2B), máscara <strong>Rack G-31</strong>, <strong>Sintaxis Cast v2</strong>, biblioteca compartida, Estudio IA (Stems + PC Offload), Pulse 2.0, Doctor de Biblioteca 1000×1000 y envío por Wi-Fi sin cables.</p>
 

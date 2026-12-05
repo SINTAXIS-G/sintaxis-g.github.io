@@ -6,10 +6,10 @@ Desde: México
 /* ECOSISTEMA */
 Sitio: https://sintaxisg.com
 Proyecto insignia: ARCHANGEL — motor de análisis estático
-Más proyectos: KAIROS, EXARKON, A.R.G.O.S., EIDOLON
+Más proyectos: Sintaxis G Music, KAIROS, EXARKON, A.R.G.O.S., EIDOLON
 
 /* SITE */
-Última actualización: 2026/10/04
+Última actualización: 2026/12/04
 Estándares: HTML5, CSS3, WebGL, JS vanilla (sin framework)
 Componentes: fuentes de Google Fonts, sin librerías de terceros
 Software: VS Code
