@@ -1157,6 +1157,15 @@
       "image": "https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg",
       "inLanguage": "es-MX",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": {
+        "@type": "Person",
+        "name": "Gabriel Adolfo Merino Hernández",
+        "url": "https://sintaxisg.com/humans.txt",
+        "sameAs": [
+          "https://www.linkedin.com/company/sintaxis-g/",
+          "https://github.com/SINTAXIS-G"
+        ]
+      },
       "creator": { "@id": "https://sintaxisg.com/#organization" }
     },
     {
@@ -2012,6 +2021,10 @@
       <div class="sgm-bench-note">
         <strong>Lectura honesta del resultado:</strong> si buscas un reproductor minimalista en inglés sin extras visuales ni IA, <strong>foobar2000</strong> es el más liviano; si necesitas 0 permiso de red estricto, <strong>Musicolet Free</strong> destaca; y si tu música vive en servidores <strong>Plex / Jellyfin / Subsonic</strong>, <strong>Symfonium</strong> es la referencia de pago. <strong>Sintaxis G Music v7.8.1</strong> entrega el mayor paquete completo 100 % gratis (DSP 64-bit, IA local, 12 shaders HDR, Cast, Sync PC multiplataforma, Doctor y Pulse) con la <strong>menor fricción de entrada</strong>, los <strong>menores permisos (12, 0 GMS)</strong>, el <strong>Hot Resume #1 (53 ms)</strong>, <strong>3.3× menos CPU que Poweramp</strong>, <strong>15 MB menos RAM que Musicolet</strong> y <strong>0.00 % en reposo</strong>.
       </div>
+      <div class="sgm-cta-row" style="margin-top:0.95rem;">
+        <a class="sgm-btn-ghost" href="../assets/data/sintaxis-g-music-benchmark-rmx3760.json" target="_blank" rel="noopener">📄 Ver JSON crudo del benchmark + comandos ADB (19.9 KB)</a>
+        <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-benchmark-evidencia-RMX3760.zip">🗂 Descargar evidencia completa (65+ capturas PNG + dumps + visor · 13 MB)</a>
+      </div>
     </div>
 
     <!-- PANEL 2: SPOTIFY Y YOUTUBE MUSIC -->
@@ -2257,6 +2270,25 @@
         <p>No hay cuentas obligatorias, no hay servidor propio recopilando tus gustos, no hay anuncios, no hay compras dentro de la app, no hay Firebase/Crashlytics y hay <strong>0 bytes de Google Play Services</strong>.</p>
       </div>
     </div>
+
+    <div class="pillars" id="transparencia" style="margin-top:1.5rem;">
+      <div class="pillar">
+        <div class="name">Quién construye Sintaxis G Music</div>
+        <p>Desarrollada en México por <strong>Gabriel Adolfo Merino Hernández</strong>, arquitecto de software independiente y fundador del ecosistema <a href="../index.html"><strong>SINTAXIS G</strong></a>. Identidad y canales públicos verificables en <a href="../humans.txt"><code>humans.txt</code></a>, <a href="https://www.linkedin.com/company/sintaxis-g/" target="_blank" rel="noopener">LinkedIn</a> y <a href="https://github.com/SINTAXIS-G" target="_blank" rel="noopener">GitHub (<code>@SINTAXIS-G</code>)</a>.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Licencia y por qué es 100 % gratis</div>
+        <p><strong>Freeware propietario (código cerrado, no open source)</strong> — igual que Poweramp, Musicolet o AIMP. Nació para uso diario personal y como carta de presentación técnica real de ingeniería local-first de SINTAXIS G: sin inversionistas, sin anuncios, sin suscripciones y sin necesidad de vender ni recolectar tus datos.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Integridad, builds y reportes de seguridad</div>
+        <p>Los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y cada archivo incluye su huella verificable en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (comprobable con <code>sha256sum -c</code> o subiendo el binario/hash a VirusTotal). Reportes de seguridad vía <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
+      </div>
+      <div class="pillar">
+        <div class="name">Evidencia auditable y reproducible</div>
+        <p>Las mediciones de esta página no se quedan en promesas: puedes inspeccionar el <a href="../assets/data/sintaxis-g-music-benchmark-rmx3760.json" target="_blank" rel="noopener">JSON crudo con comandos <code>adb</code></a> o descargar el <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-benchmark-evidencia-RMX3760.zip">paquete completo (65+ capturas PNG + dumps)</a> para repetir las pruebas en tu propio teléfono.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2334,7 +2366,7 @@
 </div>
 
 <footer>
-  <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — Soberanía en cada ciclo de reloj.</span> · <a href="sintaxis-g-music-privacidad.html">Política de privacidad</a></div>
+  <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — Gabriel Adolfo Merino Hernández · México.</span> · <a href="sintaxis-g-music-privacidad.html">Privacidad</a> · <a href="../humans.txt">Autor</a> · <a href="../.well-known/security.txt">Seguridad</a> · <a href="https://www.linkedin.com/company/sintaxis-g/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/SINTAXIS-G" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 
 <script src="../js/main.js"></script>

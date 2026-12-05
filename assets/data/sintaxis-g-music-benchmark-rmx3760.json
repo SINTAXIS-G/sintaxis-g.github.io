@@ -1,0 +1,632 @@
+{
+  "audit_date": "2026-12-04",
+  "device": {
+    "model": "Realme RMX3760",
+    "soc": "Unisoc T612 (8-core arm64-v8a)",
+    "ram_gb": 6,
+    "screen": "720x1600",
+    "android": "15 (SDK 35)",
+    "library": "48 local audio files (150 MB in /sdcard/Music, mainly .m4a AAC 128 kbps 44.1 kHz)"
+  },
+  "reproduction_commands": {
+    "cold_start": "adb shell am force-stop <pkg> && sleep 1.2 && adb shell am start -W -n <pkg>/<activity>",
+    "hot_resume": "adb shell input keyevent KEYCODE_HOME && sleep 0.9 && adb shell am start -W -n <pkg>/<activity>",
+    "memory_pss": "adb shell dumpsys meminfo <pkg>",
+    "cpu_top": "adb shell top -b -n 5 -d 1 -p <pids>",
+    "audio_hal_state": "adb shell dumpsys audio | grep state:started",
+    "static_permissions": "adb shell dumpsys package <pkg>",
+    "background_jobs": "adb shell dumpsys jobscheduler | grep -c <pkg>"
+  },
+  "static_audit": {
+    "audio_files": 48,
+    "music_du": "150M\t/sdcard/Music",
+    "apps": [
+      {
+        "slug": "01_sintaxis_g_music",
+        "name": "Sintaxis G Music",
+        "package": "com.sintaxisg.music",
+        "component": "com.sintaxisg.music/.MainActivity",
+        "versionName": "7.8.0",
+        "versionCode": "26",
+        "apk_count": 1,
+        "apk_bytes": 45892548,
+        "apk_mib": 43.77,
+        "requested_permissions_count": 12,
+        "requested_permissions": [
+          "android.permission.WRITE_SETTINGS",
+          "android.permission.POST_NOTIFICATIONS",
+          "com.sintaxisg.music.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.CHANGE_NETWORK_STATE",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+          "android.permission.INTERNET",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.READ_MEDIA_AUDIO",
+          "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "android.permission.ACCESS_WIFI_STATE",
+          "android.permission.WAKE_LOCK"
+        ],
+        "has_internet": true,
+        "has_billing": false,
+        "has_ad_id": false,
+        "has_manage_external_storage": false,
+        "gms_firebase_hits": 0,
+        "gms_firebase_components": []
+      },
+      {
+        "slug": "02_poweramp",
+        "name": "Poweramp",
+        "package": "com.maxmpz.audioplayer",
+        "component": "com.maxmpz.audioplayer/.standard_adaptive",
+        "versionName": "build-1035-bundle-play",
+        "versionCode": "1035009",
+        "apk_count": 2,
+        "apk_bytes": 25989466,
+        "apk_mib": 24.79,
+        "requested_permissions_count": 21,
+        "requested_permissions": [
+          "android.permission.WRITE_SETTINGS",
+          "com.sony.walkman.volumectrlpanel.PERM_MASTER_VOLUME",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.MODIFY_AUDIO_SETTINGS",
+          "android.permission.SYSTEM_ALERT_WINDOW",
+          "android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.BLUETOOTH_CONNECT",
+          "android.permission.INTERNET",
+          "com.android.vending.BILLING",
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.BROADCAST_STICKY",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.DISABLE_KEYGUARD",
+          "moe.shizuku.manager.permission.API_V23",
+          "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "android.permission.WRITE_EXTERNAL_STORAGE",
+          "android.permission.VIBRATE",
+          "com.maxmpz.audioplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+          "android.permission.WAKE_LOCK"
+        ],
+        "has_internet": true,
+        "has_billing": true,
+        "has_ad_id": false,
+        "has_manage_external_storage": false,
+        "gms_firebase_hits": 1,
+        "gms_firebase_components": [
+          "com.google.android.gms.policy_cast_dynamite"
+        ]
+      },
+      {
+        "slug": "03_musicolet",
+        "name": "Musicolet",
+        "package": "in.krosbits.musicolet",
+        "component": "in.krosbits.musicolet/.MusicActivity",
+        "versionName": "6.14.1",
+        "versionCode": "54000",
+        "apk_count": 4,
+        "apk_bytes": 35735913,
+        "apk_mib": 34.08,
+        "requested_permissions_count": 16,
+        "requested_permissions": [
+          "android.permission.WRITE_SETTINGS",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.MODIFY_AUDIO_SETTINGS",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+          "android.permission.BLUETOOTH_CONNECT",
+          "com.android.vending.BILLING",
+          "android.permission.USE_FULL_SCREEN_INTENT",
+          "android.permission.READ_MEDIA_IMAGES",
+          "android.permission.READ_MEDIA_AUDIO",
+          "android.permission.READ_MEDIA_VIDEO",
+          "in.krosbits.musicolet.ALLOW_CAST_AUDIO",
+          "android.permission.SCHEDULE_EXACT_ALARM",
+          "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "com.android.launcher.permission.INSTALL_SHORTCUT",
+          "android.permission.WAKE_LOCK"
+        ],
+        "has_internet": false,
+        "has_billing": true,
+        "has_ad_id": false,
+        "has_manage_external_storage": false,
+        "gms_firebase_hits": 1,
+        "gms_firebase_components": [
+          "com.google.android.gms.policy_cast_dynamite"
+        ]
+      },
+      {
+        "slug": "04_foobar2000",
+        "name": "foobar2000",
+        "package": "com.foobar2000.foobar2000",
+        "component": "com.foobar2000.foobar2000/.MainActivity",
+        "versionName": "2.26.3",
+        "versionCode": "1185",
+        "apk_count": 5,
+        "apk_bytes": 19396096,
+        "apk_mib": 18.5,
+        "requested_permissions_count": 15,
+        "requested_permissions": [
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.MANAGE_EXTERNAL_STORAGE",
+          "android.permission.ACCESS_LOCAL_NETWORK",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.BLUETOOTH",
+          "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+          "android.permission.INTERNET",
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.BROADCAST_STICKY",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "com.foobar2000.foobar2000.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "android.permission.WRITE_EXTERNAL_STORAGE",
+          "android.permission.ACCESS_WIFI_STATE",
+          "android.permission.WAKE_LOCK"
+        ],
+        "has_internet": true,
+        "has_billing": false,
+        "has_ad_id": false,
+        "has_manage_external_storage": true,
+        "gms_firebase_hits": 0,
+        "gms_firebase_components": []
+      },
+      {
+        "slug": "05_aimp",
+        "name": "AIMP",
+        "package": "com.aimp.player",
+        "component": "com.aimp.player/.ui.activities.main.MainActivity",
+        "versionName": "v4.31.1751",
+        "versionCode": "1751",
+        "apk_count": 3,
+        "apk_bytes": 14740036,
+        "apk_mib": 14.06,
+        "requested_permissions_count": 18,
+        "requested_permissions": [
+          "android.permission.WRITE_SETTINGS",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.MODIFY_AUDIO_SETTINGS",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+          "android.permission.BLUETOOTH",
+          "android.permission.INTERNET",
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.ACCESS_ALL_DOWNLOADS",
+          "android.permission.READ_PHONE_STATE",
+          "android.permission.READ_MEDIA_IMAGES",
+          "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.READ_MEDIA_AUDIO",
+          "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "android.permission.WRITE_EXTERNAL_STORAGE",
+          "com.aimp.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.WAKE_LOCK"
+        ],
+        "has_internet": true,
+        "has_billing": false,
+        "has_ad_id": false,
+        "has_manage_external_storage": false,
+        "gms_firebase_hits": 0,
+        "gms_firebase_components": []
+      },
+      {
+        "slug": "06_symfonium",
+        "name": "Symfonium",
+        "package": "app.symfonik.music.player",
+        "component": "app.symfonik.music.player/app.symfonik.ui.MainActivity",
+        "versionName": "15.1.0",
+        "versionCode": "127812",
+        "apk_count": 2,
+        "apk_bytes": 30685147,
+        "apk_mib": 29.26,
+        "requested_permissions_count": 18,
+        "requested_permissions": [
+          "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.MODIFY_AUDIO_SETTINGS",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.ACCESS_ADSERVICES_AD_ID",
+          "android.permission.BLUETOOTH_CONNECT",
+          "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+          "android.permission.INTERNET",
+          "com.android.vending.BILLING",
+          "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "app.symfonik.music.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+          "android.permission.READ_MEDIA_AUDIO",
+          "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "android.permission.ACCESS_WIFI_STATE",
+          "com.google.android.gms.permission.AD_ID",
+          "android.permission.WAKE_LOCK"
+        ],
+        "has_internet": true,
+        "has_billing": true,
+        "has_ad_id": true,
+        "has_manage_external_storage": false,
+        "gms_firebase_hits": 8,
+        "gms_firebase_components": [
+          "com.google.android.gms.permission.AD_ID",
+          "com.google.android.gms.permission.AD_ID:",
+          "com.google.android.gms.policy_cast_dynamite",
+          "com.google.android.gms.wearable.CHANNEL_EVENT\"",
+          "com.google.android.gms.wearable.DATA_CHANGED\"",
+          "com.google.android.gms.wearable.DATA_CHANGED:",
+          "com.google.android.gms.wearable.MESSAGE_RECEIVED\"",
+          "com.google.android.gms.wearable.REQUEST_RECEIVED\""
+        ]
+      }
+    ]
+  },
+  "runtime_benchmark_baseline_v780": {
+    "timestamp": "2026-12-04T15:13:09-0600",
+    "device": "realme RMX3760 (Android 15, SDK 35, arm64-v8a, Unisoc T612 8-core, 6 GB RAM)",
+    "battery_start_pct": 10,
+    "battery_end_pct": 9,
+    "note_cpu": "Android toybox top reports CPU% out of 800% (8 cores); both 1-core % and normalized total-device % (div 8) are recorded.",
+    "results": [
+      {
+        "slug": "01_sintaxis_g_music",
+        "name": "Sintaxis G Music",
+        "package": "com.sintaxisg.music",
+        "processes": [
+          "com.sintaxisg.music"
+        ],
+        "cold_start_runs_ms": [
+          505,
+          497,
+          462
+        ],
+        "cold_start_median_ms": 497,
+        "hot_resume_runs_ms": [
+          66,
+          65,
+          65
+        ],
+        "hot_resume_median_ms": 65,
+        "active_playback_verified": true,
+        "active_pss_mb": 109.4,
+        "active_native_mb": 46.5,
+        "active_dalvik_mb": 4.2,
+        "active_graphics_mb": 25.0,
+        "active_cpu_1core_pct": 26.0,
+        "active_cpu_total8_pct": 3.25,
+        "active_cpu_samples": [
+          28.5,
+          28.0,
+          28.0,
+          22.0
+        ],
+        "active_threads": 56,
+        "idle_paused_clean": false,
+        "idle_tracks_after_12s": 1,
+        "idle_12s_pss_mb": 106.5,
+        "idle_12s_cpu_1core_pct": 4.0,
+        "idle_12s_cpu_total8_pct": 0.5,
+        "idle_12s_cpu_samples": [
+          7.1,
+          3.0,
+          5.0,
+          4.0
+        ],
+        "idle_12s_threads": 53,
+        "scheduled_jobs": 4,
+        "idle_ui_paused_verified": true
+      },
+      {
+        "slug": "02_poweramp",
+        "name": "Poweramp",
+        "package": "com.maxmpz.audioplayer",
+        "processes": [
+          "com.maxmpz.audioplayer"
+        ],
+        "cold_start_runs_ms": [
+          361,
+          459,
+          412
+        ],
+        "cold_start_median_ms": 412,
+        "hot_resume_runs_ms": [
+          63,
+          58,
+          60
+        ],
+        "hot_resume_median_ms": 60,
+        "active_playback_verified": true,
+        "active_pss_mb": 97.7,
+        "active_native_mb": 55.0,
+        "active_dalvik_mb": 6.2,
+        "active_graphics_mb": 13.3,
+        "active_cpu_1core_pct": 49.33,
+        "active_cpu_total8_pct": 6.17,
+        "active_cpu_samples": [
+          46.4,
+          50.0,
+          47.0,
+          51.0
+        ],
+        "active_threads": 54,
+        "idle_paused_clean": true,
+        "idle_tracks_after_12s": 0,
+        "idle_12s_pss_mb": 103.7,
+        "idle_12s_cpu_1core_pct": 0.0,
+        "idle_12s_cpu_total8_pct": 0.0,
+        "idle_12s_cpu_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "idle_12s_threads": 47,
+        "scheduled_jobs": 17
+      },
+      {
+        "slug": "03_musicolet",
+        "name": "Musicolet",
+        "package": "in.krosbits.musicolet",
+        "processes": [
+          "in.krosbits.musicolet:musicolet"
+        ],
+        "cold_start_runs_ms": [
+          490,
+          507,
+          518
+        ],
+        "cold_start_median_ms": 507,
+        "hot_resume_runs_ms": [
+          71,
+          68,
+          65
+        ],
+        "hot_resume_median_ms": 68,
+        "active_playback_verified": true,
+        "active_pss_mb": 112.8,
+        "active_native_mb": 43.1,
+        "active_dalvik_mb": 24.2,
+        "active_graphics_mb": 14.0,
+        "active_cpu_1core_pct": 7.0,
+        "active_cpu_total8_pct": 0.88,
+        "active_cpu_samples": [
+          3.5,
+          8.0,
+          6.0,
+          7.0
+        ],
+        "active_threads": 58,
+        "idle_paused_clean": true,
+        "idle_tracks_after_12s": 0,
+        "idle_12s_pss_mb": 87.4,
+        "idle_12s_cpu_1core_pct": 0.33,
+        "idle_12s_cpu_total8_pct": 0.04,
+        "idle_12s_cpu_samples": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "idle_12s_threads": 58,
+        "scheduled_jobs": 16
+      },
+      {
+        "slug": "04_foobar2000",
+        "name": "foobar2000",
+        "package": "com.foobar2000.foobar2000",
+        "processes": [
+          "com.foobar2000.foobar2000"
+        ],
+        "cold_start_runs_ms": [
+          436,
+          258,
+          269
+        ],
+        "cold_start_median_ms": 269,
+        "hot_resume_runs_ms": [
+          64,
+          56,
+          49
+        ],
+        "hot_resume_median_ms": 56,
+        "active_playback_verified": true,
+        "active_pss_mb": 68.6,
+        "active_native_mb": 28.9,
+        "active_dalvik_mb": 2.0,
+        "active_graphics_mb": 10.8,
+        "active_cpu_1core_pct": 6.33,
+        "active_cpu_total8_pct": 0.79,
+        "active_cpu_samples": [
+          7.1,
+          7.0,
+          6.0,
+          6.0
+        ],
+        "active_threads": 41,
+        "idle_paused_clean": true,
+        "idle_tracks_after_12s": 0,
+        "idle_12s_pss_mb": 72.3,
+        "idle_12s_cpu_1core_pct": 0.67,
+        "idle_12s_cpu_total8_pct": 0.08,
+        "idle_12s_cpu_samples": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "idle_12s_threads": 41,
+        "scheduled_jobs": 4
+      },
+      {
+        "slug": "05_aimp",
+        "name": "AIMP",
+        "package": "com.aimp.player",
+        "processes": [
+          "com.aimp.player"
+        ],
+        "cold_start_runs_ms": [
+          403,
+          317,
+          368
+        ],
+        "cold_start_median_ms": 368,
+        "hot_resume_runs_ms": [
+          88,
+          96,
+          80
+        ],
+        "hot_resume_median_ms": 88,
+        "active_playback_verified": true,
+        "active_pss_mb": 86.9,
+        "active_native_mb": 37.5,
+        "active_dalvik_mb": 3.6,
+        "active_graphics_mb": 22.5,
+        "active_cpu_1core_pct": 32.67,
+        "active_cpu_total8_pct": 4.08,
+        "active_cpu_samples": [
+          32.1,
+          34.0,
+          35.0,
+          29.0
+        ],
+        "active_threads": 61,
+        "idle_paused_clean": true,
+        "idle_tracks_after_12s": 0,
+        "idle_12s_pss_mb": 101.5,
+        "idle_12s_cpu_1core_pct": 0.67,
+        "idle_12s_cpu_total8_pct": 0.08,
+        "idle_12s_cpu_samples": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "idle_12s_threads": 61,
+        "scheduled_jobs": 4
+      },
+      {
+        "slug": "06_symfonium",
+        "name": "Symfonium",
+        "package": "app.symfonik.music.player",
+        "processes": [
+          "app.symfonik.music.player"
+        ],
+        "cold_start_runs_ms": [
+          714,
+          609,
+          611
+        ],
+        "cold_start_median_ms": 611,
+        "hot_resume_runs_ms": [
+          239,
+          85,
+          80
+        ],
+        "hot_resume_median_ms": 85,
+        "active_playback_verified": true,
+        "active_pss_mb": 133.7,
+        "active_native_mb": 48.4,
+        "active_dalvik_mb": 21.1,
+        "active_graphics_mb": 10.2,
+        "active_cpu_1core_pct": 90.33,
+        "active_cpu_total8_pct": 11.29,
+        "active_cpu_samples": [
+          110.0,
+          101.0,
+          92.0,
+          78.0
+        ],
+        "active_threads": 97,
+        "idle_paused_clean": true,
+        "idle_tracks_after_12s": 0,
+        "idle_12s_pss_mb": 137.6,
+        "idle_12s_cpu_1core_pct": 0.0,
+        "idle_12s_cpu_total8_pct": 0.0,
+        "idle_12s_cpu_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "idle_12s_threads": 97,
+        "scheduled_jobs": 34
+      }
+    ]
+  },
+  "sintaxis_g_music_round1_opt": {
+    "cold_runs_ms": [
+      427,
+      434,
+      420
+    ],
+    "cold_median_ms": 427,
+    "hot_runs_ms": [
+      64,
+      61,
+      61
+    ],
+    "hot_median_ms": 61,
+    "active_tracks": 1,
+    "active_pss_mb": 130.0,
+    "active_native_mb": 46.5,
+    "active_graphics_mb": 24.9,
+    "active_cpu_1core": 14.0,
+    "active_cpu_8core": 1.75,
+    "active_cpu_samples": [
+      14.2,
+      14.0,
+      14.0,
+      14.0
+    ],
+    "active_threads": 52,
+    "idle_tracks": 0,
+    "idle_pss_mb": 136.9,
+    "idle_cpu_1core": 0.0,
+    "idle_cpu_8core": 0.0,
+    "idle_cpu_samples": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "idle_threads": 51,
+    "resume_post_standby_ok": true
+  },
+  "sintaxis_g_music_v781_final": {
+    "cold_runs_ms": [
+      455,
+      417,
+      416
+    ],
+    "cold_median_ms": 417,
+    "hot_runs_ms": [
+      53,
+      64,
+      47
+    ],
+    "hot_median_ms": 53,
+    "active_tracks": 1,
+    "active_pss_mb": 97.8,
+    "active_native_mb": 35.3,
+    "active_dalvik_mb": 4.6,
+    "active_graphics_mb": 16.5,
+    "active_cpu_1core": 15.0,
+    "active_cpu_8core": 1.88,
+    "active_cpu_samples": [
+      16.0,
+      17.0,
+      13.0,
+      14.0
+    ],
+    "active_threads": 54,
+    "idle_tracks": 0,
+    "idle_pss_mb": 102.4,
+    "idle_native_mb": 35.4,
+    "idle_cpu_1core": 0.0,
+    "idle_cpu_8core": 0.0,
+    "idle_cpu_samples": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "idle_threads": 53,
+    "resume_post_standby_ok": true
+  },
+  "full_evidence_archive_url": "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-benchmark-evidencia-RMX3760.zip"
+}
