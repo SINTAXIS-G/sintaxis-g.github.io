@@ -137,6 +137,95 @@
     border-color: var(--accent);
     background: rgba(56, 189, 248, 0.14);
   }
+  /* ---- Responsive & Mobile Overflow Guards ---- */
+  .proj-hero .wrap {
+    width: 100%;
+    max-width: var(--content-width);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .sgmp-dot { flex-shrink: 0; }
+  .sgmp-badge { max-width: 100%; overflow-wrap: anywhere; }
+  .sgmp-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.5);
+    scrollbar-width: thin;
+  }
+  .proj-block p,
+  .proj-block li,
+  .note-box p,
+  .legal-list li {
+    overflow-wrap: break-word;
+  }
+  .proj-block code,
+  .proj-block a,
+  .sgmp-table code,
+  .sgmp-table a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  @media (max-width: 800px) {
+    .proj-nav .wrap {
+      position: relative;
+      gap: 0.45rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+    .proj-nav .mode-toggles {
+      overflow: visible !important;
+      flex-wrap: wrap;
+      padding-bottom: 0;
+    }
+    .proj-nav .toc-wrap { position: static; }
+    .proj-nav .toc-menu {
+      left: 1rem;
+      right: 1rem;
+      width: auto;
+      min-width: 0;
+      max-width: 22rem;
+      top: 100%;
+      margin-top: 0.25rem;
+      border-radius: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+      z-index: 90;
+    }
+    .sgmp-table {
+      display: table;
+      width: 100%;
+      max-width: none;
+      overflow-x: visible;
+      min-width: 560px;
+    }
+  }
+  @media (max-width: 640px) {
+    .wrap {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .proj-hero {
+      min-height: auto;
+      padding: 2.2rem 0 2.4rem;
+    }
+    .proj-hero h1 {
+      font-size: clamp(1.85rem, 8.5vw, 2.6rem);
+    }
+    .proj-block { padding: 2.6rem 0; }
+    .proj-block h2 {
+      font-size: clamp(1.4rem, 6.2vw, 1.95rem);
+      max-width: none;
+    }
+    .sgmp-table th, .sgmp-table td {
+      padding: 0.56rem 0.65rem;
+      font-size: 0.78rem;
+    }
+    .sgmp-actions .sgmp-btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+  }
 </style>
 <script type="application/ld+json">
 {
