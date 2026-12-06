@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sintaxis G Music — Tu música offline en Android, Windows, macOS y Linux | SINTAXIS G</title>
-<meta name="description" content="Reproductor de música offline 100 % gratis y sin anuncios para Android y PC (Windows, macOS, Linux). Sonido de estudio, karaoke con IA sin internet, portadas oficiales HD, letras sincronizadas, 14 estilos visuales, resumen mensual Pulse y conexión Wi-Fi sin cables entre cel y computadora.">
+<title>Sintaxis G Music — Reproductor de música offline gratis (Android y PC) | SINTAXIS G</title>
+<meta name="description" content="Reproductor de música offline gratis y sin anuncios para Android (HUAWEI AppGallery y APK), Windows, macOS y Linux. DSP 64-bit, karaoke IA sin internet y Pulse.">
 
 <meta name="author" content="Gabo">
 <meta name="robots" content="index, follow">
@@ -1385,14 +1385,33 @@
       "@type": "SoftwareApplication",
       "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software",
       "name": "Sintaxis G Music",
+      "alternateName": ["Sintaxis G Music Player", "Sintaxis Connect"],
       "softwareVersion": "7.8.1 (Android) / 0.3.0 (Escritorio)",
-      "description": "Reproductor de música offline 100 % gratuito para Android, Windows, macOS y Linux: sonido de estudio (C++17 Oboe 64-bit / Rust 32-bit float), karaoke y separación de voces con IA offline, portadas oficiales HD, 14 estilos visuales con 12 shaders HDR, letras sincronizadas, Sintaxis G Pulse 2.0 y conexión Wi-Fi privada Sintaxis Connect.",
+      "dateModified": "2026-12-05",
+      "description": "Reproductor de música offline 100 % gratuito y sin anuncios para Android (HUAWEI AppGallery y APK), Windows, macOS y Linux: sonido de estudio (C++17 Oboe 64-bit / Rust 32-bit float), ecualizador paramétrico con AutoEQ, karaoke y separación de voces con IA offline, portadas oficiales HD, estilos visuales con shaders HDR, letras sincronizadas, Sintaxis G Pulse 2.0 y conexión Wi-Fi privada Sintaxis Connect.",
       "applicationCategory": "MusicApplication",
+      "applicationSubCategory": "Offline Audio Player",
       "operatingSystem": "Android 8.0+ (arm64-v8a), Windows 10/11, macOS (Apple Silicon), Linux (x86_64)",
       "url": "https://sintaxisg.com/projects/sintaxis-g-music.html",
+      "downloadUrl": "https://appgallery.huawei.com/app/C120076065",
+      "installUrl": "https://appgallery.huawei.com/app/C120076065",
+      "sameAs": [
+        "https://appgallery.huawei.com/app/C120076065",
+        "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.1"
+      ],
       "image": "https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg",
       "inLanguage": "es-MX",
+      "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Reproducción 100 % offline sin anuncios ni suscripciones (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD)",
+        "Motor de audio nativo C++17 Oboe/AAudio 64-bit en Android y Rust 32-bit float en PC",
+        "Ecualizador paramétrico de 10/15/31 bandas con 54 perfiles AutoEQ y crossfeed BS2B",
+        "Separación de voces e instrumental (Stems IA UVR5 MDX-Net) 100 % local sin internet",
+        "Portadas HD oficiales 1000x1000 y súper-resolución Real-ESRGAN 4x offline",
+        "Visualizadores HDR OpenGL en tiempo real, letras sincronizadas y resumen mensual Sintaxis G Pulse 2.0",
+        "Sintaxis Connect: sincronización y transferencia de música por Wi-Fi local cifrado TLS 1.3 entre PC y Android"
+      ],
       "author": {
         "@type": "Person",
         "name": "Gabriel Adolfo Merino Hernández",
@@ -1403,6 +1422,52 @@
         ]
       },
       "creator": { "@id": "https://sintaxisg.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Es realmente 100 % gratis? ¿Tiene anuncios, trial o versión Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, 100 % gratis de principio a fin. No tiene anuncios, no caduca a los 7 o 15 días, no pide tarjeta ni tiene funciones bloqueadas bajo compras dentro de la app. Es software freeware independiente de SINTAXIS G."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesita internet o cuenta para escuchar mi música?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Funciona completamente offline con tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) sin registro ni inicio de sesión. Solo usa red si eliges buscar una letra (LRCLIB), una portada HD o conectar tu PC o Chromecast en tu Wi-Fi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo instalo Sintaxis G Music en Android (AppGallery o APK directo)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes instalarla directo desde HUAWEI AppGallery (https://appgallery.huawei.com/app/C120076065) o descargar el APK oficial SintaxisGMusic-v7.8.1-arm64.apk desde sintaxisg.com y abrirlo desde Descargas habilitando instalar apps desconocidas una sola vez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona en mi celular o computadora?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Android funciona en cualquier teléfono con Android 8.0 o superior de 64 bits (arm64-v8a). En PC funciona en Windows 10/11 (64 bits), macOS Apple Silicon (M1–M4) y Linux x64 (.deb o AppImage)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa con SmartScreen en Windows o el aviso de macOS? ¿Es seguro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Al ser software independiente sin certificado comercial pago, Windows SmartScreen y macOS muestran un aviso genérico de editor no registrado. Puedes verificar los escaneos públicos en VirusTotal (0/67 Android APK, 0/62 Windows MSI, 0/61 Linux DEB) y comprobar cada archivo con SHA256SUMS.txt."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -1460,7 +1525,7 @@
         <div class="sgm-brand-row">
           <img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="Logotipo de Sintaxis G Music" class="sgm-logo" width="512" height="512">
           <div>
-            <p class="sgm-eyebrow">v7.8.1 (Android) · v0.3.0 (PC) · 4 dic 2026 · AppGallery en revisión</p>
+            <p class="sgm-eyebrow">v7.8.1 (Android) · v0.3.0 (PC) · Disponible en HUAWEI AppGallery y descarga directa</p>
             <h1>Sintaxis G Music</h1>
           </div>
         </div>
@@ -1485,7 +1550,7 @@
           <a class="sgm-btn-ghost" href="#sinestesia">✦ Probar visuales en vivo</a>
           <a class="sgm-btn-ghost" href="#benchmarks">Comparativa</a>
         </div>
-        <p class="sgm-dl-micro"><strong>Instalación directa sin tienda:</strong> Android pide habilitar «apps desconocidas» una vez · Windows usa instalador <code>.msi</code> (0/62 VT) · macOS clic derecho → Abrir. <a href="#faq" style="color:var(--accent);">Ver guía rápida</a>.</p>
+        <p class="sgm-dl-micro"><strong>Disponible en <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener" style="color:var(--sgm-emerald);">HUAWEI AppGallery</a></strong> o descarga directa: Android APK (0/67 VT) · Windows <code>.msi</code> (0/62 VT) · macOS clic derecho → Abrir. <a href="#faq" style="color:var(--accent);">Ver guía rápida</a>.</p>
       </div>
 
       <aside class="sgm-hero-showcase" aria-label="Vista previa real de Sintaxis G Music en PC y Android">
@@ -2582,8 +2647,8 @@
         <p><strong>No.</strong> Funciona completamente offline con tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) sin registro ni inicio de sesión. Solo usa red si tú eliges buscar una letra (LRCLIB), una portada HD o conectar tu PC / Chromecast en tu Wi-Fi.</p>
       </details>
       <details class="sgm-faq-item">
-        <summary>¿Cómo instalo el APK en Android si no está en Google Play?</summary>
-        <p>Descarga <code>SintaxisGMusic-v7.8.1-arm64.apk</code> abajo y ábrelo desde <em>Descargas</em>. Android te pedirá habilitar <em>«Instalar apps desconocidas»</em> una sola vez para tu navegador; acepta, concede permiso de audio al abrir la app y en <strong>5 taps</strong> ya estarás oyendo tu música. También está en proceso de revisión en <strong>HUAWEI AppGallery</strong>.</p>
+        <summary>¿Cómo instalo Sintaxis G Music en Android (AppGallery o APK directo)?</summary>
+        <p>Tienes dos opciones oficiales: instalarla directo desde <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener"><strong>HUAWEI AppGallery</strong></a>, o descargar <code>SintaxisGMusic-v7.8.1-arm64.apk</code> abajo y abrirlo desde <em>Descargas</em>. Si eliges el APK directo, Android te pedirá habilitar <em>«Instalar apps desconocidas»</em> una sola vez para tu navegador; acepta, concede permiso de audio al abrir la app y en <strong>5 taps</strong> ya estarás oyendo tu música.</p>
       </details>
       <details class="sgm-faq-item">
         <summary>¿Funciona en mi celular o computadora?</summary>
@@ -2602,9 +2667,9 @@
   <div class="wrap">
     <p class="section-label">12 · Descarga directa</p>
     <h2>100 % gratis, sin anuncios, sin cuentas ni suscripciones</h2>
-    <p class="lede"><strong class="k-strong">Android (v7.8.1 · <code>arm64-v8a</code>):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe Auto-Standby 0.00%, ARM64 NEON, Doctor de Duplicados PRO, ONNX Runtime y Real-ESRGAN 4× embebido). También en revisión en <strong>HUAWEI AppGallery</strong>.</p>
+    <p class="lede"><strong class="k-strong">Android (v7.8.1 · <code>arm64-v8a</code>):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>43.8 MiB / 45.9 MB</code> con Oboe Auto-Standby 0.00%, ARM64 NEON, Doctor de Duplicados PRO, ONNX Runtime y Real-ESRGAN 4× embebido). Disponible oficialmente en <strong>HUAWEI AppGallery</strong> y por descarga directa.</p>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://appgallery.huawei.com/app/C120076065">⬇ HUAWEI AppGallery</a>
+      <a class="sgm-btn-primary" href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener">⬇ HUAWEI AppGallery</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v7.8.1-arm64.apk">APK directo (45.9 MB · 0/67 VT)</a>
       <a class="sgm-btn-ghost" href="#sinestesia">↑ Probar Estudio Sinestesia</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Política de privacidad</a>
@@ -2617,7 +2682,7 @@
       <div class="sgm-platform-item">
         <strong>Android</strong>
         <span>arm64-v8a · Android 8.0+</span>
-        <small>APK nativo (v7.8.1)</small>
+        <small>HUAWEI AppGallery y APK (v7.8.1)</small>
       </div>
       <div class="sgm-platform-item">
         <strong>Windows</strong>
