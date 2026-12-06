@@ -1623,6 +1623,27 @@ void main() {
     }
   }
 
+  const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
+  const SHADERS_EN = {
+    black_hole: { name: '✦ Gargantua', tag: 'Gravitational lensing + Doppler disk' },
+    cyber_pulse: { name: '✦ Cyber Pulse', tag: 'Quantum hexagonal HDR grid' },
+    liquid_chrome: { name: '✦ Liquid Chrome', tag: '3D mercury + analytic normals + Fresnel' },
+    synth_horizon: { name: '✦ Synth Horizon', tag: 'Analytic Outrun grid + dual FFT range' },
+    solar_corona: { name: '✦ Solar Corona', tag: '360° eclipse + FFT solar flares' },
+    laser_stage: { name: '✦ Laser Stage', tag: '6 volumetric beams + LED bars' },
+    kaleido_mandala: { name: '✦ Kaleidoscope', tag: '8-fold MilkDrop mirror mandala' },
+    fluid_ink: { name: '✦ Liquid Ink', tag: 'Incompressible Curl-2D (div=0) + RK2' },
+    plasma_nebula: { name: '✦ Plasma Nebula', tag: '3-layer domain warping + starfield' },
+    hyper_tunnel: { name: '✦ 3D Tunnel', tag: 'Seamless polar tunnel + Lissajous sway' },
+    aurora_silk: { name: '✦ Aurora Silk', tag: 'Asymmetric boreal curtains' },
+    quantum_wave: { name: '✦ Quantum Wave', tag: '5 braided 3D ribbons + HDR nodes' }
+  };
+
+  function getShaderLabel(sh) {
+    return (IS_EN && SHADERS_EN[sh.id]) ? SHADERS_EN[sh.id] : { name: sh.name, tag: sh.tag };
+  }
+
   function initPage() {
     const canvas = document.getElementById('sgm-studio-canvas');
     if (!canvas) return;
@@ -1639,20 +1660,20 @@ void main() {
     const nextBtn = document.getElementById('sgm-next-shader');
 
     if (!studio.supported) {
-      if (hudModeEl) hudModeEl.textContent = 'Canvas no disponible en este navegador';
+      if (hudModeEl) hudModeEl.textContent = IS_EN ? 'Canvas unavailable in this browser' : 'Canvas no disponible en este navegador';
       return;
     }
 
     const modeBadgeEl = hudModeEl ? hudModeEl.nextElementSibling : null;
     if (studio.mode === '2d') {
-      if (hudModeEl) hudModeEl.textContent = 'Canvas 2D (sin WebGL) · Groove 122 BPM';
+      if (hudModeEl) hudModeEl.textContent = IS_EN ? 'Canvas 2D (no WebGL) · Groove 122 BPM' : 'Canvas 2D (sin WebGL) · Groove 122 BPM';
       if (modeBadgeEl) modeBadgeEl.textContent = 'CANVAS 2D FALLBACK';
     }
 
     const syncShaderUI = () => {
-      const sh = SHADERS[studio.shaderIdx];
-      if (titleEl) titleEl.textContent = sh.name;
-      if (tagEl) tagEl.textContent = sh.tag;
+      const lbl = getShaderLabel(SHADERS[studio.shaderIdx]);
+      if (titleEl) titleEl.textContent = lbl.name;
+      if (tagEl) tagEl.textContent = lbl.tag;
       if (chipsWrap) {
         chipsWrap.querySelectorAll('.sgm-chip').forEach((el, i) => {
           el.classList.toggle('is-active', i === studio.shaderIdx);
@@ -1663,10 +1684,11 @@ void main() {
 
     if (chipsWrap) {
       SHADERS.forEach((sh, i) => {
+        const lbl = getShaderLabel(sh);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sgm-chip' + (i === studio.shaderIdx ? ' is-active' : '');
-        btn.textContent = sh.name;
+        btn.textContent = lbl.name;
         btn.setAttribute('aria-pressed', i === studio.shaderIdx ? 'true' : 'false');
         btn.addEventListener('click', () => {
           studio.setShader(i);
@@ -1685,7 +1707,7 @@ void main() {
         btn.type = 'button';
         btn.className = 'sgm-swatch' + (i === studio.paletteIdx ? ' is-active' : '');
         btn.title = pal.name;
-        btn.setAttribute('aria-label', 'Paleta ' + pal.name);
+        btn.setAttribute('aria-label', (IS_EN ? 'Palette ' : 'Paleta ') + pal.name);
         const c1 = `rgb(${Math.round(pal.primary[0] * 255)},${Math.round(pal.primary[1] * 255)},${Math.round(pal.primary[2] * 255)})`;
         const c2 = `rgb(${Math.round(pal.secondary[0] * 255)},${Math.round(pal.secondary[1] * 255)},${Math.round(pal.secondary[2] * 255)})`;
         btn.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
@@ -1745,10 +1767,10 @@ void main() {
         if (studio.synth.active) {
           studio.synth.stop();
           audioBtn.classList.remove('is-active');
-          audioBtn.textContent = '▶ Activar pulso WebAudio';
+          audioBtn.textContent = IS_EN ? '▶ Enable WebAudio Pulse' : '▶ Activar pulso WebAudio';
         } else if (studio.synth.start()) {
           audioBtn.classList.add('is-active');
-          audioBtn.textContent = '■ Detener pulso WebAudio';
+          audioBtn.textContent = IS_EN ? '■ Stop WebAudio Pulse' : '■ Detener pulso WebAudio';
         }
       });
     }
@@ -1756,7 +1778,9 @@ void main() {
     if (pauseBtn) {
       pauseBtn.addEventListener('click', () => {
         studio.paused = !studio.paused;
-        pauseBtn.textContent = studio.paused ? '▶ Reanudar' : '❚❚ Pausar';
+        pauseBtn.textContent = studio.paused
+          ? (IS_EN ? '▶ Resume' : '▶ Reanudar')
+          : (IS_EN ? '❚❚ Pause' : '❚❚ Pausar');
       });
     }
 
@@ -1773,11 +1797,11 @@ void main() {
       if (!hudModeEl || !studio.visible || studio.paused) return;
       const src = studio.synth.active ? 'WebAudio FFT' : 'Groove 122 BPM';
       if (studio.mode === '2d') {
-        hudModeEl.textContent = `${Math.round(studio.fpsEma)} FPS · Canvas 2D (sin WebGL) · ${src}`;
+        hudModeEl.textContent = `${Math.round(studio.fpsEma)} FPS · Canvas 2D (${IS_EN ? 'no WebGL' : 'sin WebGL'}) · ${src}`;
         return;
       }
       if (studio.contextLost) {
-        hudModeEl.textContent = 'WebGL pausado (contexto GPU perdido)';
+        hudModeEl.textContent = IS_EN ? 'WebGL paused (GPU context lost)' : 'WebGL pausado (contexto GPU perdido)';
         return;
       }
       const fmt = studio.isHdr16F ? 'RGBA16F HDR' : 'RGBA8';
@@ -1788,7 +1812,7 @@ void main() {
     syncTuningUI();
   }
 
-  // Interactividad de filtros de 14 skins + inspector de 7 etapas DSP + lightbox de capturas
+  // Interactividad de filtros de 16 estilos + inspector de 7 etapas DSP + lightbox de capturas
   function initPageWidgets() {
     // 1. Filtros de los 16 estilos (Visual Studio + máscaras Hi-Fi)
     const skinBtns = document.querySelectorAll('[data-skin-filter]');
@@ -1806,7 +1830,43 @@ void main() {
     // 2. Inspector interactivo de las 7 etapas DSP C++17
     const stageBtns = document.querySelectorAll('[data-dsp-stage]');
     const stageDetail = document.getElementById('sgm-dsp-detail');
-    const DSP_INFO = {
+    const DSP_INFO = IS_EN ? {
+      '1': {
+        title: '01 · Preamp + ReplayGain + Auto-Headroom',
+        tech: '64-bit double · 10 ms anti-zipper ramp · -14 dBFS target',
+        desc: 'Reads REPLAYGAIN_TRACK/ALBUM_GAIN tags (or estimates RMS loudness) with a 10 ms exponential anti-zipper ramp and automatic dynamic headroom so no EQ boost or SSL fader ever clips the chain.'
+      },
+      '2': {
+        title: '02 · 10-Band PEQ + AutoEQ (54 profiles) + SSL Console',
+        tech: '64-bit Cytomic TPT SVF · Nyquist De-Cramping / Natural Phase 2× HIIR · M/S/L/R',
+        desc: 'Double-precision 10-band parametric EQ with AutoEq/EqualizerAPO (.txt) import, per-output automatic device profiles, and non-destructive overlay from the 4 tactile faders of the SSL-4000 Console skin.'
+      },
+      '3': {
+        title: '03 · BS2B Binaural Crossfeed + ISO 226 Loudness',
+        tech: 'BS2B presets + Studio Woodworth ITD · Sample-rate invariant',
+        desc: 'Reconstructs natural speaker crossfeed to eliminate closed-back headphone and IEM listening fatigue, preserving phase accuracy at any sample rate.'
+      },
+      '4': {
+        title: '04 · Stereo Width, Mono/Balance & STFT Vocal Isolator',
+        tech: 'M/S Width + Mono-Maker HP + real-time HPSS (0% CPU at 0)',
+        desc: 'Continuous L–R balance, mono folddown, stereo width, and instant classic DSP vocal isolator (-1.0 Karaoke to +1.0 Vocals Only) with zero CPU overhead when neutral.'
+      },
+      '5': {
+        title: '05 · FIR Convolver + 64-bit Reverb + 4× True-Peak + TPDF',
+        tech: 'ITU-R BS.1770-5 · StereoFreeverb64 · O(1) Look-ahead · .wav IR Convolver',
+        desc: 'Partitioned Overlap-Save Impulse Response convolution (.wav IRs or 3 presets), 64-bit Stereo Reverb (StereoFreeverb64), 4× oversampled True-Peak limiter, and TPDF noise-shaped dithering for wired DACs and Bluetooth codecs (LDAC/AAC).'
+      },
+      '6': {
+        title: '06 · Smart Silence Trim + Dual-Deck Gapless / Crossfade',
+        tech: '0 samples silence · Equal-Power cos/sin · SincResampler',
+        desc: 'Intelligent leading/trailing silence trimming (SilenceTrimAnalyzer) and sample-accurate Deck A ↔ Deck B transitions directly inside the Oboe/AAudio real-time callback: 0-sample gapless, deterministic Repeat-One, and equal-power crossfade.'
+      },
+      '7': {
+        title: '07 · Read-Only FFT Telemetry PCM Tap',
+        tech: '1024-pt Radix-2 FFT · 28 log bands · 3 AGCs · playAtMs sync',
+        desc: 'Extracts 28 logarithmic bands, 4 musical stems (Kick, Vocal, Snare, Hi-Hat), and L/R Lissajous scope without modifying the audio path, latency-aligned to the 12 HDR shaders, MilkDrop 2, ISF/GLSL Studio, and all 16 skins.'
+      }
+    } : {
       '1': {
         title: '01 · Preamp + ReplayGain + Auto-Headroom',
         tech: 'double 64-bit · Anti-zipper 10 ms · Target -14 dBFS',
