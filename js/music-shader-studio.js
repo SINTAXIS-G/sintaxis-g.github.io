@@ -1984,6 +1984,72 @@ void main() {
         else if (e.key === 'ArrowRight') stepLb(1);
       });
     }
+
+    // 4. Video promo oficial: overlay click-to-play + capítulos interactivos (preload="none" safe)
+    const promoVideo = document.getElementById('sgm-promo-video');
+    const promoOverlay = document.getElementById('sgm-reel-play');
+    const chapterBtns = Array.from(document.querySelectorAll('[data-reel-seek]'));
+    if (promoVideo) {
+      if (promoOverlay) {
+        promoVideo.controls = false;
+      }
+      const hideOverlay = () => {
+        promoVideo.controls = true;
+        if (promoOverlay) promoOverlay.classList.add('is-hidden');
+      };
+      const showOverlay = () => {
+        if (promoOverlay) promoOverlay.classList.remove('is-hidden');
+      };
+      if (promoOverlay) {
+        promoOverlay.addEventListener('click', () => {
+          hideOverlay();
+          promoVideo.play().catch(() => {});
+        });
+      }
+      promoVideo.addEventListener('play', hideOverlay);
+      promoVideo.addEventListener('ended', showOverlay);
+
+      const syncActiveChapter = (sec) => {
+        let activeBtn = chapterBtns[0] || null;
+        for (const btn of chapterBtns) {
+          const t = parseFloat(btn.dataset.reelSeek || '0');
+          if (sec + 0.35 >= t) activeBtn = btn;
+        }
+        chapterBtns.forEach((b) => b.classList.toggle('is-active', b === activeBtn));
+      };
+
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = parseFloat(btn.dataset.reelSeek || '0');
+          hideOverlay();
+          syncActiveChapter(sec);
+          const seekAndPlay = () => {
+            try { promoVideo.currentTime = sec; } catch (_) {}
+            promoVideo.play().catch(() => {});
+          };
+          if (promoVideo.readyState >= 1) {
+            seekAndPlay();
+          } else {
+            promoVideo.addEventListener('loadedmetadata', () => {
+              seekAndPlay();
+              if (sec > 0) {
+                promoVideo.addEventListener('canplay', () => {
+                  if (promoVideo.currentTime < sec - 1) {
+                    try { promoVideo.currentTime = sec; } catch (_) {}
+                  }
+                }, { once: true });
+              }
+            }, { once: true });
+            promoVideo.load();
+          }
+        });
+      });
+
+      promoVideo.addEventListener('timeupdate', () => {
+        if (!chapterBtns.length) return;
+        syncActiveChapter(promoVideo.currentTime);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
