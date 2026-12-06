@@ -1790,8 +1790,8 @@
       </figure>
 
       <figure class="sgm-shot-card" data-shot-cat="skins">
-        <img src="../assets/img/sintaxis-g-music-screenshot-skins.webp" alt="Selector actualizado de los 14 estilos Hi-Fi y 12 shaders GPU HDR" loading="lazy" width="720" height="1600">
-        <figcaption><span class="sgm-shot-pill">Catálogo</span><strong>Selector de 14 Estilos + HDR</strong>Portada Pura, Sinestesia, las 12 máscaras Hi-Fi, los 12 shaders GPU OpenGL ES y el Modularizador en un solo panel.</figcaption>
+        <img src="../assets/img/sintaxis-g-music-screenshot-skins.webp" alt="Selector de estilos Hi-Fi y 12 shaders GPU HDR de Sintaxis G Music" loading="lazy" width="720" height="1600">
+        <figcaption><span class="sgm-shot-pill">Catálogo</span><strong>Selector de Estilos + HDR</strong>Portada Pura, Sinestesia, las 12 máscaras Hi-Fi y los 12 shaders GPU OpenGL ES (ampliado en <code>v7.9.0</code> a <strong>16 estilos</strong> con MilkDrop 2 e ISF/GLSL).</figcaption>
       </figure>
 
       <figure class="sgm-shot-card" data-shot-cat="tools">
@@ -1993,7 +1993,7 @@
       </article>
     </div>
 
-    <p class="lede k-mt-lg">Además de los 12 shaders GLSL HDR, incluye <strong>8 visualizadores clásicos 2D FFT</strong>: <em>Barras LED</em>, <em>Espejo</em>, <em>Onda Neón</em>, <em>Halo Radial</em>, <em>Fósforo X-Y</em> (Lissajous estéreo L/R real), <em>Espectrograma</em>, <em>Anillo Vocal</em> y <em>Respiración</em>.</p>
+    <p class="lede k-mt-lg">Además de <strong>MilkDrop 2</strong>, <strong>Estudio ISF / GLSL</strong> y los 12 shaders GLSL HDR, incluye <strong>8 visualizadores clásicos 2D FFT</strong>: <em>Barras LED</em>, <em>Espejo</em>, <em>Onda Neón</em>, <em>Halo Radial</em>, <em>Fósforo X-Y</em> (Lissajous estéreo L/R real), <em>Espectrograma</em>, <em>Anillo Vocal</em> y <em>Respiración</em>.</p>
   </div>
 </section>
 
@@ -2039,8 +2039,8 @@
     <!-- PANEL 1: 6 REPRODUCTORES LOCALES -->
     <div class="sgm-bench-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
       <div class="sgm-bench-subhead">
-        <h3>A · ¿Qué estás cargando en 97.8 MB de RAM reproduciendo? (APK de 45.9 MB)</h3>
-        <span>Auditado sobre versiones instaladas el 2026-12-04</span>
+        <h3>A · ¿Qué incluye Sintaxis G Music v7.9.0 frente a los 5 líderes? (APK de 46.2 MB)</h3>
+        <span>Capacidades v7.9.0 (5 dic 2026) · MilkDrop/ISF 100 % lazy (0 KB sin usar) y EQ Global apagado por defecto</span>
       </div>
 
       <div class="sgm-table-wrap">
@@ -2048,7 +2048,7 @@
           <thead>
             <tr>
               <th>Capacidad real</th>
-              <th class="is-sgm">Sintaxis G Music<br><small>v7.8.1 · Gratis</small></th>
+              <th class="is-sgm">Sintaxis G Music<br><small>v7.9.0 · Gratis</small></th>
               <th>Poweramp<br><small>b1035 · Pago</small></th>
               <th>Musicolet<br><small>6.14.1 · Freemium</small></th>
               <th>foobar2000<br><small>2.26.3 · Gratis</small></th>
@@ -2186,8 +2186,8 @@
       </div>
 
       <div class="sgm-bench-subhead">
-        <h3>B · Fricción de entrada y consumo real en vivo (RMX3760 · Android 15)</h3>
-        <span>Menor es mejor en ambas gráficas</span>
+        <h3>B · Fricción de entrada y consumo real medido en vivo (RMX3760 · Android 15 · base v7.8.1)</h3>
+        <span>Auditado el 2026-12-04 · Menor es mejor en ambas gráficas</span>
       </div>
 
       <div class="sgm-bench-bars">
@@ -2472,7 +2472,7 @@
       <figure class="sgm-shot-card">
         <img src="../assets/img/sintaxis-g-music-desktop-rack-g31.webp" alt="Sintaxis G Music Desktop — Máscara PBR Rack G-31 de 31 bandas con analizador RTA y medidores IN/OUT" loading="lazy" width="1280" height="671">
         <figcaption>
-          <span class="sgm-shot-pill hdr">v0.3.0 · Rack G-31</span>
+          <span class="sgm-shot-pill hdr">Rack G-31 · 31 bandas</span>
           <strong>Máscara Rack G-31 (10 / 15 / 31 bandas 64-bit)</strong>
           Chasis rack 19" en aluminio cepillado con faders LED sobre analizador RTA a 60 FPS, modo <em>Draw</em>, comparador A/B, Auto-Headroom y medidores estéreo IN/OUT.
         </figcaption>
@@ -2508,7 +2508,7 @@
       <figure class="sgm-shot-card">
         <img src="../assets/img/sintaxis-g-music-desktop-dsp.webp" alt="Sintaxis G Music Desktop — Pestaña Audio DSP con gráfica de frecuencia H(f) y 31 bandas ISO" loading="lazy" width="1280" height="671">
         <figcaption>
-          <span class="sgm-shot-pill">v0.3.0 · Audio DSP</span>
+          <span class="sgm-shot-pill">Audio DSP · 64-bit</span>
           <strong>Audio DSP · Interruptor 10 / 15 / 31 bandas + AutoEQ</strong>
           Motor Biquad <code>f64</code> en Rust con curva interactiva <code>H(f)</code>, espectro FFT en vivo, importador AutoEQ <code>.txt</code>, Crossfeed BS2B y Mesa SSL superpuesta.
         </figcaption>

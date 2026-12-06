@@ -1790,7 +1790,7 @@ void main() {
 
   // Interactividad de filtros de 14 skins + inspector de 7 etapas DSP + lightbox de capturas
   function initPageWidgets() {
-    // 1. Filtros de las 14 máscaras Hi-Fi
+    // 1. Filtros de los 16 estilos (Visual Studio + máscaras Hi-Fi)
     const skinBtns = document.querySelectorAll('[data-skin-filter]');
     const skinCards = document.querySelectorAll('[data-skin-cat]');
     skinBtns.forEach((btn) => {
@@ -1828,19 +1828,19 @@ void main() {
         desc: 'Control continuo de balance L–R, modo mono, anchura estéreo y aislador vocal clásico (-1.0 Karaoke a +1.0 Solo Voz) sin costo de CPU cuando permanece neutro.'
       },
       '5': {
-        title: '05 · Convolver FIR + True-Peak Limiter 4× + TPDF Dither',
-        tech: 'ITU-R BS.1770-5 · Look-ahead O(1) · Convolver .wav IR',
-        desc: 'Convolución de Impulse Responses (.wav propios o 3 presets), limitador True-Peak con oversampling 4× y dithering TPDF con noise-shaping para proteger DACs cableados y códecs Bluetooth (LDAC/AAC).'
+        title: '05 · Convolver FIR + Reverb 64-bit + True-Peak 4× + TPDF',
+        tech: 'ITU-R BS.1770-5 · StereoFreeverb64 · Look-ahead O(1) · Convolver .wav IR',
+        desc: 'Convolución de Impulse Responses (.wav propios o 3 presets), Reverb Estéreo 64-bit (StereoFreeverb64), limitador True-Peak con oversampling 4× y dithering TPDF con noise-shaping para proteger DACs cableados y códecs Bluetooth (LDAC/AAC).'
       },
       '6': {
-        title: '06 · Rampa Anti-Clics + Dual-Deck Gapless / Crossfade',
+        title: '06 · Smart Silence Trim + Dual-Deck Gapless / Crossfade',
         tech: '0 muestras de silencio · Equal-Power cos/sin · SincResampler',
-        desc: 'Transición directa dentro del mismo callback RT de Oboe/AAudio entre Deck A y Deck B: gapless exacto de 0 muestras, Repeat-One determinista y crossfade de potencia constante.'
+        desc: 'Omisión inteligente de silencios en cabecera/cola (SilenceTrimAnalyzer) y transición directa dentro del mismo callback RT de Oboe/AAudio entre Deck A y Deck B: gapless exacto de 0 muestras, Repeat-One determinista y crossfade de potencia constante.'
       },
       '7': {
         title: '07 · Tap PCM de Telemetría FFT (Solo Lectura)',
         tech: 'FFT Radix-2 1024-pt · 28 bandas · 3 AGCs · playAtMs',
-        desc: 'Extrae sin modificar el audio 28 bandas logarítmicas, 4 canales musicales (Bombo, Voz, Tarola, Platillos) y osciloscopio estéreo L/R sellados con latencia exacta hacia los 12 shaders HDR y las 14 máscaras.'
+        desc: 'Extrae sin modificar el audio 28 bandas logarítmicas, 4 canales musicales (Bombo, Voz, Tarola, Platillos) y osciloscopio estéreo L/R sellados con latencia exacta hacia los 12 shaders HDR, MilkDrop 2, Estudio ISF/GLSL y los 16 estilos.'
       }
     };
     stageBtns.forEach((btn) => {

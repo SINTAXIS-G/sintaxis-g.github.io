@@ -149,7 +149,7 @@
       "name": "Sintaxis G Music 隐私政策",
       "url": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "about": { "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software" }
     },
     {
@@ -193,10 +193,10 @@
 
 <header class="proj-hero">
   <div class="wrap">
-    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID ARM64</p>
+    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID + 桌面端</p>
     <h1>隐私政策</h1>
-    <p class="proj-kicker">最近更新:2026 年 12 月 2 日 · 已对照 v7.8 / v7.9 源代码审计</p>
-    <p class="tagline">本页说明 Sintaxis G Music 在您的设备上存储哪些数据、在清单文件中声明了哪些权限,以及仅在您主动启用某项可选功能时才会联系的外部服务。本文档为便于阅读而撰写,不存在任何隐藏条款。</p>
+    <p class="proj-kicker">最近更新:2026 年 12 月 5 日 · 已对照 Android v7.9.0 与桌面端 v0.4.0 源代码审计</p>
+    <p class="tagline">本页说明 Sintaxis G Music(Android 与 Windows/macOS/Linux 桌面端)在您的设备上存储哪些数据、在清单文件中声明了哪些权限,以及仅在您主动启用某项可选功能时才会联系的外部服务。本文档为便于阅读而撰写,不存在任何隐藏条款。</p>
     <div class="sgmp-hero-badges" aria-label="在 APK 中已核实的保证">
       <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 字节 GOOGLE PLAY 服务</span>
       <span class="sgmp-badge ok">0 自建服务器</span>
@@ -214,8 +214,8 @@
     <div class="note-box note-box-flush note-box-thick">
       <div class="name">核心要点</div>
       <p class="k-mb-sm">Sintaxis G Music 没有自建账号体系,没有自建服务器,没有广告,没有遥测数据收集,没有数据分析,也没有自动崩溃报告(不含 Firebase 或 Crashlytics)。应用同样不包含 Google Play 服务,也不包含 Google 专有的 Cast SDK。</p>
-      <p class="k-mb-sm">您的音乐库、播放列表、DSP/均衡器设置、视觉偏好设置(视觉风格、HDR 着色器与可视化调制器)、Real-ESRGAN 4× 封面高清处理以及 Sintaxis G Pulse 的收听记录,均仅在您的手机本地进行处理和保存。</p>
-      <p>应用在完全离线状态下即可正常播放您本地的音乐。网络连接仅在您主动触发某项具体的可选功能时才会被使用(例如查找歌词、搜索高清封面、下载 AI 人声分离模型、启用可选的 Scrobbling 听歌记录同步,或在您自己的 Wi-Fi 局域网内向 Cast 设备投送音频)。所有网络连接均在 <a href="#salidas">离开手机的数据</a> 一节中逐一列出,无一遗漏。</p>
+      <p class="k-mb-sm">您的音乐库、播放列表、DSP/均衡器设置、视觉偏好设置(16 种视觉风格、MilkDrop 2、ISF/GLSL 工作室、HDR 着色器与可视化调制器)、本地 AI 处理(UVR5 人声分离与 Real-ESRGAN 4× 封面高清处理)以及 Sintaxis G Pulse 的收听记录,均仅在您的 Android 手机或您自己的电脑(Windows、macOS、Linux)本地处理和保存。</p>
+      <p>手机端与桌面端在完全离线状态下均可正常播放本地音乐。网络连接仅在您主动触发某项具体的可选功能时才会被使用(例如查找歌词、搜索高清封面、下载 AI 人声分离模型、启用可选的 Scrobbling 听歌记录同步、通过 <strong>Sintaxis Connect</strong> 在您的私有 Wi-Fi 局域网内连接手机与电脑,或向局域网内的 Cast 设备投送音频)。所有网络连接均在 <a href="#salidas">离开手机的数据</a> 一节中逐一列出,无一遗漏。</p>
     </div>
   </div>
 </section>
@@ -238,12 +238,12 @@
     <ul class="legal-list">
       <li><strong class="k-strong">本地音乐库索引:</strong>从您自己的音频文件中读取的元数据(标题、艺术家、专辑、时长、格式、路径),以本地快照形式保存,实现毫秒级启动。</li>
       <li><strong class="k-strong">收藏、评分、书签、播放队列与播放列表:</strong>均由您在应用内创建。</li>
-      <li><strong class="k-strong">音频与 DSP 设置:</strong>10 段参数均衡器配置文件(包含按输出设备记忆的配置)、AutoEQ 配置文件(内置 54 个 100% 离线配置文件库)、双耳串扰、ReplayGain、FIR 卷积器(本地 <code>.wav</code> 脉冲响应文件)、交叉淡入淡出,以及 SSL-4000 调音台推子位置。</li>
-      <li><strong class="k-strong">视觉偏好与 GPU 缓存:</strong>当前使用的视觉风格(包括「共感视觉 Sinestesia」在内共 14 种风格)、所选 HDR 着色器、可视化调制器的参数旋钮,以及一个容量有限的本地已编译 GLSL 着色器程序缓存(<code>*.glbin</code>,应用内部缓存最多 24 个文件),用于加速图形启动而无需重新编译着色器。</li>
-      <li><strong class="k-strong">Sintaxis G Pulse 收听记录:</strong>本地记录您听过哪些歌曲、何时收听以及收听时长,用于生成月度总结、音乐日历、Music DNA 画像与智能歌单——保存在一个私有文件中,并自动裁剪为最近 6,000 条事件。</li>
-      <li><strong class="k-strong">设备端 AI 模型与文件:</strong>用于封面增强的 Real-ESRGAN 4× 模型已内置于 APK 中,100% 离线运行;您选择下载的可选 UVR5 人声分离模型以及导出的 WAV 文件仅保存在您的手机上。</li>
-      <li><strong class="k-strong">封面与歌词缓存:</strong>从您的文件中提取,或在您发起手动搜索后保存。</li>
-      <li><strong class="k-strong">Sintaxis Cast 的 TLS TOFU 指纹:</strong>当您连接到本地 Wi-Fi 网络中受支持的音箱或电视设备时,应用会在本地记住该设备证书的加密指纹(首次使用时信任,Trust-On-First-Use),以防止您本地网络中出现设备伪冒。</li>
+      <li><strong class="k-strong">音频、DSP 与全局均衡器(EQ Global)设置:</strong>10 段参数均衡器配置文件(包含按输出设备记忆的配置)、AutoEQ 配置文件(内置 54 个 100% 离线配置文件库)、双耳串扰、ReplayGain、FIR 卷积器(本地 <code>.wav</code> 脉冲响应文件)、64 位混响、智能静音跳过缓存(<code>silence_trim_cache.json</code>)、交叉淡入淡出、SSL-4000 调音台推子位置以及<strong>面向其他应用的全局均衡器</strong>偏好设置。若您主动开启全局均衡器(默认关闭,零新增权限),系统仅在本地 <code>AudioFlinger</code> 中通过 <code>DynamicsProcessing</code> 处理音频,Sintaxis G Music <strong>绝不记录、保存或上传您使用的其他应用历史</strong>。</li>
+      <li><strong class="k-strong">视觉偏好、离线 WebGL2 视觉工作室与 GPU 缓存:</strong>当前使用的视觉风格(共 <strong>16 种风格</strong>,包含「共感视觉 Sinestesia」、<em>MilkDrop 2</em> 与 <em>ISF/GLSL 工作室</em>)、所选 HDR 着色器、您收藏或手动导入的本地预设(<code>.json</code>/<code>.fs</code>/<code>.glsl</code>)、可视化调制器的参数旋钮,以及容量有限的本地已编译 GLSL 着色器缓存(<code>*.glbin</code>,最多 24 个文件)。用于 <em>MilkDrop 2</em> 和 <em>ISF 工作室</em> 的 WebGL2 <code>WebView</code> 仅在您切换到相应风格时才会创建,只加载 APK 内置本地资源并强制禁止所有网络请求(<code>blockNetworkLoads = true</code>)。</li>
+      <li><strong class="k-strong">Sintaxis G Pulse 收听记录:</strong>本地记录您听过哪些歌曲、何时收听以及收听时长,用于生成月度总结、音乐日历、Music DNA 画像与智能歌单——保存在私有文件 <code>pulse_history.json</code> 中(与桌面端格式 100% 兼容),并自动裁剪为最近 6,000 条事件。</li>
+      <li><strong class="k-strong">设备端 AI 模型与 PC 局域网卸载(PC Offload):</strong>封面增强的 Real-ESRGAN 4× 模型已内置于 APK 中,100% 离线运行;可选 UVR5 人声分离模型和导出的 WAV 文件保存在您的本地存储中。若您选择在私有 Wi-Fi 局域网内通过 Sintaxis Connect 委托您自己的电脑加速处理,音频仅经 TLS 1.3 直接发往您的电脑并由电脑本地离线完成,处理结束后清除临时文件,绝不上传至互联网或任何第三方服务器。</li>
+      <li><strong class="k-strong">桌面端本地存储(Windows / macOS / Linux):</strong>桌面应用仅在本地配置目录(<code>~/.config/sintaxis-connect/</code>、<code>%APPDATA%\sintaxis-connect\</code> 或 <code>~/Library/Application Support/sintaxis-connect/</code>)保存 <code>config.json</code>、<code>user_data.json</code>、<code>pulse_history.json</code>、<code>eq_config.json</code>(64 位母带 DSP、动态 EQ、多段压缩、FIR 卷积与 DSD 解码设置)、自签名局域网 TLS 1.3 证书以及本地缓存。</li>
+      <li><strong class="k-strong">封面、歌词缓存、隐藏重复项与 TLS TOFU 指纹:</strong>本地提取或手动搜索保存的封面/歌词、重复项隐藏列表(<code>hiddenTrackIds</code>),以及您在本地 Wi-Fi 连接 Cast 设备或已授权电脑(Sintaxis Connect)时用于防伪冒校验的加密证书指纹(Trust-On-First-Use)。</li>
       <li><strong class="k-strong">Scrobbling 听歌记录同步凭证(仅在您启用该功能时):</strong>Last.fm 的会话密钥(绝不会保存您的密码)或 ListenBrainz 的个人令牌,以及本地离线的待发送队列。</li>
     </ul>
   </div>
@@ -273,15 +273,15 @@
             <td><span class="sgmp-tag">按需 HTTPS</span></td>
           </tr>
           <tr>
-            <td><strong>iTunes Search / Deezer API</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code></td>
-            <td>搜索关键词(艺术家与标题/专辑)以及您的 IP 地址,用于下载官方封面图片。</td>
-            <td>仅当您手动点击「搜索高清封面」时发生。(随后的 Real-ESRGAN 4× 放大处理是 100% 离线完成的。)</td>
+            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code></td>
+            <td>搜索关键词(艺术家与标题/专辑)以及您的 IP 地址,用于下载官方高清封面图片(在桌面端使用标签自动检索时用于核对元数据)。</td>
+            <td>仅当您手动点击「搜索高清封面」或使用「音乐库医生」时发生。(随后的 Real-ESRGAN 4× 放大处理 100% 离线完成。)</td>
             <td><span class="sgmp-tag">按需 HTTPS</span></td>
           </tr>
           <tr>
             <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
             <td>请求所选 UVR5 模型的 ONNX 文件以及您的 IP 地址。</td>
-            <td>仅当您决定下载某个 AI 人声分离模型时发生。安装前会校验其 <strong>SHA-256</strong> 哈希值;音频分离过程 100% 在手机本地完成。</td>
+            <td>仅当您决定下载某个 AI 人声分离模型时发生。安装前会校验其 <strong>SHA-256</strong> 哈希值;音频分离过程 100% 在您自己的设备(手机或局域网内的个人电脑)本地完成。</td>
             <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
           </tr>
           <tr>
@@ -289,6 +289,12 @@
             <td>歌曲名、艺术家、专辑、时间戳,以及您的会话密钥/个人令牌(仅保存在您的手机上,绝不包含您的密码)。</td>
             <td><strong>默认关闭。</strong>仅当您使用自己的账号主动启用 Scrobbling 功能时才会发生;您可随时在应用内撤销并断开该令牌。</td>
             <td><span class="sgmp-tag">可选 HTTPS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sintaxis Connect(您 Wi-Fi 内的个人电脑或设备)</strong><br>私有局域网(<code>RFC 1918</code> / Tailscale · 端口 <code>47821–47824</code>)</td>
+            <td>局域网音乐库串流、Wi-Fi 传歌、无线音箱控制或通过您自己的电脑本地执行 Stems/Real-ESRGAN 加速处理——全程采用 <strong>TLS 1.3 与 SHA-256 指纹锁定(TOFU)</strong>,并需您一键确认或扫描临时二维码/输入 6 位 PIN 码授权。</td>
+            <td><strong>默认关闭。</strong>仅在您主动将手机与电脑配对连接至同一私有 Wi-Fi 时发生。绝不经过外部服务器或互联网。</td>
+            <td><span class="sgmp-tag local">仅限 Wi-Fi 局域网</span></td>
           </tr>
           <tr>
             <td><strong>您 Wi-Fi 网络内的 Cast 设备</strong><br>私有局域网(<code>RFC 1918</code>)</td>
@@ -355,7 +361,7 @@
   <div class="wrap">
     <p class="section-label">07 · 您的权利</p>
     <h2>访问、更正、删除与拒绝处理您的个人信息</h2>
-    <p>您可以随时行使访问、更正、删除及拒绝处理(即 ARCO 权利)相关的权利,也可以随时撤回同意。在应用内,您可以查看、导出、编辑或删除您的全部信息,并随时关闭全部可选的网络功能。</p>
+    <p>您可以随时行使访问、更正、删除及拒绝处理(即 ARCO 权利)相关的权利,也可以随时撤回同意。首次在 Android 上打开 Sintaxis G Music 时,应用会弹出明确的隐私同意对话框,您可先查阅本隐私政策,并自由选择<strong>「同意并继续(Aceptar y continuar)」</strong>或<strong>「拒绝并退出(Rechazar y salir)」</strong>(拒绝将直接关闭应用,不会在未经同意的情况下进入使用)。在应用内,您也可以随时查看、导出、编辑或删除全部本地信息,并保持全部可选网络功能关闭。</p>
     <p>如有任何咨询或请求,请致信 <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>。您也可以向您所在国家/地区相应的个人数据保护主管机关提出申诉。</p>
   </div>
 </section>
@@ -380,6 +386,8 @@
     <p class="section-label">09 · 变更记录</p>
     <h2>本政策如有变更,您将如何获知</h2>
     <ul class="legal-list">
+      <li><strong class="k-strong">2026 年 12 月 5 日(Android v7.9.0 · 桌面端 v0.4.0):</strong>新增说明 Android 全局均衡器(<code>DynamicsProcessing</code>,零新增权限,绝不记录外部应用使用历史)、用于 <strong>MilkDrop 2</strong> 与 <strong>ISF/GLSL 工作室</strong>(共 16 种视觉风格)的 100% 离线 WebGL2 <code>WebView</code>(<code>blockNetworkLoads = true</code>)、桌面端 64 位母带 DSP/DSD 与本地缓存、以及首次启动明确提供「拒绝并退出」选项的隐私同意弹窗(零新增权限、零新增外部网络连接)。</li>
+      <li><strong class="k-strong">2026 年 12 月 4 日(Android v7.8.1 · 桌面端 v0.3.0):</strong>补充说明私有局域网生态 <strong>Sintaxis Connect</strong>(手机与电脑间 TLS 1.3 + SHA-256 指纹锁定局域网串流、Wi-Fi 传歌及 PC Offload AI 本地加速)与桌面端可选的 <strong>MusicBrainz / Cover Art Archive</strong> 封面/标签备用源。</li>
       <li><strong class="k-strong">2026 年 12 月 2 日(v7.8 / v7.9):</strong>对照源代码与清单文件完成全面审计;新增内容包括:按需查询高清封面(<code>itunes.apple.com</code> / <code>api.deezer.com</code>)、100% 离线的 Real-ESRGAN 4× 处理、本地 GPU 缓存(<code>*.glbin</code>)、「共感视觉 Sinestesia」与可视化调制器偏好设置、Sintaxis Cast HTTP 服务器的专属局域网防护(绑定至私有 <code>RFC 1918</code> 接口、在 <code>accept()</code> 阶段过滤 IP、96 位恒定时间校验令牌及 TLS TOFU 指纹)、Scrobbling 撤销功能、托管服务(GitHub Pages / AppGallery)日志透明度说明,以及 <code>AndroidManifest.xml</code> 中各项权限的精确用途说明。</li>
       <li><strong class="k-strong">2026 年 12 月 1 日:</strong>首个版本发布,用于 Android / HUAWEI AppGallery 分发。</li>
     </ul>
