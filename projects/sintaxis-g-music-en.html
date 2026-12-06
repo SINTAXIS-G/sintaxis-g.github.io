@@ -1263,8 +1263,13 @@
     width: 100%;
     height: 100%;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
     background: #04060c;
+  }
+  .sgm-reel-screen video:fullscreen,
+  .sgm-reel-screen video:-webkit-full-screen {
+    object-fit: contain !important;
+    background: #000;
   }
   .sgm-reel-play {
     position: absolute;
