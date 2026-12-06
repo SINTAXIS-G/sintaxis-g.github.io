@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Sintaxis G Music | SINTAXIS G</title>
+<meta name="description" content="What data Sintaxis G Music stores locally on your Android phone, Fire Tablet, Smart TV (Android TV / Google TV / Fire TV), and PC (Windows, macOS, Linux), exact permissions, and opt-in network connections. Zero accounts, zero servers, zero analytics, zero Google Play Services.">
+<meta name="author" content="Gabriel Adolfo Merino Hernández — SINTAXIS G">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html">
+<link rel="alternate" hreflang="en" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html">
+<link rel="alternate" hreflang="es-MX" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy — Sintaxis G Music | SINTAXIS G">
+<meta property="og:description" content="Full source-audited privacy transparency across Android, Smart TV / Fire OS, and Desktop: local-first architecture, zero accounts, zero tracking, zero Google Play Services.">
+<meta property="og:image" content="https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg">
+<meta property="og:url" content="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html">
+<meta property="og:site_name" content="SINTAXIS G">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SINTAXIS_G">
+
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/blueprint.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/project.css">
+<style>
+  .sgmp-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .sgmp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(14, 20, 34, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: #cbd5e1;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .sgmp-badge.ok {
+    border-color: rgba(52, 211, 153, 0.38);
+    color: #a7f3d0;
+  }
+  .sgmp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    flex-shrink: 0;
+  }
+  .sgmp-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(12, 16, 26, 0.82);
+    margin: 1.25rem 0 1.5rem;
+    scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.5);
+    scrollbar-width: thin;
+  }
+  .sgmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-width: 600px;
+  }
+  .sgmp-table th, .sgmp-table td {
+    padding: 0.78rem 0.95rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    vertical-align: top;
+  }
+  .sgmp-table th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .sgmp-table tr:last-child td { border-bottom: 0; }
+  .sgmp-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    white-space: nowrap;
+  }
+  .sgmp-tag.local {
+    border-color: rgba(52, 211, 153, 0.36);
+    background: rgba(52, 211, 153, 0.1);
+    color: #6ee7b7;
+  }
+  .sgmp-tag.zero {
+    border-color: rgba(244, 114, 182, 0.36);
+    background: rgba(244, 114, 182, 0.1);
+    color: #f9a8d4;
+  }
+  .sgmp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .sgmp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1.05rem;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 23, 42, 0.7);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .sgmp-btn:hover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+  .proj-hero .wrap {
+    width: 100%;
+    max-width: var(--content-width);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .proj-block p,
+  .proj-block li,
+  .note-box p,
+  .legal-list li {
+    overflow-wrap: break-word;
+  }
+  .proj-block code,
+  .proj-block a,
+  .sgmp-table code,
+  .sgmp-table a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  @media (max-width: 800px) {
+    .proj-nav .wrap {
+      position: relative;
+      gap: 0.45rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+    .proj-nav .mode-toggles {
+      overflow: visible !important;
+      flex-wrap: wrap;
+      padding-bottom: 0;
+    }
+    .proj-nav .toc-wrap { position: static; }
+    .proj-nav .toc-menu {
+      left: 1rem;
+      right: 1rem;
+      width: auto;
+      min-width: 0;
+      max-width: 22rem;
+      top: 100%;
+      margin-top: 0.25rem;
+      border-radius: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+      z-index: 90;
+    }
+    .sgmp-table {
+      display: table;
+      width: 100%;
+      max-width: none;
+      overflow-x: visible;
+      min-width: 560px;
+    }
+  }
+  @media (max-width: 640px) {
+    .wrap {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .proj-hero {
+      min-height: auto;
+      padding: 2.2rem 0 2.4rem;
+    }
+    .proj-hero h1 { font-size: clamp(1.85rem, 8.5vw, 2.6rem); }
+    .proj-block { padding: 2.6rem 0; }
+    .proj-block h2 { font-size: clamp(1.4rem, 6.2vw, 1.95rem); max-width: none; }
+    .sgmp-table th, .sgmp-table td { padding: 0.56rem 0.65rem; font-size: 0.78rem; }
+    .sgmp-actions .sgmp-btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html#webpage",
+      "name": "Privacy Policy — Sintaxis G Music",
+      "url": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html",
+      "inLanguage": "en",
+      "dateModified": "2026-12-06",
+      "about": { "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SINTAXIS G", "item": "https://sintaxisg.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Sintaxis G Music", "item": "https://sintaxisg.com/projects/sintaxis-g-music-en.html" },
+        { "@type": "ListItem", "position": 3, "name": "Privacy Policy", "item": "https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="scroll-progress"></div>
+
+<nav class="nav proj-nav">
+  <div class="wrap">
+    <a class="proj-back" href="sintaxis-g-music-en.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="" aria-hidden="true" style="height:1.75rem;width:1.75rem;border-radius:6px;display:block;" width="512" height="512"><span>← SINTAXIS G MUSIC</span></a>
+    <div class="mode-toggles">
+      <div class="toc-wrap">
+        <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">index ▾</button>
+        <nav class="toc-menu" id="toc-menu" aria-label="Page sections">
+          <a href="#summary">1. In Short</a>
+          <a href="#controller">2. Data Controller</a>
+          <a href="#storage">3. Local Storage (Android, TV &amp; PC)</a>
+          <a href="#network">4. Opt-In Network Connections</a>
+          <a href="#permissions">5. Real Permissions</a>
+          <a href="#retention">6. Retention &amp; Backups</a>
+          <a href="#rights">7. Your Rights</a>
+          <a href="#website">8. This Website</a>
+          <a href="#changelog">9. Change Log</a>
+        </nav>
+      </div>
+      <a class="mode-btn" href="sintaxis-g-music-privacidad.html" lang="es" hreflang="es-MX" style="text-decoration:none;">ES</a>
+      <button type="button" class="mode-btn" id="focus-toggle">reading mode</button>
+    </div>
+  </div>
+</nav>
+
+<header class="proj-hero">
+  <div class="wrap">
+    <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID / SMART TV / FIRE OS + DESKTOP</p>
+    <h1>Privacy Policy</h1>
+    <p class="proj-kicker">LAST UPDATED: DECEMBER 6, 2026 · AUDITED AGAINST ANDROID / TV v8.0.0 &amp; DESKTOP v0.4.0</p>
+    <p class="tagline">Exactly what data Sintaxis G Music stores on your device, what permissions it declares in its manifest, and which external services are contacted strictly when you trigger an optional feature. Written to be read, not hidden.</p>
+    <div class="sgmp-hero-badges" aria-label="Verified APK guarantees">
+      <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 BYTES GOOGLE PLAY SERVICES</span>
+      <span class="sgmp-badge ok">0 DEVELOPER SERVERS</span>
+      <span class="sgmp-badge">usesCleartextTraffic="false"</span>
+      <span class="sgmp-badge">allowBackup="false"</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="proj-block" id="summary">
+  <div class="wrap">
+    <p class="section-label">01 · In Short</p>
+    <h2>Your library, AI processing, and listening habits live strictly on your own devices</h2>
+    <div class="note-box note-box-flush note-box-thick">
+      <div class="name">The essentials (Android, Fire Tablets, Smart TV &amp; Desktop)</div>
+      <p class="k-mb-sm">Sintaxis G Music follows a strict <strong>local-first</strong> architecture: no user accounts, no developer backend servers, no ads, no telemetry, no analytics, and no automatic crash reporters (no Firebase or Crashlytics). On Android / Fire OS / Android TV it also ships with zero bytes of Google Play Services and zero proprietary Google Cast SDK.</p>
+      <p class="k-mb-sm">Your music library, playlists, DSP/EQ settings, visual preferences (16 skins, MilkDrop 2, ISF/GLSL Studio, HDR shaders, and Visual Modularizer), local AI processing (UVR5 Stems and Real-ESRGAN 4×), language preference, and Sintaxis G Pulse history are processed and stored exclusively on your Android phone, Fire Tablet, Smart TV, or personal computer (Windows, macOS, or Linux).</p>
+      <p>Both mobile/TV and desktop apps play local audio 100% offline. Network access is used strictly on demand when you explicitly trigger an optional feature (fetching lyrics, fetching HD artwork, downloading an optional ONNX AI Stems model, enabling opt-in scrobbling, pairing devices over your private Wi-Fi LAN via Sintaxis Connect, or casting to a Cast device on your own Wi-Fi). Every single endpoint is listed without exceptions in <a href="#network">Opt-In Network Connections</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="controller">
+  <div class="wrap">
+    <p class="section-label">02 · Data Controller</p>
+    <h2>Who is responsible and how to contact us</h2>
+    <p>The developer and data controller responsible for Sintaxis G Music and this policy is <strong class="k-strong">Gabriel Adolfo Merino Hernández</strong>, founder of SINTAXIS G.</p>
+    <p>Direct privacy contact: <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>.</p>
+    <p>Because all user data remains locally on your own hardware, you retain direct control at all times. SINTAXIS G does not host or store any remote copy of your data.</p>
+  </div>
+</section>
+
+<section class="proj-block" id="storage">
+  <div class="wrap">
+    <p class="section-label">03 · Local Storage</p>
+    <h2>Everything is saved locally on your phone, tablet, TV, or PC</h2>
+    <p class="lede">Android / TV and Desktop store only the local files required for instant startup and your personal settings:</p>
+
+    <h3 style="margin-top:1.2rem;font-size:1rem;color:#f8fafc;">A · Android, Fire Tablets &amp; Smart TV (Android TV / Google TV / Fire TV)</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Local library index:</strong> metadata read from your own audio files (title, artist, album, duration, format, path) saved in a local snapshot for millisecond startup.</li>
+      <li><strong class="k-strong">Favorites, ratings, bookmarks, queues, playlists, and UI language:</strong> stored locally (including your chosen in-app language preference: System / Spanish / English).</li>
+      <li><strong class="k-strong">Audio, DSP &amp; Global EQ preferences:</strong> 10-band parametric EQ profiles (including per-output-device memory), 54 offline AutoEQ profiles, crossfeed, ReplayGain, local FIR Convolver (<code>.wav</code>), 64-bit Reverb, Smart Silence Trim cache (<code>silence_trim_cache.json</code>), crossfade, SSL-4000 fader positions, and optional <strong>Global EQ for other apps</strong>. If enabled (off by default, 0 extra permissions), Android processes audio locally through <code>DynamicsProcessing</code> in <code>AudioFlinger</code>; Sintaxis G Music <strong>never logs or transmits any history of other apps you use</strong>.</li>
+      <li><strong class="k-strong">Visual preferences, offline WebGL2 Visual Studio &amp; GPU cache:</strong> active style (all <strong>16 styles</strong>, including <em>Synesthesia</em>, <em>MilkDrop 2</em>, and <em>ISF/GLSL Studio</em>), active HDR shader, imported presets (<code>.json</code>/<code>.fs</code>/<code>.glsl</code>), Visual Modularizer knobs, and a bounded compiled GLSL program cache (<code>*.glbin</code>, max 24 files). The WebGL2 <code>WebView</code> for <em>MilkDrop 2</em> and <em>ISF Studio</em> is only instantiated if selected, loads exclusively APK-bundled files, and blocks all network loads (<code>blockNetworkLoads = true</code>).</li>
+      <li><strong class="k-strong">Sintaxis G Pulse history:</strong> local log of tracks played, timestamps, and duration stored privately and auto-trimmed to the latest 6,000 events.</li>
+      <li><strong class="k-strong">On-device AI models &amp; files:</strong> Real-ESRGAN 4× artwork upscaler is bundled inside the app and runs 100% offline; optional UVR5 Stems models and generated WAV stems are saved locally (or processed on your own PC via private LAN PC Offload, detailed in section D).</li>
+      <li><strong class="k-strong">Cover/lyrics caches, hidden duplicates &amp; TLS TOFU fingerprints:</strong> cached covers/lyrics, hidden duplicate list (<code>hiddenTrackIds</code>), and cryptographic certificate fingerprints for Cast devices or paired Sintaxis Connect PCs.</li>
+      <li><strong class="k-strong">Scrobbling credentials (only if enabled):</strong> Last.fm session key (never your password) or personal ListenBrainz token, plus local offline retry queue.</li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">B · Desktop App (Windows, macOS &amp; Linux)</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Local config folder:</strong> on Linux (<code>~/.config/sintaxis-connect/</code>), Windows (<code>%APPDATA%\sintaxis-connect\</code>), and macOS (<code>~/Library/Application Support/sintaxis-connect/</code>), the app stores <code>config.json</code>, <code>user_data.json</code>, <code>pulse_history.json</code> (100% compatible with Android, capped at 6,000 events), <code>eq_config.json</code> (64-bit Mastering DSP: PEQ 10/15/31, Dynamic EQ, LR4 Multiband, FIR Convolver, AutoEQ), and ReplayGain / Smart Silence Trim caches.</li>
+      <li><strong class="k-strong">Self-signed TLS 1.3 certificate:</strong> generated locally once to encrypt Sintaxis Connect on your private LAN. Never shared outside your network.</li>
+      <li><strong class="k-strong">Doctor, lyrics &amp; local AI caches:</strong> local subfolders for lyrics (<code>lyrics_cache/</code>), official 1000×1000 covers (<code>official_art/</code>), 4× upscaled covers (<code>ai_artwork/</code>), on-demand ONNX models (<code>ai_models/</code>), and separated stems (<code>ai_stems/</code>).</li>
+      <li><strong class="k-strong">Temporary AI &amp; Cast files:</strong> created inside the OS temp directory, overwritten on track switch, and never uploaded to the internet.</li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">C · Private Wi-Fi Sync (Sintaxis Connect — Phone, TV &amp; PC)</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Explicit opt-in on your own Wi-Fi only:</strong> nothing is transferred until you pair devices via 1-tap approval or ephemeral QR/PIN over <strong>TLS 1.3 with SHA-256 certificate pinning (TOFU)</strong> inside your private LAN (<code>RFC 1918</code>), with zero cloud relay.</li>
+      <li><strong class="k-strong">What travels over your local LAN:</strong> library metadata, live local audio streaming (PC ↔ Phone ↔ Smart TV Speaker Receiver), direct file transfers (Wi-Fi Drop QR), and manual <code>JSON</code> Pulse backups.</li>
+    </ul>
+
+    <h3 style="margin-top:1.6rem;font-size:1rem;color:#f8fafc;">D · Optional PC Offload for AI Stems</h3>
+    <ul class="legal-list">
+      <li><strong class="k-strong">Local LAN acceleration:</strong> if you choose to separate vocals/stems (UVR5) using your own paired PC on the same Wi-Fi, Android sends the audio file directly to your PC over the TLS 1.3 Sintaxis Connect session. Your PC runs ONNX 100% offline on its CPU, returns the stems to your Android device, and never uploads your audio to the internet or any third party.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proj-block" id="network">
+  <div class="wrap">
+    <p class="section-label">04 · Opt-In Network Connections</p>
+    <h2>Exhaustive, source-audited list of network destinations</h2>
+    <p class="lede">No internet request runs in the background without your explicit action, and all external traffic strictly enforces <code>HTTPS</code> (on Android, <code>usesCleartextTraffic="false"</code>).</p>
+
+    <div class="sgmp-table-wrap">
+      <table class="sgmp-table">
+        <thead>
+          <tr>
+            <th>Destination</th>
+            <th>What is sent</th>
+            <th>When it happens</th>
+            <th>Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>lrclib.net</strong><br><code>https://lrclib.net</code></td>
+            <td>Track title, artist, album, duration, and your IP address.</td>
+            <td>Only when you tap <em>“Search lyrics”</em> on a track without local lyrics. Results are cached locally.</td>
+            <td><span class="sgmp-tag">HTTPS on demand</span></td>
+          </tr>
+          <tr>
+            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code></td>
+            <td>Artist/album/title query and your IP to fetch official cover art (and metadata in Desktop Doctor).</td>
+            <td>Only when you manually trigger <em>“Fetch HD Cover”</em> or <em>Library Doctor</em>. (Real-ESRGAN 4× upscaling is 100% offline.)</td>
+            <td><span class="sgmp-tag">HTTPS on demand</span></td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
+            <td>Download request for the selected UVR5 ONNX model file and your IP.</td>
+            <td>Only when you choose to download an optional AI Stems model. Verified by <strong>SHA-256</strong> before installation; all inference runs offline.</td>
+            <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
+          </tr>
+          <tr>
+            <td><strong>Last.fm / ListenBrainz</strong><br><code>ws.audioscrobbler.com</code> · <code>api.listenbrainz.org</code> (or your <code>https://</code> server)</td>
+            <td>Track, artist, album, timestamp, and your session key / personal token (never your password).</td>
+            <td><strong>Off by default.</strong> Only if you explicitly enable scrobbling with your own account; revocable anytime in-app.</td>
+            <td><span class="sgmp-tag">HTTPS opt-in</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sintaxis Connect (your own PC / Phone / TV on Wi-Fi)</strong><br>Private LAN (<code>RFC 1918</code> / Tailscale · ports <code>47821–47824</code>)</td>
+            <td>Local library streaming, Wi-Fi Drop file uploads, TV/PC Speaker Receiver audio, or local PC AI Offload — encrypted with <strong>TLS 1.3 + SHA-256 TOFU pinning</strong> and ephemeral PIN/QR.</td>
+            <td><strong>Off by default.</strong> Only when you explicitly enable the receiver, Wi-Fi Drop, or pair your devices on your private Wi-Fi. Never leaves your LAN.</td>
+            <td><span class="sgmp-tag local">Wi-Fi LAN only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cast Speaker / TV on your Wi-Fi</strong><br>Private LAN (<code>RFC 1918</code>)</td>
+            <td>Audio stream and artwork served by an ephemeral HTTP server bound strictly to your private IPv4 LAN interface (stopped on disconnect), rejecting external IPs and requiring a constant-time 96-bit random token + TOFU TLS control.</td>
+            <td>Only while actively casting via <em>Sintaxis Cast</em>. Never exposed to the internet and uses zero Google Cast SDK.</td>
+            <td><span class="sgmp-tag local">Wi-Fi LAN only</span></td>
+          </tr>
+          <tr>
+            <td><strong>SINTAXIS G</strong></td>
+            <td><strong>Nothing.</strong> No backend servers, no user accounts, no telemetry, and no crash collectors.</td>
+            <td>Never.</td>
+            <td><span class="sgmp-tag zero">0 bytes</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="proj-block" id="permissions">
+  <div class="wrap">
+    <p class="section-label">05 · Real Permissions</p>
+    <h2>What <code>AndroidManifest.xml</code> declares and why</h2>
+    <ul class="legal-list">
+      <li><strong class="k-strong"><code>READ_MEDIA_AUDIO</code> (Android 13+) / <code>READ_EXTERNAL_STORAGE</code> (Android ≤ 12 &amp; Fire OS 7/8):</strong> read your local/USB audio files and extract their embedded tags and album art.</li>
+      <li><strong class="k-strong"><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code> &amp; <code>POST_NOTIFICATIONS</code>:</strong> keep background audio playback uninterrupted with the screen off and show media notification controls.</li>
+      <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> &amp; <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> exclusively for the opt-in on-demand features listed above (lyrics, HD cover art, AI model download, optional scrobbling, local Wi-Fi Connect/Drop, and LAN Cast mDNS discovery).</li>
+      <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong> strictly for the optional <em>“Set as ringtone”</em> feature on phones, redirecting you to the official Android system permission screen.</li>
+    </ul>
+    <p>The app <strong class="k-strong">never requests</strong> location (GPS), camera, microphone, contacts, phone state, or call log permissions.</p>
+  </div>
+</section>
+
+<section class="proj-block" id="retention">
+  <div class="wrap">
+    <p class="section-label">06 · Retention &amp; Backups</p>
+    <h2>Kept on your devices until you delete it</h2>
+    <ul class="legal-list">
+      <li>Your data remains solely on your phone, tablet, TV, or PC until you edit, clear, or uninstall the app.</li>
+      <li>On Android / Fire OS, automatic cloud backup is disabled (<code>android:allowBackup="false"</code>) so your library, Pulse history, and local tokens are never uploaded to cloud servers without your consent.</li>
+      <li>Both Android and Desktop offer manual <code>JSON</code> export/import backups under your direct control.</li>
+      <li>Uninstalling the app (or tapping <em>“Clear data”</em>) completely erases all locally stored app data. There is no copy on SINTAXIS G servers.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proj-block" id="rights">
+  <div class="wrap">
+    <p class="section-label">07 · Your Rights</p>
+    <h2>Access, correct, delete, or decline at any time</h2>
+    <p>On first launch on Android, Fire Tablets, and Smart TV, Sintaxis G Music displays an explicit consent dialog allowing you to review this policy, tap <strong>“Accept and continue”</strong>, or tap <strong>“Decline and exit”</strong> to close the app without accepting. Inside the app you can view, export, edit, or wipe all local data and leave every optional network feature turned off.</p>
+    <p>For any privacy question or request, email <a href="mailto:contacto@sintaxisg.com">contacto@sintaxisg.com</a>.</p>
+  </div>
+</section>
+
+<section class="proj-block" id="website">
+  <div class="wrap">
+    <p class="section-label">08 · This Website</p>
+    <h2>What happens when you visit <code>sintaxisg.com</code></h2>
+    <ul class="legal-list">
+      <li>This website uses zero Google Analytics, zero tracking pixels, and zero advertising cookies.</li>
+      <li><strong class="k-strong">Static hosting (GitHub Pages):</strong> <code>sintaxisg.com</code> is a static site hosted on GitHub Pages. GitHub may temporarily log standard HTTP infrastructure metadata (IP address, timestamp, requested path, user agent) under GitHub’s privacy statement; SINTAXIS G has no access to individual visitor logs.</li>
+      <li>The interactive WebGL <em>Synesthesia Studio</em> and self-hosted promo demo video run directly in your browser without YouTube embeds or third-party trackers.</li>
+      <li>Web fonts are loaded from Google Fonts, which receives your IP address when serving font files.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proj-block proj-block-closing" id="changelog">
+  <div class="wrap">
+    <p class="section-label">09 · Change Log</p>
+    <h2>Policy history</h2>
+    <ul class="legal-list">
+      <li><strong class="k-strong">December 6, 2026 (Android / Smart TV / Fire OS v8.0.0 · Desktop v0.4.0):</strong> published official English privacy policy; documented Living-Room Smart TV mode (Android TV / Google TV / Amazon Fire TV, 0 new permissions), local in-app language preference (<code>System / Spanish / English</code>), and inline offline privacy summary fallback for TVs without a web browser.</li>
+      <li><strong class="k-strong">December 5, 2026 (Android v7.9.0 · Desktop v0.4.0):</strong> documented Android Global EQ (native <code>DynamicsProcessing</code>, 0 new permissions), offline WebGL2 Visual Studio (<code>blockNetworkLoads = true</code>) for MilkDrop 2 &amp; ISF/GLSL Studio, Smart Silence Trim / 64-bit Mastering DSP / DSD64..512 on Desktop, and explicit <em>“Decline and exit”</em> consent dialog.</li>
+      <li><strong class="k-strong">December 1–4, 2026:</strong> initial policy and full source-code audit covering Sintaxis Connect TLS 1.3 LAN sync, PC AI Offload, Sintaxis Cast LAN-only isolation, and manifest permissions.</li>
+    </ul>
+    <div class="sgmp-actions">
+      <a class="sgmp-btn" href="sintaxis-g-music-privacidad.html">Español</a>
+      <a class="sgmp-btn" href="sintaxis-g-music-privacidad-zh.html">中文</a>
+      <a class="sgmp-btn" href="sintaxis-g-music-en.html">← Back to Sintaxis G Music</a>
+      <a class="sgmp-btn" href="../index.html">SINTAXIS G Ecosystem</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — Sovereignty in every clock cycle.</span></div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/blueprint-fx.js"></script>
+</body>
+</html>
