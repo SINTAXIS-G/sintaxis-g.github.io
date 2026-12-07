@@ -1,6 +1,6 @@
 /* ============================================================================
  * SINTAXIS G MUSIC — Live WebGL 1.0 Sinestesia Shader Studio + Modularizador
- * Ejecuta en el navegador los mismos 12 shaders GLSL ES 1.00 HDR + anillo
+ * Ejecuta en el navegador los mismos 31 shaders GLSL ES 1.00 HDR + anillo
  * triple Ping-Pong FBO + tone-mapper L2/AgX/IGN de la app Android real.
  * ============================================================================ */
 (function () {
@@ -153,6 +153,7 @@ vec4 blendFb(vec3 prev, vec3 fresh, float baseDec, float gain, float dt) {
   const SHADERS = [
     {
       id: 'black_hole',
+      cat: 'classic',
       name: '✦ Gargantua',
       tag: 'Lente gravitacional + disco Doppler',
       body: `
@@ -186,8 +187,9 @@ void main() {
     },
     {
       id: 'cyber_pulse',
+      cat: 'classic',
       name: '✦ Pulso Cyber',
-      tag: 'Red hexagonal cuántica HDR',
+      tag: 'Rejilla hexagonal cuántica HDR',
       body: `
 float hexDist(vec2 p) { vec2 a = abs(p); return max(a.x * 0.5 + a.y * 0.8660254, a.x); }
 void main() {
@@ -214,8 +216,9 @@ void main() {
     },
     {
       id: 'liquid_chrome',
+      cat: 'classic',
       name: '✦ Cromado Líquido',
-      tag: 'Mercurio 3D + normales + Fresnel',
+      tag: 'Mercurio 3D + normales analíticas + Fresnel',
       body: `
 void main() {
     Ctx c = initCtx();
@@ -245,8 +248,9 @@ void main() {
     },
     {
       id: 'synth_horizon',
+      cat: 'classic',
       name: '✦ Horizonte Synth',
-      tag: 'Rejilla Outrun analítica + 2×FFT',
+      tag: 'Rejilla Outrun analítica + cordillera FFT',
       body: `
 float gridInt(float x, float w) { float fl = floor(x); return w * fl + min(x - fl, w); }
 float fGrid(float u, float du, float w) {
@@ -293,8 +297,9 @@ void main() {
     },
     {
       id: 'solar_corona',
+      cat: 'classic',
       name: '✦ Corona Solar',
-      tag: 'Eclipse 360° + viento solar FFT',
+      tag: 'Eclipse 360° + llamaradas FFT',
       body: `
 void main() {
     Ctx c = initCtx();
@@ -325,6 +330,7 @@ void main() {
     },
     {
       id: 'laser_stage',
+      cat: 'classic',
       name: '✦ Escenario Láser',
       tag: '6 haces volumétricos + barras LED',
       body: `
@@ -360,8 +366,9 @@ void main() {
     },
     {
       id: 'kaleido_mandala',
+      cat: 'classic',
       name: '✦ Caleidoscopio',
-      tag: 'Mandala MilkDrop 8 pliegues',
+      tag: 'Mandala espejo 8× estilo MilkDrop',
       body: `
 void main() {
     Ctx c = initCtx();
@@ -387,6 +394,7 @@ void main() {
     },
     {
       id: 'fluid_ink',
+      cat: 'classic',
       name: '✦ Tinta Líquida',
       tag: 'Curl-2D incompresible (div=0) + RK2',
       body: `
@@ -423,8 +431,9 @@ void main() {
     },
     {
       id: 'plasma_nebula',
+      cat: 'classic',
       name: '✦ Nebulosa Plasma',
-      tag: 'Domain-warping 3 capas + estrellas',
+      tag: 'Domain warping 3 capas + campo estelar',
       body: `
 void main() {
     Ctx c = initCtx();
@@ -450,8 +459,9 @@ void main() {
     },
     {
       id: 'hyper_tunnel',
+      cat: 'classic',
       name: '✦ Túnel 3D',
-      tag: 'Túnel sin costuras + sway Lissajous',
+      tag: 'Túnel polar continuo + deriva Lissajous',
       body: `
 void main() {
     Ctx c = initCtx();
@@ -478,6 +488,7 @@ void main() {
     },
     {
       id: 'aurora_silk',
+      cat: 'classic',
       name: '✦ Aurora Seda',
       tag: 'Cortinas boreales asimétricas',
       body: `
@@ -506,6 +517,7 @@ void main() {
     },
     {
       id: 'quantum_wave',
+      cat: 'classic',
       name: '✦ Onda Cuántica',
       tag: '5 cintas de seda 3D + nodos HDR',
       body: `
@@ -530,6 +542,887 @@ void main() {
     }
     wv += mix(c.cS, vec3(1.0), 0.45) * exp(-abs(c.p.y) * 95.0) * env * (0.10 + c.bt * 0.32 + c.fx * 0.22);
     gl_FragColor = blendFb(prev, wv, 0.81 + c.e * 0.03, 0.13 + c.e * 0.25, c.dt);
+}`
+    },
+    {
+      id: 'chladni_plate',
+      cat: 'elegant',
+      name: '✦ Placa de Chladni',
+      tag: 'Modos nodales acústicos de Chladni',
+      body: `
+float chladniMode(vec2 q, float n, float m) {
+    return cos(n * PI * q.x) * cos(m * PI * q.y) - cos(m * PI * q.x) * cos(n * PI * q.y);
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.30 + uTime * 0.14, TAU * 64.0), r = length(c.p);
+    float zm = exp(-(0.008 + c.bt * 0.011) * c.dt);
+    vec2 tg = vec2(-c.p.y, c.p.x) / (r + 0.14);
+    vec3 prev = samplePrevChroma(pToUv(rot2(0.0022 * c.dt) * c.p * zm, c.sc), (tg / c.sc) * (0.0010 + c.fx * 0.0016) * c.e);
+
+    vec2 q = rot2(sin(t * 0.22) * 0.28 + mod(uTime * 0.04, TAU)) * c.p * (1.58 - c.bs * 0.12);
+    vec4 sR = specSmooth(clamp(r * 1.45, 0.02, 0.98));
+    float ph = 0.5 + 0.5 * sin(t * 0.42 + c.v * 0.45);
+    float ph2 = 0.5 + 0.5 * cos(t * 0.27);
+    float zA = mix(chladniMode(q, 2.0, 5.0), chladniMode(q, 3.0, 6.0), ph);
+    float zB = mix(chladniMode(q, 4.0, 7.0), chladniMode(q, 2.0, 7.0), ph);
+    float ch = mix(zA, zB, ph2) + (sR.g - 0.25) * 0.22 * cos(r * 10.0 - t * 2.2);
+
+    float lineSharp = max(24.0 - c.bt * 5.0, 12.0);
+    float node = exp(-abs(ch) * lineSharp);
+    float halo = exp(-abs(ch) * 6.5);
+    float grain = 0.72 + 0.28 * sin(q.x * 58.0 + t * 2.0) * cos(q.y * 58.0 - t * 1.7);
+    float plateMask = smoothstep(0.56, 0.40, r);
+    float rim = exp(-abs(r - (0.45 + c.bs * 0.025)) * 46.0) * (0.45 + c.bt * 0.65);
+
+    vec3 cGold = mix(c.cP, vec3(1.0, 0.92, 0.76), 0.42);
+    vec3 sandCol = mix(cGold, c.cS, clamp(r * 1.6 + 0.2 * sin(t + r * 6.0), 0.0, 1.0));
+    vec3 spk = vec3(1.0, 0.98, 0.94) * starLayer(q * 1.35, 22.0, t, 0.78) * node * (0.55 + c.h * 1.25 + sR.b * 0.85);
+    vec3 fresh = (mix(sandCol, vec3(1.0, 0.97, 0.92), 0.48) * node * grain * (0.68 + sR.r * 0.85 + c.bt * 0.52)
+                + sandCol * halo * (0.14 + c.v * 0.26)
+                + spk) * plateMask
+               + mix(c.cS, cGold, 0.5) * rim * (0.55 + sR.r * 0.55);
+    gl_FragColor = blendFb(prev, fresh, 0.83 + c.e * 0.03, 0.19 + c.e * 0.36, c.dt);
+}`
+    },
+    {
+      id: 'iridescent_film',
+      cat: 'elegant',
+      name: '✦ Membrana Iridiscente',
+      tag: 'Interferencia óptica de película delgada',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.34 + uTime * 0.16, TAU * 64.0), r = length(c.p);
+    vec2 flow = vec2(sin(c.p.y * 3.4 + t * 0.8), cos(c.p.x * 3.2 - t * 0.7)) * (0.0024 + c.v * 0.0020) * c.dt;
+    vec3 prev = samplePrevChroma(pToUv(c.p - flow, c.sc), (flow / c.sc) * (0.65 + c.fx * 0.8));
+
+    vec2 q = c.p * 2.25;
+    q += vec2(sin(q.y * 1.9 + t * 0.90 + c.bs * 0.75), cos(q.x * 1.7 - t * 0.80)) * (0.46 + c.v * 0.30);
+    q += vec2(cos(q.y * 2.7 - t * 1.20), sin(q.x * 2.5 + t * 1.00)) * (0.24 + c.bs * 0.22);
+    vec4 sR = specSmooth(clamp(r * 1.30, 0.02, 0.98));
+
+    float h1 = sin(q.x * 2.1 + t * 0.7) * cos(q.y * 1.9 - t * 0.6);
+    float h2 = sin(length(q) * 3.0 - t * 1.35 + c.bs * 1.5);
+    float thick = 1.15 + h1 * 0.72 + h2 * (0.45 + sR.g * 0.50) + r * 0.90;
+    // Interferencia óptica física de película delgada con valles oscuros OLED
+    vec3 thinFilm = 0.5 + 0.5 * cos(TAU * (thick * 0.85 + vec3(0.0, 0.31, 0.64)));
+    vec3 palTint = mix(c.cP, c.cS, 0.5 + 0.5 * h1);
+    vec3 irid = mix(thinFilm * 0.85, thinFilm * palTint * 1.25, 0.45);
+
+    // Crestas esculpidas + profundidad oscura entre pliegues
+    float valley = smoothstep(-0.35, 0.65, h1 * 0.7 + h2 * 0.45);
+    float ridge = pow(max(abs(sin(q.x * 3.1 - q.y * 2.6 + t * 0.85)), 0.0001), 4.5);
+    float spec = pow(max(0.5 + 0.5 * cos(q.x * 4.4 + q.y * 3.7 - t * 1.7), 0.0001), 22.0);
+    float bubbleRim = exp(-abs(r - (0.37 + c.bs * 0.035 + sR.r * 0.035)) * 28.0);
+    float vig = smoothstep(1.22, 0.18, r);
+
+    vec3 fresh = (irid * (valley * 0.24 + ridge * 0.62) * (0.38 + sR.r * 0.52 + c.v * 0.28)
+                + mix(irid, vec3(1.0, 0.97, 0.95), 0.55) * spec * (0.28 + c.h * 0.72 + c.bt * 0.40)
+                + mix(thinFilm, vec3(1.0), 0.35) * bubbleRim * (0.32 + c.bt * 0.48 + sR.b * 0.35)) * vig;
+    gl_FragColor = blendFb(prev, fresh, 0.82 + c.e * 0.025, 0.16 + c.e * 0.26, c.dt);
+}`
+    },
+    {
+      id: 'spectral_prism',
+      cat: 'elegant',
+      name: '✦ Prisma Espectral',
+      tag: 'Dispersión cromática + espectro de 7 haces',
+      body: `
+float sdEqTri(vec2 p, float r) {
+    const float k = 1.7320508;
+    p.x = abs(p.x) - r;
+    p.y = p.y + r / k;
+    if (p.x + k * p.y > 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) * 0.5;
+    p.x -= clamp(p.x, -2.0 * r, 0.0);
+    return -length(p) * sign(p.y);
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.42 + uTime * 0.18, TAU * 64.0);
+    vec3 prev = samplePrevChroma(vUv - vec2(0.0014 * c.dt, 0.0), vec2(0.0012 + c.fx * 0.0016, 0.0) * c.e);
+
+    vec2 pc = c.p - vec2(-0.07, -0.02);
+    float triR = 0.215 + c.bt * 0.012;
+    float dTri = sdEqTri(pc, triR);
+    float inTri = smoothstep(0.008, -0.008, dTri);
+    float triEdge = exp(-abs(dTri) * 85.0);
+    float triGlow = exp(-abs(dTri) * 18.0);
+
+    // 1. Haz incidente blanco-plata desde la izquierda
+    float beamInY = -0.045 + (pc.x + 0.11) * 0.24;
+    float inSide = smoothstep(0.03, -0.09, pc.x) * (1.0 - inTri * 0.85);
+    float dIn = abs(pc.y - beamInY);
+    float inBeam = (exp(-dIn * 95.0) * 1.15 + exp(-dIn * 20.0) * 0.32) * inSide;
+    vec3 fresh = mix(vec3(0.95, 0.97, 1.0), c.cP, 0.16) * inBeam * (0.72 + c.e * 0.58 + c.bt * 0.55);
+
+    // 2. Caústica interna refractada dentro del triángulo
+    float intSlope = mix(0.24, -0.14, clamp((pc.x + 0.12) / 0.24, 0.0, 1.0));
+    float intW = 0.014 + clamp((pc.x + 0.12) * 0.22, 0.0, 0.07);
+    float intCone = exp(-abs(pc.y - (-0.045 + (pc.x + 0.11) * intSlope)) / max(intW, 0.008)) * inTri;
+    fresh += mix(vec3(1.0, 0.96, 0.92), mix(c.cP, c.cS, 0.5), clamp((pc.x + 0.08) * 4.5, 0.0, 1.0))
+           * intCone * (0.65 + c.v * 0.55 + c.bt * 0.35);
+
+    // 3. Abanico de 7 rayos dispersados en espectro real ligado a FFT
+    float outMask = smoothstep(-0.02, 0.09, pc.x) * (1.0 - inTri);
+    if (outMask > 0.001) {
+        float ox = max(pc.x - 0.06, 0.0);
+        for (int i = 0; i < 7; i++) {
+            float fi = float(i), ni = fi / 6.0;
+            vec4 b = specSmooth(0.06 + ni * 0.88);
+            float slope = mix(0.06, -0.44, ni) + sin(t * 1.3 + fi * 0.8) * 0.012 * (0.4 + c.v);
+            float startY = mix(-0.005, -0.055, ni);
+            float rayY = startY + ox * slope + sin(ox * 16.0 - t * 3.8 + fi) * (0.003 + b.b * 0.010);
+            float spread = 0.009 + ox * (0.042 + b.r * 0.022);
+            float dRay = abs(pc.y - rayY);
+            float core = exp(-dRay / max(spread * 0.38, 0.003));
+            float haze = exp(-dRay / max(spread * 1.85, 0.012)) * 0.34;
+            vec3 specCol = 0.55 + 0.45 * cos(TAU * (ni * 0.78 + vec3(0.0, 0.33, 0.67)));
+            vec3 rayCol = mix(specCol, mix(c.cP, c.cS, ni), 0.24);
+            fresh += (mix(rayCol, vec3(1.0), 0.25) * core + rayCol * haze) * outMask
+                   * (0.28 + b.r * 0.92 + b.b * 0.42 + c.bt * 0.22);
+        }
+    }
+
+    // 4. Bordes cristalinos del prisma + destello en el vértice de entrada
+    vec3 glassCol = mix(vec3(0.88, 0.95, 1.0), c.cS, 0.32);
+    fresh += glassCol * (triEdge * (0.95 + c.h * 0.65) + triGlow * (0.18 + c.v * 0.22));
+    fresh += vec3(1.0, 0.98, 0.95) * exp(-length(pc - vec2(-0.105, -0.042)) * 18.0) * (0.45 + c.bt * 0.75 + c.fx * 0.35);
+    fresh += mix(c.cP, vec3(0.9, 0.95, 1.0), 0.5) * starLayer(c.p + vec2(t * 0.01, 0.0), 18.0, t, 0.87) * (0.25 + c.h * 0.75);
+    gl_FragColor = blendFb(prev, fresh, 0.80 + c.e * 0.03, 0.22 + c.e * 0.40, c.dt);
+}`
+    },
+    {
+      id: 'water_caustics',
+      cat: 'elegant',
+      name: '✦ Cáusticas de Agua',
+      tag: 'Red refractiva de cáusticas submarinas',
+      body: `
+float causticNet(vec2 p, float t) {
+    vec2 w = p;
+    w += vec2(sin(p.y * 1.6 + t * 0.85), cos(p.x * 1.5 - t * 0.72)) * 0.62;
+    w += vec2(cos(w.y * 2.1 - t * 1.05), sin(w.x * 2.0 + t * 0.92)) * 0.38;
+    float f1 = exp(-abs(sin(w.x * 2.4 + t * 0.6) + cos(w.y * 2.4 - t * 0.5)) * 5.2);
+    vec2 w2 = rot2(0.78) * p * 1.35;
+    w2 += vec2(cos(w2.y * 1.8 - t * 0.95), sin(w2.x * 1.7 + t * 0.82)) * 0.55;
+    float f2 = exp(-abs(sin(w2.x * 2.6 - t * 0.7) + cos(w2.y * 2.6 + t * 0.65)) * 5.8);
+    return clamp(f1 * 0.75 + f2 * 0.65 + f1 * f2 * 0.90, 0.0, 1.8);
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.40 + uTime * 0.22, TAU * 64.0), r = length(c.p);
+    vec2 drift = vec2(sin(c.p.y * 3.0 + t * 0.7), cos(c.p.x * 2.8 - t * 0.6)) * (0.0020 + c.v * 0.0016) * c.dt;
+    vec3 prev = samplePrevChroma(pToUv(c.p - drift, c.sc), vec2(0.0010 + c.h * 0.0012, 0.0006) * c.e);
+
+    vec4 sR = specSmooth(clamp(r * 1.35, 0.02, 0.98));
+    vec2 wp = c.p * (2.6 - c.bs * 0.18) + vec2(t * 0.14, -t * 0.09);
+    // Dispersión prismática real de luz solar refractada en agua cristalina
+    float disp = 0.040 + c.fx * 0.042;
+    float cR = causticNet(wp + vec2(disp, 0.0), t);
+    float cG = causticNet(wp, t + 0.04);
+    float cB = causticNet(wp - vec2(disp, disp * 0.5), t + 0.08);
+    vec3 caust = vec3(cR, cG, cB);
+
+    // Onda concéntrica suave al beat sobre la superficie del agua
+    float ripR = fract(uAudioTime * 0.34 + 0.15) * 0.85;
+    float ripple = exp(-abs(r - ripR) * 32.0) * (1.0 - smoothstep(0.15, 0.85, ripR)) * (c.bt * 0.65 + c.bs * 0.28);
+    vec3 deepCol = mix(c.cP * 0.10, vec3(0.01, 0.10, 0.18), 0.60);
+    vec3 lightCol = mix(c.cP, mix(c.cS, vec3(0.68, 0.96, 1.0), 0.58), 0.55);
+    vec3 fresh = deepCol * (0.40 + c.e * 0.25)
+               + caust * lightCol * (0.48 + sR.r * 0.62 + c.h * 0.35)
+               + mix(lightCol, vec3(1.0), 0.60) * ripple * (0.35 + caust.g * 0.85);
+    gl_FragColor = blendFb(prev, fresh, 0.78 + c.e * 0.025, 0.20 + c.e * 0.30, c.dt);
+}`
+    },
+    {
+      id: 'velvet_ribbon',
+      cat: 'elegant',
+      name: '✦ Seda Velour',
+      tag: 'Cintas de seda velour con luz lateral',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.32 + uTime * 0.16, TAU * 64.0);
+    vec3 prev = samplePrev(pToUv(c.p - vec2(0.0012 * sin(c.p.y * 3.0 + t), 0.0020 + c.v * 0.0015) * c.dt, c.sc));
+
+    vec4 sX = specSmooth(0.05 + vUv.x * 0.90);
+    vec3 cGold = mix(c.cS, vec3(1.0, 0.88, 0.68), 0.38);
+    vec3 col = vec3(0.0);
+
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i), ni = fi / 3.0;
+        float fr = 2.1 + fi * 0.78;
+        float ph = t * (0.62 + fi * 0.16) + fi * 1.55;
+        float wave = 0.13 * sin(c.p.x * fr + ph) + 0.065 * cos(c.p.x * (fr * 1.85) - ph * 0.75)
+                   + (sX.g - 0.24) * (0.12 + c.v * 0.10) * (1.0 - ni * 0.35);
+        float slope = 0.13 * fr * cos(c.p.x * fr + ph) - 0.065 * fr * 1.85 * sin(c.p.x * (fr * 1.85) - ph * 0.75);
+        float cy = (-0.32 + ni * 0.64) * mix(1.0, c.sc.y, 0.42) + wave;
+        float dy = c.p.y - cy;
+
+        // Sombra aterciopelada profunda debajo del pliegue + brillo rasante satinado en la cresta
+        float drape = exp(-abs(dy) * (13.0 - c.v * 2.0)) * smoothstep(-0.14, 0.03, dy);
+        float crest = exp(-abs(dy) * (58.0 - c.bt * 10.0));
+        float sheen = clamp(0.42 + 0.58 * (1.0 / sqrt(1.0 + slope * slope)) + 0.22 * sin(c.p.x * 6.0 - t + fi), 0.0, 1.25);
+        vec3 foldTint = mix(c.cP, c.cS, clamp(ni * 0.85 + 0.15 * sin(c.p.x * 2.5 + t * 0.5), 0.0, 1.0));
+        col += foldTint * drape * sheen * (0.20 + sX.r * 0.30 + c.bs * 0.16)
+             + mix(cGold, vec3(1.0, 0.96, 0.90), 0.26) * crest * sheen * (0.34 + c.h * 0.55 + sX.b * 0.40 + c.bt * 0.28);
+    }
+    gl_FragColor = blendFb(prev, col, 0.82 + c.e * 0.022, 0.16 + c.e * 0.24, c.dt);
+}`
+    },
+    {
+      id: 'prism_glass',
+      cat: 'elegant',
+      name: '✦ Vidrio Estriado',
+      tag: 'Refracción en vidrio arquitectónico estriado',
+      body: `
+vec3 glassScene(vec2 p, float t, Ctx c) {
+    vec3 acc = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i);
+        vec2 cen = vec2(sin(t * (0.52 + fi * 0.17) + fi * 1.75) * 0.62,
+                        cos(t * (0.42 + fi * 0.19) + fi * 2.15) * 0.32);
+        vec4 b = specSample(0.08 + fi * 0.26);
+        float falloff = max(13.5 - b.g * 3.0 - c.bs * 1.5, 6.5);
+        float g = exp(-dot(p - cen, p - cen) * falloff);
+        vec3 col = mix(c.cP, c.cS, fi / 3.0);
+        if (i == 3) col = hueShift(c.cS, 0.95);
+        acc += col * g * (0.34 + b.r * 0.52 + c.bt * 0.22);
+    }
+    float diag = exp(-abs(p.y - sin(p.x * 3.0 + t * 0.9) * 0.24) * (20.0 - c.v * 3.5));
+    acc += mix(c.cS, c.cP, 0.5) * diag * (0.20 + c.v * 0.36);
+    return acc;
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.36 + uTime * 0.18, TAU * 64.0);
+    vec3 prev = samplePrev(vUv);
+
+    // 22 acanaladuras cilíndricas arquitectónicas (fluted glass) con refracción 1D + dispersión RGB
+    float flutes = 22.0;
+    float fxPos = (c.p.x / max(c.sc.x, 1.0) + 0.5) * flutes;
+    float cell = fract(fxPos) - 0.5;
+    float normalX = sin(cell * PI);
+    float bend = (0.095 + c.bs * 0.032) * normalX;
+    float disp = 0.024 + c.fx * 0.024;
+
+    vec3 refr;
+    refr.r = glassScene(c.p + vec2(bend + disp, bend * 0.18), t, c).r;
+    refr.g = glassScene(c.p + vec2(bend, 0.0), t, c).g;
+    refr.b = glassScene(c.p + vec2(bend - disp, -bend * 0.18), t, c).b;
+
+    // Brillo especular fino en la arista del vidrio + contraste oscuro entre acanaladuras
+    float ridgeSpec = pow(max(1.0 - abs(cell - 0.22) * 6.0, 0.0001), 8.0);
+    float seamDark = smoothstep(0.50, 0.34, abs(cell));
+    vec3 fresh = refr * (0.25 + 0.80 * seamDark)
+               + mix(mix(c.cP, c.cS, 0.5), vec3(1.0, 0.98, 0.96), 0.45) * ridgeSpec * (0.09 + c.h * 0.34 + c.bt * 0.18);
+    gl_FragColor = blendFb(prev, fresh, 0.74 + c.e * 0.025, 0.22 + c.e * 0.28, c.dt);
+}`
+    },
+    {
+      id: 'bokeh_rain',
+      cat: 'elegant',
+      name: '✦ Lluvia Bokeh',
+      tag: 'Lluvia nocturna y círculos bokeh HDR',
+      body: `
+float bokehLayer(vec2 p, float scale, float t, float beat, float seed, out float hVal) {
+    vec2 g = p * scale;
+    vec2 id = floor(g);
+    vec2 f = fract(g) - 0.5;
+    float r = hash21(id + seed);
+    hVal = r;
+    if (r < 0.54) return 0.0;
+    vec2 off = vec2(fract(r * 13.7) - 0.5, fract(r * 29.3) - 0.5) * 0.44;
+    off.y += sin(t * (0.7 + r * 0.8) + r * TAU) * 0.08;
+    float rad = (0.14 + fract(r * 41.1) * 0.18) * (1.0 + beat * 0.16);
+    float d = length(f - off);
+    // Disco bokeh real de cámara: interior suave + aro óptico ligeramente más brillante
+    float disc = smoothstep(rad + 0.04, rad - 0.05, d);
+    float rim = exp(-abs(d - rad * 0.86) * 28.0) * 0.52;
+    float pulse = 0.62 + 0.38 * sin(t * (1.4 + r * 2.2) + r * TAU);
+    return (disc * 0.58 + rim) * pulse;
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.32 + uTime * 0.18, TAU * 64.0);
+    vec3 prev = samplePrev(vUv + vec2(0.0, 0.0014 * c.dt));
+
+    vec3 cWarm = mix(c.cS, vec3(1.0, 0.78, 0.52), 0.45);
+    vec3 fresh = mix(c.cP * 0.06, c.cS * 0.04, clamp(vUv.y, 0.0, 1.0));
+    float hv1 = 0.0, hv2 = 0.0, hv3 = 0.0;
+
+    float b1 = bokehLayer(c.p + vec2(t * 0.025, -t * 0.015), 3.2, t, c.bt, 1.7, hv1);
+    float b2 = bokehLayer(c.p + vec2(-t * 0.035, -t * 0.025), 5.6, t, c.bt, 9.3, hv2);
+    float b3 = bokehLayer(c.p + vec2(t * 0.018, -t * 0.042), 9.0, t, c.bt, 23.1, hv3);
+
+    vec4 s1 = specSample(0.10 + hv1 * 0.75);
+    vec4 s2 = specSample(0.15 + hv2 * 0.75);
+    fresh += mix(c.cP, cWarm, hv1) * b1 * (0.40 + c.bs * 0.42 + s1.g * 0.52);
+    fresh += mix(c.cS, cWarm, fract(hv2 * 3.1)) * b2 * (0.34 + c.v * 0.44 + s2.r * 0.48);
+    fresh += mix(c.cP, vec3(1.0, 0.96, 0.92), 0.48) * b3 * (0.26 + c.h * 0.62);
+
+    // Gotas discretas de lluvia resbalando por el cristal (cortas y delicadas)
+    vec2 rg = vec2(c.p.x * 22.0, c.p.y * 5.0 + t * 2.2);
+    vec2 rCell = floor(rg);
+    float rRnd = hash21(rCell + vec2(4.2, 1.9));
+    vec2 rf = fract(rg);
+    float dropHead = smoothstep(0.10, 0.015, length((rf - vec2(0.5, 0.14)) * vec2(1.0, 2.2)));
+    float dropTail = smoothstep(0.08, 0.01, abs(rf.x - 0.5)) * smoothstep(0.14, 0.22, rf.y) * smoothstep(0.46, 0.18, rf.y) * 0.45;
+    float drop = (dropHead + dropTail) * step(0.74, rRnd);
+    fresh += mix(c.cS, vec3(0.92, 0.97, 1.0), 0.65) * drop * (0.26 + c.h * 0.65 + c.fx * 0.35);
+    gl_FragColor = blendFb(prev, fresh, 0.83 + c.e * 0.025, 0.19 + c.e * 0.32, c.dt);
+}`
+    },
+    {
+      id: 'topo_contour',
+      cat: 'elegant',
+      name: '✦ Curvas Topográficas',
+      tag: 'Curvas de nivel topográficas dinámicas',
+      body: `
+float topoHeight(vec2 p, float t, float bs, float v) {
+    float h = 0.48 * sin(p.x * 2.2 + t * 0.55) * cos(p.y * 2.0 - t * 0.42);
+    h += 0.30 * sin((p.x * 0.8 + p.y * 0.6) * 3.8 - t * 0.75 + bs * 0.9);
+    h += 0.18 * cos(length(p) * 5.2 - t * 0.95 + v * 1.1);
+    return h;
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.34 + uTime * 0.16, TAU * 64.0), r = length(c.p);
+    vec3 prev = samplePrev(pToUv(c.p - vec2(0.0, 0.0018 * c.dt), c.sc));
+
+    vec2 q = c.p * 1.55;
+    vec4 sR = specSmooth(clamp(0.04 + vUv.x * 0.92, 0.02, 0.98));
+    float e = 0.012;
+    float h0 = topoHeight(q, t, c.bs, c.v) + sR.g * 0.34 * exp(-abs(c.p.y) * 2.6);
+    float hx = topoHeight(q + vec2(e, 0.0), t, c.bs, c.v) - topoHeight(q - vec2(e, 0.0), t, c.bs, c.v);
+    float hy = topoHeight(q + vec2(0.0, e), t, c.bs, c.v) - topoHeight(q - vec2(0.0, e), t, c.bs, c.v);
+    float grad = max(length(vec2(hx, hy)) / (2.0 * e), 0.18);
+
+    // Curvas de nivel normalizadas por |∇H| -> grosor uniforme y cero aliasing sin derivadas
+    float levels = 8.5;
+    float f = fract(h0 * levels);
+    float distMinor = min(f, 1.0 - f) / (grad * levels);
+    float lineMinor = exp(-distMinor * 95.0);
+
+    float idxF = fract(h0 * (levels * 0.25));
+    float distMajor = min(idxF, 1.0 - idxF) / (grad * levels * 0.25);
+    float lineMajor = exp(-distMajor * 62.0);
+
+    float elev = clamp(h0 * 0.55 + 0.5, 0.0, 1.0);
+    vec3 contourCol = mix(c.cP, c.cS, elev);
+    vec3 majorCol = mix(contourCol, vec3(1.0, 0.97, 0.92), 0.52);
+    float vig = smoothstep(1.18, 0.18, r);
+
+    vec3 fresh = (contourCol * (0.045 * elev + lineMinor * (0.50 + sR.r * 0.55 + c.v * 0.30))
+                + majorCol * lineMajor * (0.68 + c.bt * 0.72 + c.h * 0.45 + sR.b * 0.40)) * vig;
+    gl_FragColor = blendFb(prev, fresh, 0.80 + c.e * 0.03, 0.24 + c.e * 0.42, c.dt);
+}`
+    },
+    {
+      id: 'ember_drift',
+      cat: 'elegant',
+      name: '✦ Brasa y Humo',
+      tag: 'Brasas ascendentes y chispas reactivas',
+      body: `
+float sparkLayer(vec2 p, float dens, float t, float rise) {
+    vec2 g = vec2(p.x * dens, p.y * dens - t * rise);
+    vec2 id = floor(g);
+    vec2 f = fract(g) - 0.5;
+    float r = hash21(id);
+    if (r < 0.76) return 0.0;
+    vec2 o = vec2(sin(t * (1.8 + r * 2.5) + r * TAU) * 0.28, fract(r * 19.7) - 0.5) * 0.65;
+    float tw = 0.55 + 0.45 * sin(t * (4.0 + r * 6.0) + r * 12.0);
+    return smoothstep(0.11, 0.014, length(f - o)) * tw;
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.42 + uTime * 0.24, TAU * 64.0);
+    // Convección térmica ascendente en feedback
+    vec2 conv = vec2(sin(c.p.y * 5.2 + t * 1.4) * (0.0028 + c.v * 0.0018),
+                     0.0052 + c.bt * 0.0042 + c.bs * 0.0022) * c.dt;
+    vec3 prev = samplePrevChroma(pToUv(c.p - conv, c.sc), vec2(0.0, 0.0012 + c.fx * 0.0014) * c.e);
+
+    vec4 sX = specSmooth(0.04 + vUv.x * 0.92);
+    float yB = c.p.y + c.sc.y * 0.5;
+    float waveBed = 0.08 + sX.r * 0.16 + c.bs * 0.08 + 0.04 * sin(c.p.x * 6.0 + t * 1.8) * cos(c.p.x * 3.1 - t * 1.2);
+    float bed = exp(-max(yB - waveBed, 0.0) * (7.2 - c.bs * 1.8));
+    float smoke = 0.5 + 0.5 * sin(c.p.x * 4.5 + sin(c.p.y * 3.8 - t * 1.6) * 1.4 + t * 0.8);
+
+    float sp1 = sparkLayer(c.p, 10.0, t, 1.8 + c.bt * 0.6);
+    float sp2 = sparkLayer(c.p + vec2(0.37, 0.12), 18.0, t, 2.7 + c.h * 0.6);
+    float fadeTop = smoothstep(c.sc.y * 0.54, -c.sc.y * 0.15, c.p.y);
+
+    vec3 emberDeep = mix(c.cP, vec3(0.95, 0.22, 0.04), 0.64);
+    vec3 emberHot = mix(c.cS, vec3(1.0, 0.72, 0.18), 0.68);
+    vec3 fresh = emberDeep * bed * (0.28 + smoke * 0.45) * (0.32 + sX.r * 0.55 + c.bs * 0.35)
+               + mix(emberHot, vec3(1.0, 0.94, 0.72), 0.52) * (sp1 * (1.45 + c.bt * 1.45) + sp2 * (1.20 + c.h * 1.35)) * (0.50 + 0.50 * fadeTop)
+               + emberHot * exp(-abs(yB - waveBed) * 38.0) * (0.40 + sX.b * 0.68 + c.fx * 0.38);
+    gl_FragColor = blendFb(prev, fresh, 0.81 + c.e * 0.028, 0.18 + c.e * 0.32, c.dt);
+}`
+    },
+    {
+      id: 'spectral_radar',
+      cat: 'techno',
+      name: '✦ Radar Espectral',
+      tag: 'Sonar táctico 360° + contactos por transientes',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float r = length(c.p), ang = safeAtan(c.p);
+    // Persistencia real de fósforo CRT (estela larga para los contactos detectados)
+    vec3 prev = samplePrev(vUv);
+
+    float maxR = 0.46;
+    float inScope = smoothstep(maxR + 0.008, maxR - 0.004, r);
+
+    // Retícula táctica fina y nítida (sin saturar ni en modo Supernova)
+    float ringPos = r / (maxR * 0.25);
+    float rings = exp(-abs(fract(ringPos + 0.5) - 0.5) * 72.0) * inScope * smoothstep(0.03, 0.06, r);
+    float outerRim = exp(-abs(r - maxR) * 110.0);
+    float crossHair = (exp(-abs(c.p.x) * 140.0) + exp(-abs(c.p.y) * 140.0)) * inScope;
+    // Marcas de grados cada 15° en el borde del radar
+    float degTicks = pow(max(abs(cos(ang * 12.0)), 0.0001), 42.0)
+                   * smoothstep(maxR - 0.028, maxR - 0.018, r) * smoothstep(maxR + 0.004, maxR - 0.004, r);
+
+    // Haz giratorio suave (borde amplio sin rayos escalonados en el feedback)
+    float sweepPhase = mod(uAudioTime * 0.95 + uTime * 0.58, TAU);
+    float sweepAng = sweepPhase - PI;
+    float dAng = mod(sweepAng - ang + TAU, TAU);
+    float sweepWedge = exp(-dAng * 5.2) * inScope * smoothstep(0.012, 0.035, r);
+    float sweepBeam = exp(-dAng * 14.0) * inScope * smoothstep(0.010, 0.025, r);
+
+    // Contactos tácticos (puntos redondos reales) que el haz marca al detectar cambios musicales
+    // Se estampan con leve dispersión angular y permanecen brillando casi toda la vuelta en el fósforo
+    vec3 radCol = mix(c.cP, vec3(0.16, 0.98, 0.64), 0.48);
+    vec3 contactCol = mix(c.cS, vec3(1.0, 0.88, 0.42), 0.48);
+    vec3 alertCol = mix(c.cS, vec3(1.0, 0.30, 0.24), 0.55);
+    vec3 blips = vec3(0.0);
+
+    float sectorIdx = floor(sweepPhase * 5.729578); // 36 sectores discretos (~10° cada uno)
+    float sectorGate = exp(-pow((fract(sweepPhase * 5.729578) - 0.5) * 4.2, 2.0));
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i);
+        vec4 sB = specSample(0.07 + fi * 0.27);
+        float rnd = hash21(vec2(sectorIdx + fi * 13.7, floor(uTime * 0.9) + fi * 5.3));
+        float rnd2 = hash21(vec2(sectorIdx * 3.1 + fi * 7.9, floor(uTime * 0.5) + 2.7));
+        // Cambio / transiente real de esa banda + beat/flux global
+        float change = sB.b * 1.45 + c.fx * (0.45 + fi * 0.12) + c.bt * (0.65 - fi * 0.12);
+        float trigger = smoothstep(0.30, 0.75, change) * step(0.32, rnd) * sectorGate;
+
+        float rTarget = (0.085 + fi * 0.090) + (rnd - 0.35) * 0.090 + (sB.r - 0.35) * 0.035;
+        rTarget = clamp(rTarget, 0.072, maxR - 0.035);
+        float bAng = sweepAng - (rnd2 * 0.22);
+        vec2 bPos = vec2(cos(bAng), sin(bAng)) * rTarget;
+        float dDot = length(c.p - bPos);
+
+        // Punto central sólido HDR + halo de fósforo + aro táctico alrededor del contacto fuerte
+        float dotCore = smoothstep(0.012, 0.0035, dDot) * 1.8 + exp(-dDot * 95.0) * 1.1;
+        float dotHalo = exp(-dDot * 36.0) * 0.38;
+        float dotRing = exp(-abs(dDot - 0.022) * 135.0) * 0.55 * step(0.52, change);
+        vec3 bTint = (i == 0) ? alertCol : mix(radCol, contactCol, fi / 3.0);
+        blips += (mix(bTint, vec3(1.0, 0.99, 0.94), 0.55) * dotCore + bTint * (dotHalo + dotRing)) * trigger * 4.4;
+    }
+
+    // Pulso concéntrico sutil de sonar al golpe fuerte del kick
+    float pingR = fract(uAudioTime * 0.48) * maxR;
+    float ping = exp(-abs(r - pingR) * 72.0) * (1.0 - pingR / maxR) * smoothstep(0.35, 0.95, c.bt) * inScope;
+
+    vec3 graticule = radCol * (rings * 0.11 + crossHair * 0.08 + degTicks * 0.22 + outerRim * (0.28 + c.bt * 0.18))
+                   + radCol * sweepWedge * (0.14 + c.e * 0.10)
+                   + mix(radCol, vec3(0.95, 1.0, 0.98), 0.45) * sweepBeam * (0.30 + c.bt * 0.16)
+                   + mix(radCol, vec3(1.0), 0.35) * ping * 0.42;
+    // baseDec 0.955 -> los contactos permanecen visibles casi una vuelta entera rodeándote en el sonar
+    gl_FragColor = blendFb(prev, graticule + blips, 0.955, 0.14 + c.e * 0.10, c.dt);
+}`
+    },
+    {
+      id: 'led_matrix',
+      cat: 'techno',
+      name: '✦ Muro LED Club',
+      tag: 'Muro LED club con espectro y estrobo suave',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.68 + uTime * 0.30, TAU * 64.0);
+    vec3 prev = samplePrev(vUv);
+
+    // Rejilla física de diodos LED circulares sobre negro puro OLED
+    float rows = 18.0;
+    vec2 grid = (vUv - 0.5) * vec2(rows * (c.sc.x / max(c.sc.y, 0.001)), rows);
+    vec2 id = floor(grid) + 0.5;
+    vec2 f = fract(grid) - 0.5;
+    float diode = smoothstep(0.42, 0.24, length(f));
+    float halo = exp(-length(f) * 3.8) * 0.26;
+
+    // Coordenadas normalizadas del diodo para evaluación limpia por celda
+    vec2 normCell = id / vec2(rows * 0.5 * (c.sc.x / max(c.sc.y, 0.001)), rows * 0.5);
+    float ax = abs(normCell.x), ay = abs(normCell.y);
+    float rCell = length(normCell * vec2(c.sc.x / max(c.sc.y, 0.001), 1.0));
+    vec4 sCol = specSmooth(clamp(ax * 0.94 + 0.03, 0.02, 0.98));
+
+    // Capa 1: Ecualizador simétrico central de escenario
+    float barH = 0.08 + sCol.r * 0.78 + sCol.a * 0.14;
+    float barLit = smoothstep(barH + 0.12, barH - 0.08, ay);
+    float peakDot = exp(-abs(ay - min(barH + 0.08, 0.96)) * 18.0) * (0.55 + sCol.b * 0.85);
+
+    // Capa 2: Onda geométrica en diamante / anillo al golpe del beat
+    float manh = ax * 0.85 + ay * 0.85;
+    float waveP = fract(uAudioTime * 0.62);
+    float shock = exp(-abs(manh - waveP * 1.65) * 9.5) * (0.45 + c.bt * 1.15);
+
+    // Capa 3: Escáner estroboscópico vertical en transientes
+    float scanX = sin(t * 1.6) * 0.95;
+    float scan = exp(-abs(normCell.x - scanX) * 14.0) * (0.25 + c.fx * 0.90 + c.h * 0.45);
+
+    vec3 eqCol = mix(c.cP, c.cS, clamp(ay * 1.15, 0.0, 1.0));
+    vec3 shockCol = mix(c.cS, hueShift(c.cP, 1.05), 0.5);
+    vec3 ledEnergy = eqCol * barLit * (0.55 + sCol.r * 0.65)
+                   + mix(eqCol, vec3(1.0, 0.97, 0.95), 0.65) * peakDot
+                   + shockCol * shock * (0.55 + c.bs * 0.50)
+                   + mix(c.cS, vec3(1.0), 0.55) * scan
+                   + c.cP * 0.035;
+    // Pequeño brillo central HDR dentro de cada LED activo
+    vec3 fresh = ledEnergy * (diode + halo) + ledEnergy * smoothstep(0.18, 0.0, length(f)) * 0.35;
+    gl_FragColor = blendFb(prev, fresh, 0.74 + c.e * 0.035, 0.32 + c.e * 0.52, c.dt);
+}`
+    },
+    {
+      id: 'acid_vortex',
+      cat: 'techno',
+      name: '✦ Vórtice Ácido',
+      tag: 'Espiral psicodélica hipnótica reactiva',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.68 + uTime * 0.28, TAU * 64.0);
+    float r = max(length(c.p), 0.018), ang = safeAtan(c.p);
+    float spin = (0.014 + c.bt * 0.018 + c.fx * 0.008) * c.dt;
+    float zm = exp(-(0.016 + c.bt * 0.014) * c.dt);
+    vec3 prev = samplePrevChroma(pToUv(rot2(spin) * c.p * zm, c.sc),
+                                 (c.p / (r + 0.08) / c.sc) * (0.0016 + c.bt * 0.0028 + c.fx * 0.0016) * c.e);
+
+    float logR = log(r + 0.02);
+    vec4 sA = specSmooth(0.03 + (0.5 - 0.5 * cos(ang * 3.0)) * 0.94);
+    float arm = sin(ang * 6.0 + logR * (5.2 + c.bs * 1.4) - t * 3.4);
+    float arm2 = cos(ang * 12.0 - logR * 7.5 + t * 2.6 + sA.g * 2.8);
+    float rings = pow(max(abs(sin(logR * 6.5 - t * 3.2 + c.bt * 1.8)), 0.0001), 9.0);
+
+    float rib = pow(max(abs(arm), 0.0001), 8.5);
+    float detail = pow(max(abs(arm * arm2), 0.0001), 7.0);
+    float fade = smoothstep(0.02, 0.14, r) * smoothstep(1.12, 0.18, r);
+
+    vec3 cAcid = hueShift(c.cS, 1.35 + sin(t * 0.6) * 0.45);
+    vec3 baseCol = mix(c.cP, cAcid, 0.5 + 0.5 * sin(logR * 3.2 - t * 1.8));
+    vec3 fresh = (baseCol * rib * (0.52 + sA.r * 0.85 + c.bs * 0.40)
+                + mix(c.cS, cAcid, 0.5) * detail * (0.36 + c.h * 0.72 + sA.b * 0.48)
+                + mix(baseCol, vec3(1.0, 0.97, 0.94), 0.35) * rings * (0.38 + c.bt * 0.80)) * fade
+               + mix(cAcid, vec3(1.0), 0.42) * exp(-r * 13.0) * (0.24 + c.bt * 0.52);
+    gl_FragColor = blendFb(prev, fresh, 0.78 + c.e * 0.03, 0.15 + c.e * 0.26, c.dt);
+}`
+    },
+    {
+      id: 'vector_scope',
+      cat: 'techno',
+      name: '✦ Vector CRT',
+      tag: 'Osciloscopio CRT fósforo + trazas vectoriales',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.72 + uTime * 0.32, TAU * 64.0), r = length(c.p);
+    // Persistencia real de fósforo CRT sin distorsión excesiva
+    vec3 prev = samplePrev(pToUv(c.p * exp(-0.004 * c.dt), c.sc));
+
+    // Retícula graduada de osciloscopio de laboratorio
+    float gridX = exp(-abs(fract(c.p.x * 6.0 + 0.5) - 0.5) * 48.0);
+    float gridY = exp(-abs(fract(c.p.y * 6.0 + 0.5) - 0.5) * 48.0);
+    float axis = max(exp(-abs(c.p.x) * 85.0), exp(-abs(c.p.y) * 85.0));
+    float ringScale = exp(-abs(r - 0.38) * 68.0);
+    vec3 phosCol = mix(c.cP, vec3(0.28, 1.0, 0.72), 0.35);
+
+    // Trazo vectorial Lissajous analítico + barrido armónico en 2 trazos entrelazados
+    float ang = safeAtan(c.p);
+    vec4 sA = specSmooth(0.04 + (abs(ang) / PI) * 0.92);
+    float kx = 2.0 + floor(mod(t * 0.14, 3.0));
+    float ky = 3.0;
+    float amp = 0.24 + c.bs * 0.08 + sA.g * 0.09;
+
+    // Aproximación implícita ultraligera de curva Lissajous + onda de osciloscopio X/Y
+    float ph1 = sin(c.p.x * 9.5 + t * 2.2) * cos(c.p.y * 9.5 - t * 1.7 + c.v * 2.2);
+    float liss1 = abs(r - (amp * (0.78 + 0.28 * cos(ang * kx + t * 2.4 + c.bs * 1.8) + 0.18 * sin(ang * ky - t * 3.1) + sA.r * 0.32)));
+    float liss2 = abs(r - (amp * (0.72 + 0.26 * sin(ang * (kx + 1.0) - t * 2.8 + c.v * 2.0) + 0.14 * ph1)));
+
+    float beam1 = exp(-liss1 * (56.0 - c.bt * 12.0)) + exp(-liss1 * 16.0) * 0.26;
+    float beam2 = exp(-liss2 * (52.0 - c.v * 10.0)) + exp(-liss2 * 15.0) * 0.22;
+
+    // Onda horizontal CRT sincronizada al espectro
+    vec4 sX = specSmooth(0.03 + vUv.x * 0.94);
+    float yWave = (sX.r - 0.28) * 0.24 * sin(c.p.x * 14.0 + t * 4.0) + (sX.b) * 0.08 * cos(c.p.x * 28.0 - t * 6.0);
+    float waveBeam = exp(-abs(c.p.y - yWave) * 64.0) * exp(-c.p.x * c.p.x * 2.2);
+
+    float scan = 0.88 + 0.12 * sin(vUv.y * uResolution.y * 1.2);
+    vec3 fresh = phosCol * ((gridX + gridY) * 0.045 + axis * 0.14 + ringScale * 0.18)
+               + mix(phosCol, vec3(1.0, 0.99, 0.96), 0.52) * beam1 * (0.75 + c.bt * 0.65 + sA.r * 0.55)
+               + mix(c.cS, vec3(1.0), 0.45) * beam2 * (0.55 + c.v * 0.58 + c.h * 0.45)
+               + mix(phosCol, c.cS, 0.5) * waveBeam * (0.48 + c.h * 0.65 + sX.b * 0.55);
+    gl_FragColor = blendFb(prev, fresh * scan, 0.83 + c.e * 0.03, 0.22 + c.e * 0.36, c.dt);
+}`
+    },
+    {
+      id: 'signal_glitch',
+      cat: 'techno',
+      name: '✦ Señal Glitch',
+      tag: 'Scanlines analógicas + aberración cromática',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.72 + uTime * 0.35, TAU * 64.0);
+    // Motor glitch disparado SOLO por transientes reales (c.fx / c.bt) -> elegante en pasajes suaves
+    float glitchAmt = clamp((c.fx * 0.85 + c.bt * 0.70) - 0.32, 0.0, 1.4);
+    float sliceRow = floor(vUv.y * 22.0);
+    float sliceRnd = hash21(vec2(sliceRow, floor(t * 14.0)));
+    float tear = (step(0.76, sliceRnd) * (sliceRnd - 0.76) * 4.2) * glitchAmt * 0.12 * sign(hash21(vec2(sliceRow, 3.1)) - 0.5);
+
+    vec2 gUv = vec2(fract(vUv.x + tear), vUv.y);
+    vec3 prev = samplePrevChroma(gUv, vec2(0.0014 + glitchAmt * 0.011, 0.0));
+
+    vec2 gp = c.p + vec2(tear * c.sc.x, 0.0);
+    vec4 sX = specSmooth(0.03 + gUv.x * 0.94);
+
+    // Forma de onda de telemetría central + envolvente dual
+    float wAmp = 0.06 + sX.r * 0.24 + c.bs * 0.08;
+    float ySig = sin(gp.x * 16.0 + t * 5.0) * wAmp + cos(gp.x * 34.0 - t * 8.5) * (sX.b * 0.09);
+    float sigCore = exp(-abs(gp.y - ySig) * (58.0 - c.bt * 14.0));
+    float sigFill = smoothstep(abs(ySig) + 0.015, 0.0, abs(gp.y)) * 0.22;
+
+    // Barras de sincronía horizontal y bloques digitales en drops
+    float blockId = hash21(vec2(floor(gp.x * 10.0), sliceRow + floor(t * 10.0)));
+    float glitchBlock = step(0.91 - glitchAmt * 0.12, blockId) * glitchAmt;
+    float tick = exp(-abs(fract(gp.x * 8.0) - 0.5) * 40.0) * exp(-abs(gp.y) * 24.0);
+    float scan = 0.84 + 0.16 * sin(vUv.y * uResolution.y * 1.4);
+
+    vec3 cCyan = mix(c.cP, vec3(0.22, 0.94, 1.0), 0.35);
+    vec3 cMag = mix(c.cS, vec3(1.0, 0.22, 0.68), 0.35);
+    vec3 fresh = cCyan * (sigFill + tick * 0.35)
+               + mix(cCyan, vec3(1.0), 0.55) * sigCore * (0.78 + c.bt * 0.72 + sX.r * 0.65)
+               + mix(cMag, vec3(1.0, 0.96, 0.98), 0.4) * glitchBlock * (0.65 + c.h * 0.75)
+               + cMag * exp(-abs(gp.y - (fract(t * 0.45) - 0.5) * c.sc.y) * 48.0) * (0.28 + c.fx * 0.55);
+    gl_FragColor = blendFb(prev, fresh * scan, 0.76 + c.e * 0.03, 0.26 + c.e * 0.48, c.dt);
+}`
+    },
+    {
+      id: 'fusion_core',
+      cat: 'techno',
+      name: '✦ Reactor Giroscópico',
+      tag: 'Reactor giroscópico de 3 anillos de plasma',
+      body: `
+float gyroRing(vec2 p, float rotA, float tiltY, float rad) {
+    vec2 rp = rot2(rotA) * p;
+    float d = length(vec2(rp.x, rp.y / max(tiltY, 0.22)));
+    return abs(d - rad);
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.62 + uTime * 0.26, TAU * 64.0), r = length(c.p), ang = safeAtan(c.p);
+    float zm = exp(-(0.011 + c.bt * 0.012) * c.dt);
+    vec3 prev = samplePrevChroma(pToUv(c.p * zm, c.sc), (c.p / (r + 0.08) / c.sc) * (0.0012 + c.bt * 0.0020) * c.e);
+
+    vec4 sA = specSmooth(0.04 + (abs(ang) / PI) * 0.92);
+    float baseR = 0.35 + c.bs * 0.032;
+
+    // 3 anillos giroscópicos 3D analíticos grandes y nítidos gobernados por bajos, voz y agudos
+    float d1 = gyroRing(c.p, t * 0.78, 0.42 + 0.20 * sin(t * 0.7 + c.bs), baseR);
+    float d2 = gyroRing(c.p, -t * 1.05 + 1.05, 0.38 + 0.22 * cos(t * 0.9 + c.v), baseR * 0.82);
+    float d3 = gyroRing(c.p, t * 1.32 + 2.10, 0.44 + 0.22 * sin(t * 1.2 + c.h), baseR * 1.14);
+
+    float r1 = exp(-d1 * 72.0) + exp(-d1 * 20.0) * 0.22;
+    float r2 = exp(-d2 * 72.0) + exp(-d2 * 20.0) * 0.22;
+    float r3 = exp(-d3 * 68.0) + exp(-d3 * 18.0) * 0.20;
+
+    // Núcleo de fusión compacto + arcos eléctricos discretos mapeados al FFT
+    float coreR = 0.068 + c.bt * 0.018 + c.bs * 0.012;
+    float core = exp(-r * (21.0 - c.bt * 4.0)) * (0.85 + c.bt * 0.95) + smoothstep(coreR + 0.008, coreR - 0.008, r) * 0.55;
+    float arcSpoke = pow(max(abs(sin(ang * 10.0 + sin(r * 22.0 - t * 5.0) * 0.65)), 0.0001), 18.0)
+                   * smoothstep(coreR, coreR + 0.03, r) * smoothstep(baseR * 0.62 + sA.r * 0.14, coreR + 0.02, r);
+    float pulseR = coreR + fract(uAudioTime * 0.52) * 0.48;
+    float shock = exp(-abs(r - pulseR) * 42.0) * (1.0 - smoothstep(coreR, coreR + 0.48, pulseR)) * (c.bt * 0.80 + c.fx * 0.35);
+
+    vec3 cHot = vec3(1.0, 0.97, 0.92);
+    vec3 c3 = hueShift(c.cS, 0.95);
+    vec3 fresh = mix(c.cP, cHot, 0.48) * core
+               + mix(c.cP, cHot, 0.32) * r1 * (0.78 + c.bs * 0.85)
+               + mix(c.cS, cHot, 0.32) * r2 * (0.78 + c.v * 0.85)
+               + mix(c3, cHot, 0.35) * r3 * (0.70 + c.h * 0.88)
+               + mix(c.cS, cHot, 0.35) * arcSpoke * (0.32 + sA.r * 0.72 + sA.b * 0.40)
+               + mix(c.cP, cHot, 0.45) * shock;
+    gl_FragColor = blendFb(prev, fresh, 0.79 + c.e * 0.03, 0.21 + c.e * 0.34, c.dt);
+}`
+    },
+    {
+      id: 'cyber_rain',
+      cat: 'techno',
+      name: '✦ Lluvia Neón',
+      tag: 'Cascada digital vertical sincronizada al beat',
+      body: `
+float rainPass(vec2 uv, float cols, float t, float energy, out float isHead, out float colId) {
+    float cx = uv.x * cols;
+    float id = floor(cx);
+    colId = hash21(vec2(id, cols));
+    float fx = abs(fract(cx) - 0.5);
+    float spd = (0.55 + colId * 1.15) * (0.75 + energy * 0.55);
+    float yPos = fract(uv.y * (1.4 + fract(colId * 7.3) * 1.2) + t * spd + colId * 13.0);
+    // Cabeza luminosa en yPos cerca de 0 (cae hacia abajo) + cola exponencial arriba
+    float head = smoothstep(0.055, 0.0, yPos);
+    float tail = exp(-yPos * (5.2 + fract(colId * 19.1) * 3.5)) * smoothstep(0.0, 0.015, yPos);
+    // Segmentos discretos tipo glifos digitales
+    float seg = 0.55 + 0.45 * step(0.28, hash21(vec2(id, floor((uv.y + t * spd) * cols * 0.85))));
+    float widthMask = smoothstep(0.34, 0.08, fx);
+    isHead = head * widthMask;
+    return (head * 1.45 + tail * seg) * widthMask;
+}
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.58 + uTime * 0.34, TAU * 64.0);
+    vec3 prev = samplePrev(vUv + vec2(0.0, (0.0032 + c.bt * 0.0022) * c.dt));
+
+    float h1 = 0.0, id1 = 0.0, h2 = 0.0, id2 = 0.0;
+    float r1 = rainPass(vUv, 34.0, t, c.e, h1, id1);
+    float r2 = rainPass(vUv + vec2(0.017, 0.31), 56.0, t * 0.72, c.e, h2, id2);
+    vec4 s1 = specSample(0.04 + id1 * 0.92);
+    vec4 s2 = specSample(0.04 + id2 * 0.92);
+
+    vec3 col1 = mix(c.cP, c.cS, id1);
+    vec3 col2 = mix(c.cS, hueShift(c.cP, 0.9), id2);
+    vec3 headCol = vec3(0.95, 0.99, 1.0);
+
+    vec3 fresh = col1 * r1 * (0.42 + s1.r * 0.85 + c.bs * 0.32)
+               + headCol * h1 * (0.65 + c.bt * 0.85 + c.h * 0.55)
+               + col2 * r2 * (0.28 + s2.r * 0.65 + c.v * 0.25)
+               + headCol * h2 * (0.40 + c.h * 0.75 + s2.b * 0.45);
+    gl_FragColor = blendFb(prev, fresh, 0.80 + c.e * 0.03, 0.24 + c.e * 0.44, c.dt);
+}`
+    },
+    {
+      id: 'moire_weave',
+      cat: 'techno',
+      name: '✦ Interferencia Moiré',
+      tag: 'Interferencia óptica geométrica Moiré',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.48 + uTime * 0.22, TAU * 64.0), r = length(c.p);
+    float spin = (0.004 + c.bt * 0.008) * c.dt;
+    vec3 prev = samplePrevChroma(pToUv(rot2(spin) * c.p * exp(-0.008 * c.dt), c.sc),
+                                 (c.p / (r + 0.12) / c.sc) * (0.0012 + c.fx * 0.0018) * c.e);
+
+    // Dos focos concéntricos en órbita opuesta + tercera trama lineal rotando -> Moiré puro O(1)
+    float sep = 0.15 + 0.09 * sin(t * 0.75) + c.bs * 0.06;
+    vec2 o1 = vec2(cos(t * 0.55), sin(t * 0.68)) * sep;
+    vec2 o2 = -o1;
+    float d1 = length(c.p - o1), d2 = length(c.p - o2);
+    vec4 sR = specSmooth(clamp(r * 1.40, 0.02, 0.98));
+
+    float k = 34.0 + c.v * 6.0;
+    float w1 = sin(d1 * k - t * 3.4);
+    float w2 = sin(d2 * k - t * 3.4 + c.bt * 1.4);
+    vec2 rp = rot2(t * 0.32) * c.p;
+    float w3 = sin(rp.x * (24.0 + c.bs * 5.0) + sin(rp.y * 5.0 - t) * 1.2);
+
+    float interf = w1 * w2;
+    float crisp = pow(max(abs(interf), 0.0001), 2.8);
+    float beatMoire = pow(max(0.5 + 0.5 * (interf * 0.75 + w3 * 0.25), 0.0001), 5.0);
+    float vig = smoothstep(1.16, 0.14, r);
+
+    vec3 mCol = mix(c.cP, c.cS, 0.5 + 0.5 * sin((d1 - d2) * 12.0 + t));
+    vec3 fresh = (mCol * crisp * (0.48 + sR.r * 0.78 + c.bs * 0.38)
+                + mix(mCol, vec3(1.0, 0.98, 0.96), 0.52) * beatMoire * (0.40 + c.bt * 0.75 + c.h * 0.45 + sR.b * 0.40)) * vig;
+    gl_FragColor = blendFb(prev, fresh, 0.79 + c.e * 0.032, 0.22 + c.e * 0.40, c.dt);
+}`
+    },
+    {
+      id: 'magnetic_field',
+      cat: 'techno',
+      name: '✦ Campo Magnético',
+      tag: 'Líneas dipolares de campo magnético',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.46 + uTime * 0.22, TAU * 64.0), r = length(c.p);
+    vec3 prev = samplePrevChroma(pToUv(c.p * exp(-(0.008 + c.bt * 0.008) * c.dt), c.sc),
+                                 (c.p / (r + 0.10) / c.sc) * (0.0012 + c.fx * 0.0018) * c.e);
+
+    // Dos polos magnéticos orbitando en contrafase -> función de flujo dipolar analítica exacta
+    float sep = 0.22 + 0.07 * sin(t * 0.8) + c.bs * 0.055;
+    vec2 p1 = vec2(cos(t * 0.48), sin(t * 0.62)) * sep;
+    vec2 p2 = -p1;
+    vec2 v1 = c.p - p1, v2 = c.p - p2;
+    float d1 = max(length(v1), 0.025), d2 = max(length(v2), 0.025);
+
+    // Función de flujo dipolar exacta de polo N a polo S (diferencia angular)
+    float psi = safeAtan(v1) - safeAtan(v2);
+    float pot = log(d1 / d2);
+    vec4 sR = specSmooth(clamp(abs(pot) * 0.35 + 0.06, 0.02, 0.98));
+
+    float fieldMag = clamp(0.18 / (d1 * d2 + 0.04), 0.15, 2.5);
+    float lines = pow(max(abs(sin(psi * 9.0 + sR.g * 1.4)), 0.0001), 10.0);
+    float flowPulse = 0.55 + 0.45 * sin(pot * 7.5 - t * 4.8 + c.bt * 2.0);
+    float spark = pow(max(abs(sin(psi * 18.0 - t * 3.5 + pot * 4.0)), 0.0001), 16.0) * (c.h * 0.95 + c.fx * 0.75);
+
+    float poles = exp(-d1 * 18.0) + exp(-d2 * 18.0);
+    float vig = smoothstep(1.18, 0.15, r);
+    vec3 lineCol = mix(c.cP, c.cS, clamp(0.5 + 0.5 * sin(pot * 1.6), 0.0, 1.0));
+    vec3 fresh = (lineCol * lines * flowPulse * (0.48 + sR.r * 0.88 + c.bs * 0.42) * min(fieldMag, 1.6)
+                + mix(lineCol, vec3(1.0, 0.98, 0.96), 0.62) * spark * min(fieldMag, 1.4)
+                + mix(c.cP, vec3(1.0), 0.55) * exp(-d1 * 18.0) * (0.95 + c.bt * 0.95)
+                + mix(c.cS, vec3(1.0), 0.55) * exp(-d2 * 18.0) * (0.95 + c.bt * 0.95)
+                + lineCol * poles * 0.25) * vig;
+    gl_FragColor = blendFb(prev, fresh, 0.82 + c.e * 0.032, 0.20 + c.e * 0.36, c.dt);
+}`
+    },
+    {
+      id: 'starfield_warp',
+      cat: 'techno',
+      name: '✦ Hiperespacio',
+      tag: 'Salto hiperespacial de 4 capas estelares',
+      body: `
+void main() {
+    Ctx c = initCtx();
+    float t = mod(uAudioTime * 0.62 + uTime * 0.24, TAU * 64.0);
+    vec2 van = vec2(sin(t * 0.35), cos(t * 0.42)) * (0.035 + c.v * 0.020);
+    vec2 tp = c.p - van;
+    float r = max(length(tp), 0.012), ang = safeAtan(tp);
+
+    // Zoom radial en feedback -> estelas reales de salto hiperespacial al golpe del beat
+    float warpPull = exp(-(0.028 + c.bt * 0.036 + c.e * 0.016) * c.dt);
+    vec3 prev = samplePrevChroma(pToUv(van + tp * warpPull, c.sc),
+                                 (tp / (r + 0.05) / c.sc) * (0.0020 + c.bt * 0.0042 + c.fx * 0.0022) * c.e);
+
+    vec4 sA = specSmooth(0.04 + (abs(ang) / PI) * 0.92);
+    vec3 stars = vec3(0.0);
+    // 4 capas de profundidad analíticas en coordenadas polares (0 raymarching)
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i);
+        float sectors = 20.0 + fi * 12.0;
+        float angCell = (ang + PI) / TAU * sectors;
+        float sId = floor(angCell);
+        float aFrac = fract(angCell) - 0.5;
+        float rnd = hash21(vec2(sId, fi * 17.3 + 2.1));
+
+        float speed = (0.52 + fi * 0.26) * (0.68 + c.e * 0.78 + c.bt * 0.35);
+        float z = fract(rnd * 7.13 - (uAudioTime * 0.46 + uTime * 0.18) * speed);
+        float projR = (0.030 + (1.0 - z) * (1.0 - z) * 0.95);
+        float streakLen = 0.022 + (1.0 - z) * (0.068 + c.bt * 0.095 + c.e * 0.045);
+
+        float dR = abs(r - projR);
+        float dA = abs(aFrac - (fract(rnd * 13.7) - 0.5) * 0.42) * (r * sectors * 0.82);
+        float star = exp(-dR / max(streakLen, 0.008)) * exp(-dA * 13.5) * smoothstep(0.98, 0.58, z) * smoothstep(0.028, 0.11, r);
+        vec3 sCol = mix(mix(c.cP, c.cS, fract(rnd * 5.3)), vec3(0.94, 0.98, 1.0), 0.38 + c.h * 0.22);
+        stars += sCol * star * (0.95 + sA.r * 0.95 + c.bt * 0.65);
+    }
+    // Halo cósmico sutil en el punto de fuga sin quemar el centro
+    float warpRing = exp(-abs(r - (0.15 + c.bs * 0.08 + sA.g * 0.05)) * 28.0) * (0.20 + c.bt * 0.42);
+    stars += mix(c.cP, c.cS, 0.5) * exp(-r * 9.5) * (0.14 + c.bt * 0.30 + c.fx * 0.18)
+           + mix(c.cS, vec3(0.92, 0.97, 1.0), 0.35) * warpRing;
+    gl_FragColor = blendFb(prev, stars, 0.80 + c.e * 0.032, 0.20 + c.e * 0.32, c.dt);
 }`
     }
   ];
@@ -1637,7 +2530,26 @@ void main() {
     plasma_nebula: { name: '✦ Plasma Nebula', tag: '3-layer domain warping + starfield' },
     hyper_tunnel: { name: '✦ 3D Tunnel', tag: 'Seamless polar tunnel + Lissajous sway' },
     aurora_silk: { name: '✦ Aurora Silk', tag: 'Asymmetric boreal curtains' },
-    quantum_wave: { name: '✦ Quantum Wave', tag: '5 braided 3D ribbons + HDR nodes' }
+    quantum_wave: { name: '✦ Quantum Wave', tag: '5 braided 3D ribbons + HDR nodes' },
+    chladni_plate: { name: '✦ Chladni Plate', tag: 'Acoustic Chladni standing-wave nodes' },
+    iridescent_film: { name: '✦ Iridescent Film', tag: 'Thin-film soap optical interference' },
+    spectral_prism: { name: '✦ Spectral Prism', tag: 'Glass prism + 7-band chromatic dispersion' },
+    water_caustics: { name: '✦ Water Caustics', tag: 'Dual-layer refractive underwater caustics' },
+    velvet_ribbon: { name: '✦ Velvet Ribbon', tag: 'Flowing velvet silk ribbons + rim light' },
+    prism_glass: { name: '✦ Fluted Glass', tag: 'Architectural fluted glass refraction' },
+    bokeh_rain: { name: '✦ Bokeh Rain', tag: 'Night rain streaks + soft HDR bokeh' },
+    topo_contour: { name: '✦ Topo Contours', tag: 'Dynamic topographic elevation isolines' },
+    ember_drift: { name: '✦ Ember Drift', tag: 'Rising glowing embers + transient sparks' },
+    spectral_radar: { name: '✦ Spectral Radar', tag: '360° tactical sonar + transient blips' },
+    led_matrix: { name: '✦ LED Club Wall', tag: 'Club LED matrix wall + beat strobes' },
+    acid_vortex: { name: '✦ Acid Vortex', tag: 'Hypnotic reactive spiral vortex' },
+    vector_scope: { name: '✦ Vector CRT', tag: 'Phosphor CRT vector oscilloscope' },
+    signal_glitch: { name: '✦ Signal Glitch', tag: 'Analog scanlines + chromatic glitch' },
+    fusion_core: { name: '✦ Gyro Reactor', tag: '3-ring gyroscopic plasma reactor' },
+    cyber_rain: { name: '✦ Cyber Rain', tag: 'Beat-synced vertical digital rain' },
+    moire_weave: { name: '✦ Moiré Weave', tag: 'Geometric optical Moiré interference' },
+    magnetic_field: { name: '✦ Magnetic Field', tag: 'Dipole magnetic flux field lines' },
+    starfield_warp: { name: '✦ Warp Starfield', tag: '4-layer hyperspace warp starfield' }
   };
 
   function getShaderLabel(sh) {
@@ -1670,24 +2582,67 @@ void main() {
       if (modeBadgeEl) modeBadgeEl.textContent = 'CANVAS 2D FALLBACK';
     }
 
+    let activeCat = 'all';
+    const catDefs = IS_EN ? [
+      { id: 'all',     label: `All (${SHADERS.length})` },
+      { id: 'elegant', label: `✨ Elegant (${SHADERS.filter(s => s.cat === 'elegant').length})` },
+      { id: 'techno',  label: `⚡ Techno (${SHADERS.filter(s => s.cat === 'techno').length})` },
+      { id: 'classic', label: `✦ Classics (${SHADERS.filter(s => s.cat === 'classic').length})` }
+    ] : [
+      { id: 'all',     label: `Todos (${SHADERS.length})` },
+      { id: 'elegant', label: `✨ Elegantes (${SHADERS.filter(s => s.cat === 'elegant').length})` },
+      { id: 'techno',  label: `⚡ Tecno (${SHADERS.filter(s => s.cat === 'techno').length})` },
+      { id: 'classic', label: `✦ Clásicos (${SHADERS.filter(s => s.cat === 'classic').length})` }
+    ];
+
+    let catBar = null;
+    if (chipsWrap && chipsWrap.parentElement) {
+      catBar = document.createElement('div');
+      catBar.className = 'sgm-cat-row';
+      catBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;';
+      chipsWrap.style.maxHeight = '196px';
+      chipsWrap.style.overflowY = 'auto';
+      chipsWrap.style.paddingRight = '4px';
+      catDefs.forEach((c) => {
+        const cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'sgm-preset-btn' + (c.id === activeCat ? ' is-active' : '');
+        cb.style.cssText = 'font-size:0.72rem;padding:0.28rem 0.62rem;';
+        cb.textContent = c.label;
+        cb.dataset.shaderCat = c.id;
+        cb.addEventListener('click', () => {
+          activeCat = c.id;
+          catBar.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b === cb));
+          renderShaderChips();
+        });
+        catBar.appendChild(cb);
+      });
+      chipsWrap.parentElement.insertBefore(catBar, chipsWrap);
+    }
+
     const syncShaderUI = () => {
       const lbl = getShaderLabel(SHADERS[studio.shaderIdx]);
       if (titleEl) titleEl.textContent = lbl.name;
       if (tagEl) tagEl.textContent = lbl.tag;
       if (chipsWrap) {
-        chipsWrap.querySelectorAll('.sgm-chip').forEach((el, i) => {
-          el.classList.toggle('is-active', i === studio.shaderIdx);
-          el.setAttribute('aria-pressed', i === studio.shaderIdx ? 'true' : 'false');
+        chipsWrap.querySelectorAll('.sgm-chip').forEach((el) => {
+          const idx = parseInt(el.dataset.shaderIdx || '-1', 10);
+          el.classList.toggle('is-active', idx === studio.shaderIdx);
+          el.setAttribute('aria-pressed', idx === studio.shaderIdx ? 'true' : 'false');
         });
       }
     };
 
-    if (chipsWrap) {
+    const renderShaderChips = () => {
+      if (!chipsWrap) return;
+      chipsWrap.replaceChildren();
       SHADERS.forEach((sh, i) => {
+        if (activeCat !== 'all' && sh.cat !== activeCat) return;
         const lbl = getShaderLabel(sh);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sgm-chip' + (i === studio.shaderIdx ? ' is-active' : '');
+        btn.dataset.shaderIdx = String(i);
         btn.textContent = lbl.name;
         btn.setAttribute('aria-pressed', i === studio.shaderIdx ? 'true' : 'false');
         btn.addEventListener('click', () => {
@@ -1696,7 +2651,9 @@ void main() {
         });
         chipsWrap.appendChild(btn);
       });
-    }
+    };
+
+    renderShaderChips();
 
     if (prevBtn) prevBtn.addEventListener('click', () => { studio.setShader(studio.shaderIdx - 1); syncShaderUI(); });
     if (nextBtn) nextBtn.addEventListener('click', () => { studio.setShader(studio.shaderIdx + 1); syncShaderUI(); });
@@ -1864,7 +2821,7 @@ void main() {
       '7': {
         title: '07 · Read-Only FFT Telemetry PCM Tap',
         tech: '1024-pt Radix-2 FFT · 28 log bands · 3 AGCs · playAtMs sync',
-        desc: 'Extracts 28 logarithmic bands, 4 musical stems (Kick, Vocal, Snare, Hi-Hat), and L/R Lissajous scope without modifying the audio path, latency-aligned to the 12 HDR shaders, MilkDrop 2, ISF/GLSL Studio, and all 16 skins.'
+        desc: 'Extracts 28 logarithmic bands, 4 musical stems (Kick, Vocal, Snare, Hi-Hat), and L/R Lissajous scope without modifying the audio path, latency-aligned to all 31 HDR shaders, MilkDrop 2, ISF/GLSL Studio, and all 16 skins.'
       }
     } : {
       '1': {
@@ -1900,7 +2857,7 @@ void main() {
       '7': {
         title: '07 · Tap PCM de Telemetría FFT (Solo Lectura)',
         tech: 'FFT Radix-2 1024-pt · 28 bandas · 3 AGCs · playAtMs',
-        desc: 'Extrae sin modificar el audio 28 bandas logarítmicas, 4 canales musicales (Bombo, Voz, Tarola, Platillos) y osciloscopio estéreo L/R sellados con latencia exacta hacia los 12 shaders HDR, MilkDrop 2, Estudio ISF/GLSL y los 16 estilos.'
+        desc: 'Extrae sin modificar el audio 28 bandas logarítmicas, 4 canales musicales (Bombo, Voz, Tarola, Platillos) y osciloscopio estéreo L/R sellados con latencia exacta hacia los 31 shaders HDR, MilkDrop 2, Estudio ISF/GLSL y los 16 estilos.'
       }
     };
     stageBtns.forEach((btn) => {
