@@ -687,7 +687,7 @@
       if (eliteEl) eliteEl.textContent = top.branch.replace('archangel/', '');
 
       if (!poolEl) return;
-      poolEl.innerHTML = '';
+      poolEl.replaceChildren();
 
       antibodies.forEach((ab, idx) => {
         const isElite = idx === 0;

@@ -1131,7 +1131,7 @@
         `).join('');
 
         const neighbors = adjacencyMap.get(spec.index) || [];
-        cardLinks.innerHTML = '';
+        cardLinks.replaceChildren();
         neighbors.forEach(({ neighbor }) => {
           const targetSpec = NODES_SPEC[neighbor];
           const chip = document.createElement('button');

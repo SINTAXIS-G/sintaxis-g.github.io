@@ -331,11 +331,18 @@
 .taint-hop {
   display: inline-block;
   color: var(--text-dim);
+  --stagger-time: 0.45s;
   animation: taint-hop-pulse 2.4s ease-in-out infinite;
 }
-.taint-hop:nth-child(1) { animation-delay: 0s; }
-.taint-hop:nth-child(2) { animation-delay: 0.45s; }
-.taint-hop:nth-child(3) { animation-delay: 0.9s; }
+/* Literal time unit in @supports avoids var() always-parsing-true */
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .taint-hop { animation-delay: calc((sibling-index() - 1) * var(--stagger-time)); }
+}
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .taint-hop:nth-child(1) { animation-delay: 0s; }
+  .taint-hop:nth-child(2) { animation-delay: 0.45s; }
+  .taint-hop:nth-child(3) { animation-delay: 0.9s; }
+}
 @keyframes taint-hop-pulse {
   0%, 70%, 100% { color: var(--text-dim); text-shadow: none; }
   20% { color: var(--accent); text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent); }
@@ -625,6 +632,12 @@
 .faq-item.is-open .faq-q .faq-icon { transform: rotate(45deg); }
 .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease); }
 .faq-item.is-open .faq-a { max-height: 20rem; }
+/* Progressive enhancement: animate to the panel's real intrinsic height instead of a
+   fixed max-height guess, in browsers that support interpolate-size. */
+@supports (interpolate-size: allow-keywords) {
+  .faq-a { max-height: none; block-size: 0; transition: block-size 0.3s var(--ease); }
+  .faq-item.is-open .faq-a { max-height: none; block-size: auto; }
+}
 .faq-a p { color: var(--text-dim); padding: 0 0 var(--space-md); max-width: var(--measure); }
 
 /* ---------- Explorador de analizadores (filtro por categoría) ---------- */

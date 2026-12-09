@@ -1,4 +1,8 @@
 :root {
+  /* Opt-in for CSS to interpolate intrinsic-size keywords (auto, max-content, etc.)
+     during transitions; ignored harmlessly by browsers that don't support it yet. */
+  interpolate-size: allow-keywords;
+
   /* Color — "Sello": violeta-negro y plata del aro metálico del logo real
      (logo-sintaxis-g(-v2).webp), acento cian — el único color que se repite
      igual en TODAS las variantes del logo que existen (el coin recortado y

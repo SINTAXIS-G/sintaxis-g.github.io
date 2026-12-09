@@ -659,7 +659,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     if (linksEl) {
       const neighbors = adjacencyMap.get(spec.index) || [];
-      linksEl.innerHTML = '';
+      linksEl.replaceChildren();
       neighbors.forEach(({ neighbor }) => {
         const targetSpec = NODES_SPEC[neighbor];
         const chip = document.createElement('button');

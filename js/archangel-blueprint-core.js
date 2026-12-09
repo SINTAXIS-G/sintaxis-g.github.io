@@ -2555,7 +2555,9 @@
 
       searchInput.addEventListener('input', performSearch);
       searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') performSearch();
+        // Ignore the confirming Enter keydown of an IME composition (CJK input),
+        // which would otherwise trigger a search mid-conversion.
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) performSearch();
       });
 
       if (searchClear) {

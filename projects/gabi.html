@@ -22,6 +22,9 @@
 
 <style>
   :root{
+    /* Opt-in for CSS to interpolate intrinsic-size keywords during transitions;
+       ignored harmlessly by browsers that don't support it yet. */
+    interpolate-size: allow-keywords;
     --paper: #FAF5EC;
     --paper-deep: #F3EBDA;
     --line: #E3D8C2;
@@ -420,6 +423,12 @@
     max-height: 1200px;
     opacity: 1;
     margin-top: 1.2rem;
+  }
+  /* Progressive enhancement: animate to the panel's real intrinsic height instead of
+     a fixed max-height guess, in browsers that support interpolate-size. */
+  @supports (interpolate-size: allow-keywords) {
+    .rx-panel{ max-height: none; block-size: 0; transition: block-size 0.65s var(--ease), opacity 0.45s var(--ease), margin-top 0.35s ease; }
+    .rx-panel.open{ max-height: none; block-size: auto; }
   }
   .rx-paper-card{
     background: #FFFFFF;

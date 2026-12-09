@@ -617,6 +617,9 @@ body.bp-boot-locked { overflow: hidden; height: 100vh; }
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s var(--ease);
+  /* Lets supporting browsers track which link's target section is in view
+     natively; JS falls back to IntersectionObserver where unsupported. */
+  scroll-target-group: auto;
 }
 .about-toc.is-visible { opacity: 1; pointer-events: auto; }
 .about-toc a {
@@ -629,7 +632,8 @@ body.bp-boot-locked { overflow: hidden; height: 100vh; }
   max-width: 8rem;
 }
 .about-toc a:hover { color: var(--text); }
-.about-toc a.is-active { color: var(--accent); border-color: var(--accent); }
+.about-toc a.is-active,
+.about-toc a:target-current { color: var(--accent); border-color: var(--accent); }
 /* Solo se muestra cuando el margen real entre el borde y la columna de
    contenido (centrada en --content-width) alcanza para no pisar texto. */
 @media (max-width: 1450px) {

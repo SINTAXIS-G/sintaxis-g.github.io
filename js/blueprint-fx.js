@@ -210,16 +210,31 @@ if ('serviceWorker' in navigator) {
   }, { threshold: 0 });
   sectionObserver.observe(section);
 
-  const headObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const match = links.find((l) => l.head === entry.target);
-      if (!match) return;
-      links.forEach((l) => l.link.classList.remove('is-active'));
-      match.link.classList.add('is-active');
-    });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  heads.forEach((h) => headObserver.observe(h));
+  if (CSS.supports('scroll-target-group: auto')) {
+    // Native tracking via scroll-target-group/:target-current (see css/blueprint.css);
+    // just keep aria-current in sync for assistive tech.
+    const syncAriaCurrent = () => {
+      const current = toc.querySelector('a:target-current');
+      links.forEach((l) => l.link.setAttribute('aria-current', l.link === current ? 'true' : 'false'));
+    };
+    syncAriaCurrent();
+    document.addEventListener('scrollend', syncAriaCurrent);
+  } else {
+    const headObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const match = links.find((l) => l.head === entry.target);
+        if (!match) return;
+        links.forEach((l) => {
+          l.link.classList.remove('is-active');
+          l.link.setAttribute('aria-current', 'false');
+        });
+        match.link.classList.add('is-active');
+        match.link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    heads.forEach((h) => headObserver.observe(h));
+  }
 })();
 
 // ============================================================

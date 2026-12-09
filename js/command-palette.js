@@ -111,10 +111,12 @@
   let filtered = ITEMS;
 
   function buildOverlay() {
-    overlay = document.createElement('div');
+    overlay = document.createElement('dialog');
     overlay.className = 'cmdk-overlay';
+    overlay.setAttribute('aria-label', 'Buscar en el sitio');
+    overlay.setAttribute('closedby', 'any');
     overlay.innerHTML = `
-      <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Buscar en el sitio">
+      <div class="cmdk-box">
         <input type="text" class="cmdk-input" placeholder="Buscar sección, artículo, proyecto…" aria-label="Buscar" autocomplete="off">
         <div class="cmdk-list" role="listbox"></div>
         <div class="cmdk-footer">
@@ -127,9 +129,27 @@
     input = overlay.querySelector('.cmdk-input');
     list = overlay.querySelector('.cmdk-list');
 
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) close();
+    // Esc and the native closedby="any" light-dismiss both fire `cancel` first;
+    // intercept it so every close path plays the same fade-out (see requestClose()).
+    overlay.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      requestClose();
     });
+
+    // Fallback outside-click dismiss for browsers without `closedby` support.
+    // Tests the pointer position against the visible box, not e.target, since
+    // the dialog element is also the target for its own margin/backdrop area.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const box = overlay.querySelector('.cmdk-box');
+      let pressedOutside = false;
+      overlay.addEventListener('pointerdown', (e) => {
+        pressedOutside = !box.contains(e.target);
+      });
+      overlay.addEventListener('pointerup', (e) => {
+        if (pressedOutside && !box.contains(e.target)) requestClose();
+      });
+    }
+
     input.addEventListener('input', () => filter(input.value));
     input.addEventListener('keydown', onKeydown);
   }
@@ -200,7 +220,7 @@
   function activate(index) {
     const item = filtered[index];
     if (!item) return;
-    close();
+    requestClose();
     if (window.SGSound) window.SGSound.pop();
 
     if (item.action === 'replay-boot') {
@@ -280,10 +300,10 @@
       if (window.SGSound) window.SGSound.tick();
       updateSelection();
     } else if (e.key === 'Enter') {
+      // Ignore the confirming Enter keydown of an IME composition (CJK input).
+      if (e.isComposing || e.keyCode === 229) return;
       e.preventDefault();
       activate(selectedIndex);
-    } else if (e.key === 'Escape') {
-      close();
     }
   }
 
@@ -292,24 +312,40 @@
     filtered = ITEMS;
     selectedIndex = 0;
     render();
-    overlay.classList.add('is-open');
     input.value = '';
+    overlay.showModal();
+    // Force the entrance transition to play: the dialog becomes visible in this
+    // same task (display:none -> flex via the `open` attribute), so adding
+    // `is-open` has to happen on a later frame or the browser coalesces both
+    // style changes and skips straight to the end state.
+    requestAnimationFrame(() => overlay.classList.add('is-open'));
     input.focus();
     document.body.classList.add('cmdk-locked');
     if (window.SGSound) window.SGSound.tick();
   }
 
-  function close() {
-    if (!overlay) return;
+  function requestClose() {
+    if (!overlay || !overlay.open) return;
     overlay.classList.remove('is-open');
     document.body.classList.remove('cmdk-locked');
+    const box = overlay.querySelector('.cmdk-box');
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      box.removeEventListener('transitionend', finish);
+      if (overlay.open) overlay.close();
+    };
+    box.addEventListener('transitionend', finish);
+    // Safety net in case transitionend never fires (prefers-reduced-motion, etc.)
+    setTimeout(finish, 200);
   }
 
   document.addEventListener('keydown', (e) => {
     const isK = e.key === 'k' || e.key === 'K';
     if ((e.metaKey || e.ctrlKey) && isK) {
       e.preventDefault();
-      if (overlay && overlay.classList.contains('is-open')) close();
+      if (overlay && overlay.open) requestClose();
       else open();
     }
   });

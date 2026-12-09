@@ -83,11 +83,11 @@
       THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
     } catch (e) {
       console.warn('[dep-graph] no se pudo cargar three.js:', e);
-      mount.innerHTML = '';
+      mount.replaceChildren();
       return;
     }
 
-    mount.innerHTML = '';
+    mount.replaceChildren();
 
     const width = mount.clientWidth;
     const height = mount.clientHeight || 420;

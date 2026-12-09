@@ -1809,7 +1809,7 @@ if (chandraRunBtn) {
   if (chandraBisectBtn) {
     chandraBisectBtn.addEventListener('click', () => {
       if (!particles.length) return;
-      const xs = particles.map((p) => p.x).slice().sort((a, b) => a - b);
+      const xs = particles.map((p) => p.x).toSorted((a, b) => a - b);
       const medianX = xs[Math.floor(xs.length / 2)];
       particles.forEach((p) => { p.bisectGroup = p.x <= medianX ? 'a' : 'b'; });
     });
