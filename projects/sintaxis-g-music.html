@@ -414,6 +414,8 @@
     box-shadow: 0 8px 28px rgba(56, 189, 248, 0.28);
     transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
+  .sgm-ms-badge { display: inline-flex; align-items: center; }
+  .sgm-ms-badge::part(img) { height: 46px; border-radius: 8px; }
   .sgm-btn-primary:hover {
     transform: translateY(-1px);
     box-shadow: 0 12px 34px rgba(56, 189, 248, 0.42);
@@ -1423,7 +1425,7 @@
   /* ---- Bloque claro para cualquier amante de la música + notas de descarga ---- */
   .sgm-human-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-top: 1.5rem;
   }
@@ -1431,31 +1433,67 @@
     background: var(--sgm-card);
     border: 1px solid var(--sgm-border);
     border-radius: 16px;
-    padding: 1.2rem 1.25rem;
+    padding: 1.2rem 1.3rem;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.55rem;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
   .sgm-human-card:hover {
     border-color: rgba(56, 189, 248, 0.45);
     transform: translateY(-2px);
   }
+  .sgm-human-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
   .sgm-human-ico {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     line-height: 1;
+    flex: 0 0 auto;
   }
   .sgm-human-card h3 {
-    margin: 0.15rem 0 0;
+    margin: 0;
     font-size: 1.02rem;
     font-weight: 700;
     color: var(--text);
   }
   .sgm-human-card p {
     margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: 0.88rem;
+    line-height: 1.52;
     color: var(--text-dim);
+  }
+  .sgm-human-list {
+    margin: 0.15rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    color: var(--text-dim);
+  }
+  .sgm-human-list li {
+    position: relative;
+    padding-left: 0.95rem;
+  }
+  .sgm-human-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.56em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sgm-cyan, #38bdf8);
+    opacity: 0.85;
+  }
+  .sgm-human-list strong {
+    color: var(--text);
+    font-weight: 600;
   }
   .sgm-human-foot {
     margin-top: 1.35rem;
@@ -1478,6 +1516,26 @@
     padding: 0;
   }
   .sgm-install-note li { margin-bottom: 0.25rem; }
+  .sgm-rating-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.1rem;
+    margin-top: 0.85rem;
+  }
+  .sgm-rating-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .sgm-rating-badge img { display: block; }
+  .sgm-rating-badge small {
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
 
   .sgm-desk-head {
     margin-top: 2.2rem;
@@ -1942,6 +2000,7 @@
   ]
 }
 </script>
+<script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
 </head>
 <body>
 
@@ -2092,39 +2151,82 @@
 
     <div class="sgm-human-grid">
       <article class="sgm-human-card">
-        <div class="sgm-human-ico" aria-hidden="true">🎧</div>
-        <h3>Sonido de estudio + EQ Global para tus otras apps</h3>
-        <p>Reproduce tus archivos MP3, FLAC, M4A, WAV o DSD con ecualizador de estudio, 54 perfiles AutoEQ, omisión inteligente de silencios y <strong>EQ Global en Android</strong> para aplicar tu curva incluso en Spotify, YouTube Music o YouTube.</p>
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">🎧</div><h3>Reproducción y Sonido</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Todos tus archivos sin pérdidas:</strong> reproduce MP3, FLAC, WAV, M4A, OGG, Opus, AIFF y DSD sin pausas (gapless) ni cortes, con crossfade suave y salto inteligente de silencios.</li>
+          <li><strong>Ecualizador y perfiles para tus audífonos:</strong> ajusta el sonido a tu gusto o elige entre decenas de perfiles AutoEQ integrados (54 en Android, 45 en PC), además de Reverb/Slowed, balance estéreo y volumen parejo automático.</li>
+          <li><strong>EQ Global en Android:</strong> aplica tu ecualizador también a Spotify, YouTube Music, YouTube o tu navegador.</li>
+          <li><strong>Control de estudio diario:</strong> Bucle A–B para practicar fragmentos, marcadores de posición, cambio de velocidad/pitch y cambio automático de perfil al conectar Bluetooth o DAC USB.</li>
+        </ul>
       </article>
 
       <article class="sgm-human-card">
-        <div class="sgm-human-ico" aria-hidden="true">🎤</div>
-        <h3>Modo karaoke e IA sin subir tus canciones</h3>
-        <p>Separa la voz y la música de cualquier canción directo en tu equipo para cantar karaoke o dejar solo la voz. Y si estás en tu Wi-Fi con la app de PC abierta, tu cel puede usar la compu para hacerlo mucho más rápido.</p>
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">🩺</div><h3>Doctor de Biblioteca</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Diagnóstico completo (0–100 %):</strong> revisa toda tu colección en segundos para detectar qué falta o está desordenado.</li>
+          <li><strong>Duplicados exactos por audio:</strong> encuentra canciones repetidas aunque tengan distinto nombre y límpialas en lote.</li>
+          <li><strong>Portadas en alta definición:</strong> busca carátulas faltantes en línea o <strong>restaura 4× con IA offline</strong> las que se ven borrosas.</li>
+          <li><strong>Identificador acústico y limpieza:</strong> reconoce canciones sin nombre por huella sonora (sin micrófono), borra basura como <em>(Video Oficial)</em>, edita etiquetas reales MP3/FLAC y respalda todo en 1 clic (+ listas <code>.m3u8</code> y hojas <code>.cue</code>).</li>
+        </ul>
       </article>
 
       <article class="sgm-human-card">
-        <div class="sgm-human-ico" aria-hidden="true">🖼️</div>
-        <h3>Adiós portadas borrosas y títulos sucios</h3>
-        <p>Descarga automáticamente las carátulas originales en alta definición (o mejora las que ya tienes con IA), borra basura como <em>(Video Oficial)</em> y corrige nombres de artistas y álbumes revueltos en un clic.</p>
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">🎤</div><h3>IA Local y Karaoke</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Separa voz y música sin internet:</strong> corre directo en tu celular o PC sin subir jamás tus canciones a servidores.</li>
+          <li><strong>Karaoke en 1 toque:</strong> baja o silencia la voz al instante desde el reproductor o las letras, o deja solo la voz A Capella.</li>
+          <li><strong>Exporta tus pistas:</strong> guarda el instrumental, la voz sola o tu mezcla actual lista para compartir o usar.</li>
+          <li><strong>Aceleración por Wi-Fi (PC Offload):</strong> si tienes la app de PC abierta en casa, tu celular le puede delegar la IA para terminar mucho más rápido.</li>
+        </ul>
       </article>
 
       <article class="sgm-human-card">
-        <div class="sgm-human-ico" aria-hidden="true">🎨</div>
-        <h3>16 estilos visuales (MilkDrop 2 + ISF) y letras que te siguen</h3>
-        <p>Alterna entre portada limpia, <strong>MilkDrop 2</strong> (100 presets), <strong>Estudio ISF/GLSL</strong>, 31 shaders HDR, tornamesa de vinilo con Pitch, cassette retro coleccionable o mesa de mezcla. Incluye letras sincronizadas con ajuste en 1 clic.</p>
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">🎨</div><h3>Visuales, Máscaras y Color Inteligente</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>16 estilos visuales en móvil y 6 decks en PC:</strong> portada limpia, Tornamesa SL-1200, Cassette 90s, VU Vintage, Carrete Nagra, Mesa de Mezcla interactiva, <strong>31 shaders Sinestesia HDR</strong>, <strong>MilkDrop 2</strong> y <strong>Estudio ISF</strong>.</li>
+          <li><strong>Motor Cromático 2.0:</strong> la interfaz se tiñe armónicamente con cada portada (incluyendo modo Platino/Arena para portadas blanco y negro o sepia), o te deja fijar tu color y nivel de atmósfera.</li>
+          <li><strong>Letras que te siguen:</strong> descarga letras sincronizadas automáticamente, ajústalas en 1 clic o importa tus propios archivos <code>.lrc</code>.</li>
+        </ul>
       </article>
 
       <article class="sgm-human-card">
-        <div class="sgm-human-ico" aria-hidden="true">📊</div>
-        <h3>Tu propio «Wrapped» privado cada mes</h3>
-        <p><strong>Sintaxis G Pulse</strong> lleva tus minutos escuchados, tus canciones y artistas #1, tus rachas, tu calendario musical y crea mezclas personalizadas — todo privado y listo para guardar como tarjeta para tus historias.</p>
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">📊</div><h3>Pulse y Tu Radio FM Personal</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Tu propio «Wrapped» privado cada mes:</strong> historial ilimitado sin nube con minutos escuchados, Top artistas y canciones, rachas y listas inteligentes armadas con tu gusto real.</li>
+          <li><strong>Calendario interactivo «Revive tu día»:</strong> toca cualquier fecha para escuchar el resumen de ese día o revivir todas tus sesiones en el orden exacto.</li>
+          <li><strong>Estudio de Tarjetas (7 estilos):</strong> previsualiza en vivo y guarda tarjetas verticales listas para compartir en historias.</li>
+          <li><strong>Radio FM Personal offline:</strong> 6 estaciones generadas con tu biblioteca y locutores de cabina en español e inglés que presentan tus canciones sin voz robótica.</li>
+        </ul>
       </article>
 
       <article class="sgm-human-card">
-        <div class="sgm-human-ico" aria-hidden="true">📡</div>
-        <h3>Celular, PC y bocinas conectados sin cables</h3>
-        <p>Escucha en el cel la música que vive en tu computadora, pásate canciones sueltas o carpetas enteras por Wi-Fi con código QR, o controla las bocinas de tu PC o tu TV desde tu cama.</p>
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">🎉</div><h3>Fiesta, Luces y Multi-Room</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Mesh Audio Multi-Room:</strong> sincroniza varios celulares, PC y Smart TV por Wi-Fi para que todos suenen al unísono en toda la casa.</li>
+          <li><strong>Modo Nocturno Privado:</strong> silencia la TV o bocina principal en 1 toque y sigue escuchando por audífonos en tu celular sin molestar a nadie.</li>
+          <li><strong>Rockola QR para invitados:</strong> tus amigos escanean un QR y piden canciones o mandan reacciones desde su navegador, sin instalar nada.</li>
+          <li><strong>Focos Wi-Fi y Modo Estadio:</strong> sincroniza luces inteligentes (WiZ, Govee, MagicHome) y las pantallas de otros celulares al ritmo exacto del beat.</li>
+        </ul>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">📡</div><h3>Celular, PC y Smart TV en Equipo</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Sintaxis Connect privado:</strong> escucha desde tu celular toda la música guardada en tu PC o bájala offline por Wi-Fi con emparejamiento QR.</li>
+          <li><strong>Wi-Fi Drop y Bocina Remota:</strong> sube canciones desde cualquier navegador a tu teléfono o TV, o controla las bocinas de tu PC y Chromecast desde el sillón.</li>
+          <li><strong>Smart TV / Fire TV con Karaoke de Sala:</strong> interfaz para control remoto con Modo Cine, teleprompter gigante de 3 niveles de karaoke y control desde celulares invitados.</li>
+          <li><strong>Escritorio completo (Win / Mac / Linux):</strong> Mini-Player flotante siempre visible, atajos de teclado, bandeja del sistema y scrobbling opcional (Last.fm / ListenBrainz).</li>
+        </ul>
+      </article>
+
+      <article class="sgm-human-card">
+        <div class="sgm-human-head"><div class="sgm-human-ico" aria-hidden="true">⚡</div><h3>Comodidades del Día a Día</h3></div>
+        <ul class="sgm-human-list">
+          <li><strong>Recortador de Tonos:</strong> corta el fragmento exacto de cualquier canción y úsalo como tono de llamada, alarma, notificación o WhatsApp.</li>
+          <li><strong>Modo Dormir domótico:</strong> baja el volumen suavemente al terminar tu tiempo o canción y apaga automáticamente tus focos Wi-Fi.</li>
+          <li><strong>Modo Auto, Android Auto y StandBy:</strong> controles grandes al volante, navegación nativa en el coche y consola de reloj/tornamesa para tu escritorio con protección OLED.</li>
+          <li><strong>Widget, Tile rápido y Rendimiento Inteligente:</strong> controla tu música desde el panel rápido y deja que la app ajuste la carga gráfica para cuidar tu batería y temperatura.</li>
+        </ul>
       </article>
     </div>
 
@@ -3183,7 +3285,7 @@
     <h2>100 % gratis, sin anuncios, sin cuentas ni suscripciones</h2>
     <p class="lede"><strong class="k-strong">Android, Tablets y Smart TV (v8.0.0 · <code>arm64-v8a</code> y <code>armeabi-v7a</code> TV):</strong> APK Release oficial (R8 minificado + Baseline Profile AOT · <code>44.8 MB</code> teléfonos/tablets 64-bit · <code>34.2 MB</code> Smart TV 32-bit) con <strong>31 shaders Sinestesia HDR</strong>, <strong>Estudio Visual D-Pad + Karaoke Teleprompter 3 líneas + Buscador/Artistas en Smart TV</strong>, <strong>Focos Wi-Fi + Estadio UDP</strong>, <strong>Rockola QR + Mesh Multi-Room</strong> y <strong>Radio FM Personal offline</strong>, <strong>100 % bilingüe ES/EN</strong> con selector integrado, <strong>EQ Global 31 bandas</strong>, <strong>MilkDrop 2 + Estudio ISF/GLSL</strong>, Smart Silence Trim, ONNX Runtime y Real-ESRGAN 4×. Disponible en <strong>HUAWEI AppGallery</strong> y descarga directa.</p>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener">⬇ HUAWEI AppGallery</a>
+      <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener" class="sgm-ms-badge"><img src="../assets/img/sintaxis-g-music-appgallery-badge-es.png" alt="Explóralo en AppGallery" height="46" width="153"></a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.0.0-arm64.apk">APK Android 64-bit (44.8 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.0.0-tv-armeabi-v7a.apk">APK Smart TV / Fire TV 32-bit (34.2 MB)</a>
       <a class="sgm-btn-ghost" href="#sinestesia">↑ Probar Estudio Sinestesia</a>
@@ -3216,7 +3318,7 @@
       </div>
     </div>
     <div class="sgm-cta-row">
-      <a class="sgm-btn-primary" href="https://apps.microsoft.com/detail/9n7j3dqsp06p" target="_blank" rel="noopener">⬇ Microsoft Store (Windows)</a>
+      <ms-store-badge productid="9n7j3dqsp06p" window-mode="full" theme="dark" language="es" class="sgm-ms-badge"></ms-store-badge>
       <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.5.0_aarch64.dmg">⬇ macOS Apple Silicon (.dmg · 19.0 MB)</a>
       <a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/Sintaxis.G.Music_0.5.0_amd64.deb">⬇ Linux Ubuntu/Debian (.deb · 20.9 MB)</a>
     </div>
@@ -3238,6 +3340,17 @@
         <li><strong>macOS (Apple Silicon):</strong> arrastra la app a <em>Aplicaciones</em>; la primera vez ábrela con clic derecho → <em>Abrir</em> (sin notarización comercial de Apple).</li>
         <li><strong>Verificación de integridad:</strong> comprueba cualquier instalador contra las huellas SHA-256 publicadas en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (auditorías públicas previas en VirusTotal disponibles en el release <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.1" target="_blank" rel="noopener"><code>v7.8.1 / v0.3.0</code></a>: 0/67 APK, 0/62 MSI, 0/61 DEB).</li>
       </ul>
+    </div>
+
+    <div class="sgm-install-note">
+      <strong>Clasificación de contenido (IARC):</strong> apto para todo público — sin violencia, sin compras integradas y sin publicidad. Generada automáticamente para Microsoft Store; las mismas respuestas del cuestionario aplican a estas regiones:
+      <div class="sgm-rating-row">
+        <span class="sgm-rating-badge"><img src="../assets/img/sintaxis-g-music-rating-esrb.png" alt="ESRB: EVERYONE" height="68" width="68"><small>EE. UU. / Canadá</small></span>
+        <span class="sgm-rating-badge"><img src="../assets/img/sintaxis-g-music-rating-pegi.png" alt="PEGI 3" height="68" width="68"><small>Europa</small></span>
+        <span class="sgm-rating-badge"><img src="../assets/img/sintaxis-g-music-rating-usk.png" alt="USK ab 0" height="68" width="68"><small>Alemania</small></span>
+        <span class="sgm-rating-badge"><img src="../assets/img/sintaxis-g-music-rating-classind.png" alt="ClassInd: Livre" height="68" width="68"><small>Brasil</small></span>
+        <span class="sgm-rating-badge"><img src="../assets/img/sintaxis-g-music-rating-rars.png" alt="RARS: 0+" height="68" width="68"><small>Rusia</small></span>
+      </div>
     </div>
   </div>
 </section>
