@@ -2549,3 +2549,89 @@ table {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+
+/* ---------- Identidad institucional: hero y mapa de disciplinas ---------- */
+.hero h1 {
+  max-width: 24ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: var(--space-md);
+  position: relative;
+  z-index: 2;
+}
+.hero-actions .featured-link {
+  margin-top: 0;
+}
+.eco-disciplines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+.eco-discipline {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease),
+    background 0.22s var(--ease);
+}
+.eco-discipline:hover {
+  border-color: var(--accent-dim);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  transform: translateY(-3px);
+}
+.eco-discipline h3 {
+  margin: 0 0 0.55rem;
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.eco-discipline p {
+  margin: 0 0 0.8rem;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.eco-discipline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+}
+.eco-discipline-links a {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.eco-discipline-links a:hover,
+.eco-discipline-links a:focus-visible {
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .eco-disciplines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .eco-disciplines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero h1 {
+    max-width: 18ch;
+  }
+  .hero-actions {
+    align-items: stretch;
+  }
+  .hero-actions .featured-link {
+    justify-content: center;
+  }
+}
