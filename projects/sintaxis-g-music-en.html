@@ -441,6 +441,102 @@
     background: rgba(56, 189, 248, 0.12);
   }
 
+  /* ---- Architecture APK download cards ---- */
+  .sgm-apk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1.35rem;
+  }
+  .sgm-apk-card {
+    --apk-accent: #34d399;
+    --apk-border: rgba(52, 211, 153, 0.42);
+    --apk-glow: rgba(52, 211, 153, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.74rem 0.95rem 0.74rem 0.78rem;
+    border-radius: 14px;
+    background: linear-gradient(155deg, rgba(18, 24, 36, 0.96), rgba(10, 14, 22, 0.98));
+    border: 1.5px solid var(--apk-border);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .sgm-apk-card.is-primary {
+    --apk-accent: #34d399;
+    --apk-border: rgba(52, 211, 153, 0.88);
+    --apk-glow: rgba(52, 211, 153, 0.24);
+    box-shadow: 0 10px 28px rgba(52, 211, 153, 0.12), inset 0 1px 0 rgba(52, 211, 153, 0.16);
+  }
+  .sgm-apk-card.is-tv {
+    --apk-accent: #38bdf8;
+    --apk-border: rgba(56, 189, 248, 0.42);
+    --apk-glow: rgba(56, 189, 248, 0.20);
+  }
+  .sgm-apk-card.is-uni {
+    --apk-accent: #a78bfa;
+    --apk-border: rgba(167, 139, 250, 0.38);
+    --apk-glow: rgba(167, 139, 250, 0.20);
+  }
+  .sgm-apk-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--apk-accent);
+    box-shadow: 0 14px 34px var(--apk-glow);
+  }
+  .sgm-apk-chip {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+  .sgm-apk-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 0.12rem;
+    text-align: left;
+  }
+  .sgm-apk-tag {
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--apk-accent);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sgm-apk-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #f3f5f9;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  .sgm-apk-sub {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--text-dim);
+    line-height: 1.25;
+  }
+  .sgm-apk-dl {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--apk-accent);
+    opacity: 0.9;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+  .sgm-apk-card:hover .sgm-apk-dl {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .sgm-apk-grid { grid-template-columns: 1fr; max-width: 440px; }
+  }
+
   /* ---- Hero telemetry bento card ---- */
   .sgm-hero-spec {
     background: linear-gradient(160deg, rgba(16, 22, 36, 0.92), rgba(9, 12, 20, 0.96));
@@ -1893,8 +1989,8 @@
       "@id": "https://sintaxisg.com/projects/sintaxis-g-music.html#software",
       "name": "Sintaxis G Music",
       "alternateName": ["Sintaxis G Music Player", "Sintaxis Connect"],
-      "softwareVersion": "8.3.0 (Android / Smart TV) / 0.7.0 (Windows) / 0.6.0 (macOS / Linux)",
-      "dateModified": "2026-12-14",
+      "softwareVersion": "8.4.0 (Android / Smart TV) / 0.7.0 (Windows) / 0.6.0 (macOS / Linux)",
+      "dateModified": "2026-12-18",
       "description": "100% free, ad-free offline local music player for Android (HUAWEI AppGallery & APK), Windows, macOS (Apple Silicon), and Linux: native C++17 Oboe 64-bit & Rust 32-bit float Mastering DSP (Dynamic EQ, LR4 Multiband, FIR Convolver, DSD64-512), system-wide Global EQ for other Android apps, offline AI vocal/stem separation (UVR5), HD artwork + Real-ESRGAN 4x, Perceptual Chromatic Engine 2.0, 3-second hardware benchmark + Pure Audio mode, 16 skins with MilkDrop 2, ISF/GLSL Studio & 31 Synesthesia HDR shaders, Dual-Booth offline FM Radio (245 clips), LAN Wi-Fi Smart Lights + Stadium UDP, Party QR Jukebox, N:N Mesh Multi-Room, Chromaprint Auto-Identifier, synced lyrics, Pulse 2.0 (SQLite WAL + 7-style Poster Studio + Relive Your Day), and private TLS 1.3 Wi-Fi sync (Sintaxis Connect).",
       "applicationCategory": "MusicApplication",
       "applicationSubCategory": "Offline Audio Player",
@@ -1905,7 +2001,7 @@
       "sameAs": [
         "https://appgallery.huawei.com/app/C120076065",
         "https://apps.microsoft.com/detail/9n7j3dqsp06p",
-        "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.3.0"
+        "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.4.0"
       ],
       "image": "https://sintaxisg.com/assets/img/og-sintaxis-g-music.jpg",
       "inLanguage": "en",
@@ -1958,7 +2054,7 @@
           "name": "How do I install Sintaxis G Music on Android (AppGallery or direct APK)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can install it directly from HUAWEI AppGallery (https://appgallery.huawei.com/app/C120076065) or download the signed official SintaxisGMusic-v8.3.0-arm64.apk below and open it from Downloads (enable Install unknown apps once for your browser)."
+            "text": "You can install it directly from HUAWEI AppGallery (https://appgallery.huawei.com/app/C120076065) or download the signed official SintaxisGMusic-v8.4.0-arm64.apk below and open it from Downloads (enable Install unknown apps once for your browser)."
           }
         },
         {
@@ -2049,7 +2145,7 @@
         <div class="sgm-brand-row">
           <img src="../assets/img/sintaxis-g-music-logo-512.webp" alt="Sintaxis G Music logo" class="sgm-logo" width="512" height="512">
           <div>
-            <p class="sgm-eyebrow">v8.3.0 (Android &amp; Smart TV) · v0.7.0 (Windows) · v0.6.0 (macOS / Linux) · Bilingual EN/ES</p>
+            <p class="sgm-eyebrow">v8.4.0 (Android &amp; Smart TV) · v0.7.0 (Windows) · v0.6.0 (macOS / Linux) · Bilingual EN/ES</p>
             <h1>Sintaxis G Music</h1>
           </div>
         </div>
@@ -2074,7 +2170,7 @@
           <a class="sgm-btn-ghost" href="#synesthesia">✦ Try Live WebGL Shaders</a>
           <a class="sgm-btn-ghost" href="#benchmarks">Hardware Benchmarks</a>
         </div>
-        <p class="sgm-dl-micro"><strong>Available on <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener" style="color:var(--sgm-emerald);">HUAWEI AppGallery</a> &amp; <a href="https://apps.microsoft.com/detail/9n7j3dqsp06p" target="_blank" rel="noopener" style="color:var(--accent);">Microsoft Store</a></strong> or direct download: Android / Smart TV APK (<code>53.6 MB</code> · TV <code>42.9 MB</code>) · Windows <code>.msi</code> / <code>.exe</code> · macOS Apple Silicon <code>.dmg</code> · Linux <code>.deb</code> / <code>AppImage</code> · <strong>100% Bilingual English &amp; Spanish UI</strong>. <a href="#faq" style="color:var(--accent);">Quick guide</a>.</p>
+        <p class="sgm-dl-micro"><strong>Available on <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener" style="color:var(--sgm-emerald);">HUAWEI AppGallery</a> &amp; <a href="https://apps.microsoft.com/detail/9n7j3dqsp06p" target="_blank" rel="noopener" style="color:var(--accent);">Microsoft Store</a></strong> or direct download: Android / Smart TV APK (<code>54.5 MB</code> · TV <code>43.9 MB</code> · Universal <code>80.5 MB</code>) · Windows <code>.msi</code> / <code>.exe</code> · macOS Apple Silicon <code>.dmg</code> · Linux <code>.deb</code> / <code>AppImage</code> · <strong>100% Bilingual English &amp; Spanish UI</strong>. <a href="#faq" style="color:var(--accent);">Quick guide</a>.</p>
       </div>
 
       <aside class="sgm-hero-showcase" aria-label="Real screenshots of Sintaxis G Music on Desktop and Android">
@@ -2090,24 +2186,24 @@
           </div>
           <a class="sgm-phone" href="#screenshots" aria-label="View full real screenshot gallery">
             <div class="sgm-phone-screen-wrap">
-              <img class="sgm-phone-screen" src="../assets/img/sintaxis-g-music-hero-android-horizonte.webp" alt="Sintaxis G Music Android v8.3.0 running the same track in Synesthesia Synth Horizon mode" width="720" height="1440">
+              <img class="sgm-phone-screen" src="../assets/img/sintaxis-g-music-hero-android-horizonte.webp" alt="Sintaxis G Music Android v8.4.0 running the same track in Synesthesia Synth Horizon mode" width="720" height="1440">
             </div>
           </a>
         </div>
         <div class="sgm-changelog-mini">
-          <strong>What’s new (Dec 14, 2026) · Android / TV v8.3.0 + Windows v0.7.0:</strong>
+          <strong>What’s new (Dec 18, 2026) · Android / TV v8.4.0 + Windows v0.7.0:</strong>
           <ul>
-            <li><strong>Android &amp; Smart TV v8.3.0:</strong> <strong>Minimalist Edge-to-Edge Pure Cover</strong> (pre-baked feathered alpha edges <code>0 ms</code> GPU, 3 independent collapsible menus, auto-marquee titles &amp; <strong>horizontal Live Lyrics karaoke</strong> sweeping left → right), <strong>single-window Immersive Lyrics 3.0</strong> (<strong>28× lower RenderThread CPU</strong> + <strong>Whisper INT8</strong>), <strong>Library Doctor batch name cleaner</strong> + Deezer fallback, and lifecycle-gated 1024-pt FFT shutdown.</li>
+            <li><strong>Android &amp; Smart TV v8.4.0:</strong> brand-new <strong>SINTAXIS RTR-1 Reel-to-Reel</strong> skin (horizontal studio deck + vertical Revox layout), <strong>100% centered phone landscape</strong> with thin side rail &amp; left-stage optical framing across all <strong>31 Synesthesia shaders</strong>, <strong>MilkDrop 2</strong> &amp; <strong>ISF Studio</strong>, <strong>4-tab Music-first Home</strong>, <strong>multi-select playlists</strong>, official artist portraits in <strong>Pulse 2.0</strong>, <strong>Tag Editor+ multi-ID</strong> persistence, and 16 KB page-aligned builds (<code>arm64-v8a</code>, <code>armeabi-v7a</code> &amp; <code>Universal</code>).</li>
             <li><strong>Windows v0.7.0 (Microsoft Store + .msi / .exe):</strong> <strong>DirectML GPU-accelerated AI Studio</strong>, <strong>Zero-RAM Tray (~20 MB)</strong>, <strong>docked Cyber Telemetry Monitor</strong>, <strong>100% offline Forensics Lab</strong>, <strong>Identifier 2.0</strong>, <strong>Lyrics 2.0</strong>, <strong>Open Radio + OpenSubsonic</strong>, lock-free FIR Convolver, 0 ms lag EQ writes &amp; <strong>1-Click SHA-256 Backup</strong> (<code>161/161</code> Desktop tests).</li>
           </ul>
           <div class="sgm-changelog-foot">
-            <span>APK 53.6 MB · TV 42.9 MB · Win v0.7.0</span>
+            <span>APK 54.5 MB · TV 43.9 MB · Universal 80.5 MB</span>
             <span><a href="#changelog">Changelog</a> · <a href="#screenshots">23 captures ↓</a></span>
           </div>
         </div>
       </aside>
     </div>
-    <p class="bp-caption">SYSTEM: <b>SINTAXIS G MUSIC</b> · ANDROID / TV v8.3.0 (C++17 / OPENGL ES HDR) + DESKTOP v0.7.0 (RUST / TAURI V2)</p>
+    <p class="bp-caption">SYSTEM: <b>SINTAXIS G MUSIC</b> · ANDROID / TV v8.4.0 (C++17 / OPENGL ES HDR) + DESKTOP v0.7.0 (RUST / TAURI V2)</p>
   </div>
 </header>
 
@@ -2636,8 +2732,8 @@
     <!-- PANEL 1: 6 LOCAL PLAYERS -->
     <div class="sgm-bench-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
       <div class="sgm-bench-subhead">
-        <h3>A · v8.3.0 feature matrix vs. the top 5 local players (53.6 MB APK)</h3>
-        <span>Capabilities updated to v8.3.0 (Dec 14, 2026 · includes 8.4 MB of 245 embedded FM studio clips) · Live RAM/CPU/startup measurements in B, C &amp; Streaming tab come from the audited v7.8.1 hardware baseline (Dec 4, 2026)</span>
+        <h3>A · v8.4.0 feature matrix vs. the top 5 local players (54.5 MB APK)</h3>
+        <span>Capabilities updated to v8.4.0 (Dec 18, 2026 · includes 9.0 MB of 245 embedded FM studio clips) · Live RAM/CPU/startup measurements in B, C &amp; Streaming tab come from the audited v7.8.1 hardware baseline (Dec 4, 2026)</span>
       </div>
 
       <div class="sgm-table-wrap">
@@ -2645,7 +2741,7 @@
           <thead>
             <tr>
               <th>Real capability</th>
-              <th class="is-sgm">Sintaxis G Music<br><small>v8.3.0 · Free</small></th>
+              <th class="is-sgm">Sintaxis G Music<br><small>v8.4.0 · Free</small></th>
               <th>Poweramp<br><small>b1035 · Paid</small></th>
               <th>Musicolet<br><small>6.14.1 · Freemium</small></th>
               <th>foobar2000<br><small>2.26.3 · Free</small></th>
@@ -3013,7 +3109,7 @@
             </tr>
             <tr>
               <td><strong>APK Size / Threads / Views</strong></td>
-              <td class="sgm-win">43.8 MB (v7.8.1; 53.6 MB in v8.3.0 incl. 8.4 MB FM) / 54 / 13</td>
+              <td class="sgm-win">43.8 MB (v7.8.1; 54.5 MB in v8.4.0 incl. 9.0 MB FM) / 54 / 13</td>
               <td>134 MiB / 233 / 481</td>
               <td>80 MiB / 158 / 658</td>
             </tr>
@@ -3035,9 +3131,9 @@
 <!-- 8. DESKTOP APP + SINTAXIS CONNECT -->
 <section class="proj-block" id="connect">
   <div class="wrap">
-    <p class="section-label">08 · Phone + TV + PC Ecosystem · Available Today (Android / TV v8.3.0 + Windows v0.7.0)</p>
+    <p class="section-label">08 · Phone + TV + PC Ecosystem · Available Today (Android / TV v8.4.0 + Windows v0.7.0)</p>
     <h2>Native Rust + Tauri v2 Desktop App &amp; Private Wi-Fi Sync</h2>
-    <p class="lede">Available now for <strong>Windows (v0.7.0), macOS Apple Silicon (v0.6.0), and Linux (v0.6.0)</strong>: native audio/DSP/AI engine written in <strong>Rust</strong> with a <strong>Tauri v2 / WebGL</strong> UI (<code>99,097 LOC</code> · <code>161</code> tests). <strong>Windows v0.7.0</strong> adds <strong>DirectML GPU AI Studio</strong>, <strong>Zero-RAM Tray (~20 MB)</strong>, <strong>docked Cyber Monitor</strong>, <strong>offline Forensics Lab</strong>, <strong>Identifier 2.0 + Lyrics 2.0</strong>, <strong>Open Radio + OpenSubsonic</strong> &amp; <strong>1-Click SHA-256 Backup</strong> on top of the cross-platform core (Perceptual Chromatic Engine 2.0, Pulse 2.0 SQLite WAL, N:N Mesh Audio, Dual-Booth FM, 31 HDR shaders &amp; frameless Mini-Player), pairing with Android / TV <strong>v8.3.0</strong> over <strong>private TLS 1.3 LAN</strong>.</p>
+    <p class="lede">Available now for <strong>Windows (v0.7.0), macOS Apple Silicon (v0.6.0), and Linux (v0.6.0)</strong>: native audio/DSP/AI engine written in <strong>Rust</strong> with a <strong>Tauri v2 / WebGL</strong> UI (<code>99,097 LOC</code> · <code>161</code> tests). <strong>Windows v0.7.0</strong> adds <strong>DirectML GPU AI Studio</strong>, <strong>Zero-RAM Tray (~20 MB)</strong>, <strong>docked Cyber Monitor</strong>, <strong>offline Forensics Lab</strong>, <strong>Identifier 2.0 + Lyrics 2.0</strong>, <strong>Open Radio + OpenSubsonic</strong> &amp; <strong>1-Click SHA-256 Backup</strong> on top of the cross-platform core (Perceptual Chromatic Engine 2.0, Pulse 2.0 SQLite WAL, N:N Mesh Audio, Dual-Booth FM, 31 HDR shaders &amp; frameless Mini-Player), pairing with Android / TV <strong>v8.4.0</strong> over <strong>private TLS 1.3 LAN</strong>.</p>
     <div class="pillars">
       <div class="pillar">
         <div class="name">64-bit Mastering DSP + DSD512 + MilkDrop 2 / ISF / Synesthesia</div>
@@ -3188,7 +3284,7 @@
       <aside class="sgm-hero-spec" aria-label="Verified technical telemetry">
         <div class="sgm-spec-top">
           <span>AUDITED TELEMETRY · ECOSYSTEM</span>
-          <span class="sgm-spec-badge">Android / TV v8.3.0 · Windows v0.7.0</span>
+          <span class="sgm-spec-badge">Android / TV v8.4.0 · Windows v0.7.0</span>
         </div>
         <div class="sgm-stat-grid">
           <div class="sgm-stat">
@@ -3204,8 +3300,8 @@
             <span>Playing RAM (76.9 MB cold · idle auto-trim)</span>
           </div>
           <div class="sgm-stat">
-            <strong>53.6 <em>MB</em></strong>
-            <span>arm64 APK · TV 42.9 MB · 1,233 EN/ES strings</span>
+            <strong>54.5 <em>MB</em></strong>
+            <span>arm64 APK · TV 43.9 MB · 1,415 EN/ES strings</span>
           </div>
           <div class="sgm-stat">
             <strong>230,365 <em>LOC</em></strong>
@@ -3234,7 +3330,7 @@
       </div>
       <div class="pillar">
         <div class="name">Integrity, clean CI builds &amp; security</div>
-        <p>Desktop installers are compiled directly on clean GitHub Actions runners and every <strong>v8.3.0 / v0.7.0</strong> binary ships with verifiable hashes in <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (Android) and <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/SHA256SUMS.txt"><code>v8.2.3/SHA256SUMS.txt</code></a> (Windows) / <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.1.0/SHA256SUMS.txt"><code>v8.1.0/SHA256SUMS.txt</code></a> (macOS/Linux). The linked public VirusTotal scans (0/67 APK, 0/62 MSI, 0/61 DEB) cover the prior audited <strong>v7.8.1 / v0.3.0</strong> release. Security reports via <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
+        <p>Desktop installers are compiled directly on clean GitHub Actions runners and every <strong>v8.4.0 / v0.7.0</strong> binary ships with verifiable hashes in <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (Android) and <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/SHA256SUMS.txt"><code>v8.2.3/SHA256SUMS.txt</code></a> (Windows) / <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.1.0/SHA256SUMS.txt"><code>v8.1.0/SHA256SUMS.txt</code></a> (macOS/Linux). The linked public VirusTotal scans (0/67 APK, 0/62 MSI, 0/61 DEB) cover the prior audited <strong>v7.8.1 / v0.3.0</strong> release. Security reports via <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
       </div>
       <div class="pillar">
         <div class="name">Auditable, reproducible benchmarks</div>
@@ -3260,7 +3356,7 @@
       </details>
       <details class="sgm-faq-item">
         <summary>How do I install Sintaxis G Music on Android (AppGallery or direct APK)?</summary>
-        <p>Two official options: install from <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener"><strong>HUAWEI AppGallery</strong></a> (best opened on mobile/Huawei devices; some desktop browsers redirect AppGallery web links to the generic portal), or download <code>SintaxisGMusic-v8.3.0-arm64.apk</code> below and open it from <em>Downloads</em>. For direct APK installs, Android asks to enable <em>“Install unknown apps”</em> once for your browser; grant audio access on first launch and you’re playing in <strong>5 taps</strong>.</p>
+        <p>Two official options: install from <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener"><strong>HUAWEI AppGallery</strong></a> (best opened on mobile/Huawei devices; some desktop browsers redirect AppGallery web links to the generic portal), or download <code>SintaxisGMusic-v8.4.0-arm64.apk</code> below and open it from <em>Downloads</em>. For direct APK installs, Android asks to enable <em>“Install unknown apps”</em> once for your browser; grant audio access on first launch and you’re playing in <strong>5 taps</strong>.</p>
       </details>
       <details class="sgm-faq-item">
         <summary>What platforms are supported, and what language is the app UI in?</summary>
@@ -3271,7 +3367,8 @@
         <p>Without paid commercial code-signing certificates, Windows SmartScreen and macOS show a generic unrecognized developer prompt (Windows: <em>More info → Run anyway</em>; macOS: right-click → <em>Open</em> on first launch). All desktop builds compile directly on clean GitHub Actions runners and you can verify every file against <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
       </details>
       <details class="sgm-faq-item" id="changelog">
-        <summary>Release Changelog (v8.3.0 / v0.7.0 → v7.8.1 / v0.3.0)</summary>
+        <summary>Release Changelog (v8.4.0 / v0.7.0 → v7.8.1 / v0.3.0)</summary>
+        <p><strong>Android / Smart TV v8.4.0 (Dec 18, 2026):</strong> complete redesign of the <strong>SINTAXIS RTR-1 Reel-to-Reel</strong> skin (horizontal studio deck + vertical Revox layout), <strong>100% vertically centered phone landscape</strong> via a slim <code>38 dp</code> side rail plus left-stage optical framing (<code>x = 26%</code>) across all <strong>31 Synesthesia GPU shaders</strong> (<code>uFocusOffsetX</code>), <strong>MilkDrop 2</strong> (clean overscan) and <strong>ISF / GLSL Studio</strong>; new <strong>4-tab Music-first Home</strong> with synchronous compact search; <strong>multi-select playlists</strong>, official artist portraits in <strong>Pulse 2.0</strong> &amp; shareable posters, <strong>Tag Editor+ multi-ID</strong> with real disk persistence, 1-line karaoke, <strong>built-in AcoustID Chromaprint key</strong>, verified <strong>16 KB ELF/ZIP alignment</strong> (7/7 <code>.so</code> at <code>0x4000</code>), Global EQ R8 serializer rules, and dedicated 3-ABI releases (<code>arm64-v8a</code>, <code>armeabi-v7a</code> &amp; <code>Universal</code>).</p>
         <p><strong>Android / Smart TV v8.3.0 (Dec 14, 2026):</strong> <strong>Minimalist Edge-to-Edge Pure Cover</strong> with pre-baked feathered alpha edges (<code>createFeatheredEdgeCover</code>, <code>0 ms</code> GPU/frame) over an album chromatic bridge, <strong>3 independent collapsible menus</strong> (<code>⋯</code> top bar, <code>⌄</code> control chips &amp; <code>⌃</code> Liquid Glass dock), and <strong>auto-marquee</strong> scrolling titles/artists (<code>0</code> wakeups when paused); <strong>horizontal Live Lyrics (Karaoke Combo)</strong> sliding horizontally with left → right progressive illumination, synced auto-pan on long verses, silent LRCLIB offline caching &amp; 1-tap launch into <strong>Lyrics 3.0</strong>; <strong>single-window Immersive Lyrics 3.0</strong> (<code>48×48</code> 2-pass backdrop with luminance-adaptive veil, smooth progressive blur, <strong>28× lower RenderThread CPU</strong> &amp; <strong>7× lower Mali GPU</strong> on RMX3760 + opt-in <strong>Whisper INT8</strong>); <strong>Library Doctor batch name cleaner (<code>Nombres</code>)</strong> with Before → After previews; public <strong>Deezer Search API</strong> fallback in Auto-Identifier 2.0 and lifecycle-gated 1024-pt FFT shutdown; <strong>365/365 passing tests</strong> (204 Android + 161 Rust).</p>
         <p><strong>Windows Desktop v0.7.0 (Dec 14, 2026 · Microsoft Store &amp; Direct Download):</strong> <strong>DirectML GPU-accelerated local AI Studio</strong> (UVR5 MDX-Net stem separation &amp; Real-ESRGAN 4× cover upscaling), <strong>Zero-RAM Tray (~20 MB)</strong> with dark titlebar and flicker-free restore, <strong>docked Cyber Telemetry Monitor</strong> (live CPU, RAM, GPU &amp; audio engine stats), <strong>100% offline Forensics Lab</strong> (fake lossless/transcode detection &amp; acoustic duplicate finder), <strong>Identifier 2.0</strong> + <strong>Lyrics 2.0</strong>, <strong>Open Radio + OpenSubsonic client</strong>, lock-free FIR Convolver swaps, coalesced 0 ms lag EQ/output-profile writes, <strong>1-Click SHA-256 Backup</strong> + built-in update checker, and <strong>Obsidian-branded</strong> LZMA web installers; <strong>161/161 passing Desktop tests</strong> (0 warnings).</p>
         <p><strong>Android / Smart TV v8.2.3 (Dec 14, 2026):</strong> <strong>proactive automatic RAM management (<code>AutoRamTrimPolicy</code>)</strong> trimming unused L1 thumbnails after 45 s paused (0 wakeups) or 90 s library idle while keeping current/next/previous tracks hot, plus instant release on skin switch &amp; Pulse Studio close; <strong>Lyrics 2.0</strong> (Enhanced LRC word-by-word karaoke, in-app <code>.lrc</code> editor with live stamping, <code>[offset:ms]</code> sync, candidate picker &amp; <code>api.lyrics.ovh</code> fallback); <strong>Metadata Identifier 2.0</strong> (binary ISRC reader + Top-5 candidate picker); deep hardening across Cast v2 (anti-Slowloris, persistent TOFU, strict Protobuf), USB DAC DSP (C++17 native unless explicit Bit-Perfect bypass), AI (strict thermal guard, transactional ONNX validation &amp; WAV soft-limiter), atomic MP3/FLAC tag writes, Pulse 2.0 (unified <code>TrackResolver</code>), and Library identity (canonical path dedupe, comma-protected band names &amp; Various Artists); <strong>364/364 passing tests</strong> (203 Android + 161 Rust).</p>
@@ -3289,11 +3386,50 @@
   <div class="wrap">
     <p class="section-label">12 · Free Direct Download</p>
     <h2>100% free, zero ads, zero accounts, zero subscriptions</h2>
-    <p class="lede"><strong class="k-strong">Android, Tablets &amp; Smart TV (v8.3.0 · <code>arm64-v8a</code> &amp; <code>armeabi-v7a</code> TV):</strong> official signed Release APKs (R8 minified + AOT Baseline Profile · <code>53.6 MB</code> 64-bit phones/tablets · <code>42.9 MB</code> 32-bit Smart TV, incl. 8.4 MB of 245 FM studio clips) with <strong>Minimalist Edge-to-Edge Pure Cover (3 collapsible menus + horizontal Live Lyrics karaoke + auto-marquee)</strong>, <strong>single-window Immersive Lyrics 3.0 (28× lower CPU + Whisper INT8)</strong>, <strong>Library Doctor batch name cleaner</strong>, <strong>proactive automatic RAM management</strong>, <strong>Metadata Identifier 2.0 (ISRC + Chromaprint + Deezer)</strong>, <strong>Pulse 2.0 (SQLite WAL + 7-style Poster Studio + Relive Your Day)</strong>, <strong>Perceptual Chromatic Engine 2.0</strong>, <strong>3 s Hardware Benchmark + Pure Audio</strong>, <strong>31 Synesthesia HDR shaders</strong>, <strong>TV Visual Studio + 3-line Karaoke</strong>, <strong>LAN Wi-Fi Lights + Stadium UDP</strong>, <strong>Party QR + Mesh Multi-Room</strong>, <strong>Dual-Booth offline FM Radio</strong>, <strong>100% Bilingual EN/ES</strong>, <strong>31-band Global EQ</strong>, <strong>MilkDrop 2 + ISF/GLSL Studio</strong>, ONNX Runtime &amp; Real-ESRGAN 4×. Available on <strong>HUAWEI AppGallery</strong> and direct APK download.</p>
-    <div class="sgm-cta-row">
+    <p class="lede"><strong class="k-strong">Android, Tablets &amp; Smart TV (v8.4.0 · <code>arm64-v8a</code>, <code>armeabi-v7a</code> TV &amp; <code>Universal</code>):</strong> official signed Release APKs (R8 minified + AOT Baseline Profile + 16 KB aligned · <code>54.5 MB</code> 64-bit phones/tablets · <code>43.9 MB</code> 32-bit Smart TV · <code>80.5 MB</code> Universal) with <strong>SINTAXIS RTR-1 Reel-to-Reel</strong>, <strong>100% centered phone landscape (Synesthesia + MilkDrop 2 + ISF + 16 skins)</strong>, <strong>Music-first Home</strong>, <strong>multi-select playlists</strong>, <strong>Edge-to-Edge Pure Cover</strong>, <strong>Lyrics 3.0 + Whisper INT8</strong>, <strong>Tag Editor+ multi-ID + Chromaprint</strong>, <strong>Pulse 2.0 with official artist portraits</strong>, <strong>Perceptual Chromatic Engine 2.0</strong>, <strong>31 Synesthesia HDR shaders</strong>, <strong>LAN Wi-Fi Lights + Stadium UDP</strong>, <strong>Party QR + Mesh Multi-Room</strong>, <strong>Dual-Booth offline FM Radio</strong>, <strong>100% Bilingual EN/ES</strong>, <strong>31-band Global EQ</strong>, ONNX Runtime &amp; Real-ESRGAN 4×.</p>
+    <div class="sgm-apk-grid" role="group" aria-label="Direct APK download by architecture">
+      <a class="sgm-apk-card is-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.4.0-arm64.apk" aria-label="Download recommended Android 64-bit APK, arm64-v8a, 54.5 MB">
+        <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M16 4V11M16 49V56M4 16H11M49 16H56M25 4V11M25 49V56M4 25H11M49 25H56M35 4V11M35 49V56M4 35H11M49 35H56M44 4V11M44 49V56M4 44H11M49 44H56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:#34d399"/>
+          <rect x="11" y="11" width="38" height="38" rx="8" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-width="1.6"/>
+          <text x="30" y="30" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#34d399">64</text>
+        </svg>
+        <span class="sgm-apk-meta">
+          <span class="sgm-apk-tag">Recommended · Phones &amp; Tablets</span>
+          <span class="sgm-apk-title">Android 64-bit</span>
+          <span class="sgm-apk-sub">arm64-v8a · 54.5 MB · v8.4.0</span>
+        </span>
+        <svg class="sgm-apk-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 18v2h16v-2"/></svg>
+      </a>
+      <a class="sgm-apk-card is-tv" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.4.0-tv-armeabi-v7a.apk" aria-label="Download Android TV and 32-bit APK, armeabi-v7a, 43.9 MB">
+        <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M16 4V11M16 49V56M4 16H11M49 16H56M25 4V11M25 49V56M4 25H11M49 25H56M35 4V11M35 49V56M4 35H11M49 35H56M44 4V11M44 49V56M4 44H11M49 44H56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:#38bdf8" opacity=".88"/>
+          <rect x="11" y="11" width="38" height="38" rx="8" fill="#38bdf8" fill-opacity=".09" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="30" y="30" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#38bdf8">32</text>
+        </svg>
+        <span class="sgm-apk-meta">
+          <span class="sgm-apk-tag">Smart TV · Fire TV · 32-bit</span>
+          <span class="sgm-apk-title">Android TV / 32-bit</span>
+          <span class="sgm-apk-sub">armeabi-v7a · 43.9 MB · v8.4.0</span>
+        </span>
+        <svg class="sgm-apk-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 18v2h16v-2"/></svg>
+      </a>
+      <a class="sgm-apk-card is-uni" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.4.0-universal.apk" aria-label="Download Universal APK for all Android devices, ARM64 + ARMv7, 80.5 MB">
+        <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M16 4V11M16 49V56M4 16H11M49 16H56M25 4V11M25 49V56M4 25H11M49 25H56M35 4V11M35 49V56M4 35H11M49 35H56M44 4V11M44 49V56M4 44H11M49 44H56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:#a78bfa" opacity=".88"/>
+          <rect x="11" y="11" width="38" height="38" rx="8" fill="#a78bfa" fill-opacity=".09" stroke="#a78bfa" stroke-width="1.6"/>
+          <text x="30" y="30" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">U</text>
+        </svg>
+        <span class="sgm-apk-meta">
+          <span class="sgm-apk-tag">Not sure? · All Android</span>
+          <span class="sgm-apk-title">Universal APK</span>
+          <span class="sgm-apk-sub">ARM64 + ARMv7 · 80.5 MB · v8.4.0</span>
+        </span>
+        <svg class="sgm-apk-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 18v2h16v-2"/></svg>
+      </a>
+    </div>
+    <div class="sgm-cta-row" style="margin-top:1.05rem;">
       <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener" class="sgm-ms-badge"><img src="../assets/img/sintaxis-g-music-appgallery-badge-en.png" alt="Explore it on AppGallery" height="46" width="153"></a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.3.0-arm64.apk">Android 64-bit APK (53.6 MB)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.3.0-tv-armeabi-v7a.apk">Smart TV / Fire TV 32-bit APK (42.9 MB)</a>
       <a class="sgm-btn-ghost" href="#synesthesia">↑ Try Live WebGL Studio</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad-en.html">Privacy Policy (EN)</a>
     </div>
@@ -3304,8 +3440,8 @@
     <div class="sgm-platform-strip" aria-label="Supported architectures">
       <div class="sgm-platform-item">
         <strong>Android &amp; Smart TV</strong>
-        <span>arm64-v8a &amp; armeabi-v7a TV · 8.0+</span>
-        <small>AppGallery &amp; Direct APKs (v8.3.0)</small>
+        <span>arm64-v8a · armeabi-v7a · Universal</span>
+        <small>AppGallery &amp; Direct APKs (v8.4.0)</small>
       </div>
       <div class="sgm-platform-item">
         <strong>Windows</strong>
@@ -3332,15 +3468,15 @@
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/Sintaxis.G.Music_0.7.0_x64_en-US.msi">Windows direct v0.7.0 (.msi · 40.3 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/Sintaxis.G.Music_0.7.0_x64-setup.exe">Windows NSIS v0.7.0 (.exe · 25.4 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.1.0/Sintaxis.G.Music_0.6.0_amd64.AppImage">Linux AppImage v0.6.0 (104.0 MB)</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.3.0">Release Android v8.3.0</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.4.0">Release Android v8.4.0</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music.html">Ver en Español</a>
     </div>
 
     <div class="sgm-install-note">
-      <strong>Quick install notes &amp; verifiable integrity (Android / TV v8.3.0 · Windows v0.7.0 · Dec 14, 2026):</strong>
+      <strong>Quick install notes &amp; verifiable integrity (Android / TV v8.4.0 · Windows v0.7.0 · Dec 18, 2026):</strong>
       <ul>
-        <li><strong>Android &amp; Smart TV:</strong> install directly from <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener"><strong>HUAWEI AppGallery</strong></a> or sideload the signed official APK: <code>SintaxisGMusic-v8.3.0-arm64.apk</code> for 64-bit phones/tablets (16 KB page-aligned, AOT Baseline Profile) or <code>SintaxisGMusic-v8.3.0-tv-armeabi-v7a.apk</code> for 32-bit Smart TVs such as <strong>Google TV Streamer</strong>, Chromecast with Google TV, and Fire TV Stick.</li>
+        <li><strong>Android &amp; Smart TV:</strong> install directly from <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener"><strong>HUAWEI AppGallery</strong></a> or sideload the signed official APK: <code>SintaxisGMusic-v8.4.0-arm64.apk</code> (54.5 MB, recommended for 64-bit phones/tablets, 16 KB page-aligned + AOT Baseline Profile), <code>SintaxisGMusic-v8.4.0-tv-armeabi-v7a.apk</code> (43.9 MB, for 32-bit Smart TVs such as <strong>Google TV Streamer</strong>, Chromecast with Google TV, and Fire TV Stick) or <code>SintaxisGMusic-v8.4.0-universal.apk</code> (80.5 MB, works on both).</li>
         <li><strong>Windows:</strong> recommended via <a href="https://apps.microsoft.com/detail/9n7j3dqsp06p" target="_blank" rel="noopener"><strong>Microsoft Store</strong></a> (Store-signed, zero SmartScreen warnings, automatic updates), or download the direct <code>.msi</code> / <code>.exe</code> installer (if SmartScreen prompts, click <em>More info → Run anyway</em>).</li>
         <li><strong>Linux:</strong> native <code>.deb</code> package for Ubuntu/Debian or portable x64 <code>AppImage</code>, built on <code>ubuntu-24.04</code> CI runners.</li>
         <li><strong>macOS (Apple Silicon):</strong> drag to <em>Applications</em>; on first launch right-click → <em>Open</em> (unsigned indie build).</li>
