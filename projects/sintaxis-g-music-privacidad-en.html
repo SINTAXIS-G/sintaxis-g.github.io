@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — Sintaxis G Music | SINTAXIS G</title>
-<meta name="description" content="What data Sintaxis G Music stores locally on your Android phone, Fire Tablet, Smart TV (Android TV / Google TV / Fire TV), and PC (Windows, macOS, Linux), exact permissions, and opt-in network connections. Zero accounts, zero servers, zero analytics, zero Google Play Services.">
+<meta name="description" content="What Sintaxis G Music stores on Android and Desktop, its permissions, and which external services receive data when you use connected features or enable network options. Zero accounts, zero developer servers, zero analytics, zero Google Play Services.">
 <meta name="author" content="Gabriel Adolfo Merino Hernández — SINTAXIS G">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad-en.html">
@@ -274,8 +274,8 @@
   <div class="wrap">
     <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID / SMART TV / FIRE OS + DESKTOP</p>
     <h1>Privacy Policy</h1>
-    <p class="proj-kicker">LAST UPDATED: DECEMBER 14, 2026 · AUDITED AGAINST ANDROID / TV v8.3.0 &amp; DESKTOP v0.7.0</p>
-    <p class="tagline">Exactly what data Sintaxis G Music stores on your device, what permissions it declares in its manifest, and which external services are contacted strictly when you trigger an optional feature. Written to be read, not hidden.</p>
+    <p class="proj-kicker">LAST UPDATED: DECEMBER 18, 2026 · AUDITED AGAINST ANDROID / TV v8.4.0 · WINDOWS v0.7.0 · macOS / LINUX v0.6.0</p>
+    <p class="tagline">What data Sintaxis G Music stores on your device, what permissions it declares, and which external services receive data when you open connected features or enable network options. Written to be read, not hidden.</p>
     <div class="sgmp-hero-badges" aria-label="Verified APK guarantees">
       <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 BYTES GOOGLE PLAY SERVICES</span>
       <span class="sgmp-badge ok">0 DEVELOPER SERVERS</span>
@@ -294,7 +294,7 @@
       <div class="name">The essentials (Android, Fire Tablets, Smart TV &amp; Desktop)</div>
       <p class="k-mb-sm">Sintaxis G Music follows a strict <strong>local-first</strong> architecture: no user accounts, no developer backend servers, no ads, no telemetry, no analytics, and no automatic crash reporters (no Firebase or Crashlytics). On Android / Fire OS / Android TV it also ships with zero bytes of Google Play Services and zero proprietary Google Cast SDK.</p>
       <p class="k-mb-sm">Your music library, playlists, DSP/EQ settings, visual preferences (16 skins, MilkDrop 2, ISF/GLSL Studio, HDR shaders, and Visual Modularizer), local AI processing (UVR5 Stems and Real-ESRGAN 4×), language preference, and Sintaxis G Pulse history are processed and stored exclusively on your Android phone, Fire Tablet, Smart TV, or personal computer (Windows, macOS, or Linux).</p>
-      <p>Both mobile/TV and desktop apps play local audio 100% offline. Network access is used strictly on demand when you explicitly trigger an optional feature (fetching lyrics, fetching HD artwork, downloading an optional ONNX AI Stems model, enabling opt-in scrobbling, pairing devices over your private Wi-Fi LAN via Sintaxis Connect, or casting to a Cast device on your own Wi-Fi). Every single endpoint is listed without exceptions in <a href="#network">Opt-In Network Connections</a>.</p>
+      <p>Both mobile/TV and desktop apps play local audio offline. Some optional requests start when you open a connected feature (for example, loading World Radio or looking up an uncached artist portrait); others need an explicit action, such as searching or translating lyrics, identifying a track, downloading a model, or checking for updates. The external services are listed in <a href="#network">Opt-In Network Connections</a>.</p>
     </div>
   </div>
 </section>
@@ -353,7 +353,7 @@
   <div class="wrap">
     <p class="section-label">04 · Opt-In Network Connections</p>
     <h2>Exhaustive, source-audited list of network destinations</h2>
-    <p class="lede">No internet request runs in the background without your explicit action, and all external traffic strictly enforces <code>HTTPS</code> (on Android, <code>usesCleartextTraffic="false"</code>).</p>
+    <p class="lede">This list covers the external services identified in Android and Desktop. Some requests start when you open a connected feature (such as World Radio or Pulse when a portrait is missing from cache); others require a search, translation, identification, download, or update check. Catalog APIs use <code>HTTPS</code>. Android only loads HTTPS radio stations; Desktop and OpenSubsonic servers you configure may use HTTP or HTTPS according to the URL you choose.</p>
 
     <div class="sgmp-table-wrap">
       <table class="sgmp-table">
@@ -367,21 +367,45 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>lrclib.net</strong><br><code>https://lrclib.net</code></td>
+            <td><strong>LRCLIB / lyrics.ovh</strong><br><code>lrclib.net</code> · <code>api.lyrics.ovh</code></td>
             <td>Track title, artist, album, duration, and your IP address.</td>
-            <td>Only when you tap <em>“Search lyrics”</em> on a track without local lyrics. Results are cached locally.</td>
+            <td>When you manually search lyrics; if LRCLIB fails or returns no result, the app may query <code>api.lyrics.ovh</code>. If you enable Live Lyrics, it also searches when switching to a track with no cached lyrics. Results are cached locally.</td>
             <td><span class="sgmp-tag">HTTPS on demand</span></td>
           </tr>
           <tr>
-            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code></td>
-            <td>Artist/album/title query and your IP to fetch official cover art (and metadata in Desktop Doctor).</td>
-            <td>Only when you manually trigger <em>“Fetch HD Cover”</em> or <em>Library Doctor</em>. (Real-ESRGAN 4× upscaling is 100% offline.)</td>
+            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code> · artwork CDNs</td>
+            <td>Artist, title, or album queries and your IP; Deezer also receives an artist name when fetching an official portrait. Images may be downloaded from its CDNs.</td>
+            <td>When searching covers, using Library Doctor, or running Auto-Identifier when it falls back to Deezer (for example, without an AcoustID key); also when generating a Pulse share card or opening Pulse/artist screens if a portrait is not cached. Real-ESRGAN 4× is offline.</td>
             <td><span class="sgmp-tag">HTTPS on demand</span></td>
           </tr>
           <tr>
-            <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
-            <td>Download request for the selected UVR5 ONNX model file and your IP.</td>
-            <td>Only when you choose to download an optional AI Stems model. Verified by <strong>SHA-256</strong> before installation; all inference runs offline.</td>
+            <td><strong>AcoustID / MusicBrainz</strong><br><code>api.acoustid.org</code> · <code>musicbrainz.org</code></td>
+            <td>When needed, an audio fingerprint computed locally, duration, client key, and metadata/ISRC queries; the audio file is not uploaded.</td>
+            <td>Only when you tap Auto-Identifier or run an identification from Library Doctor/Tag Editor.</td>
+            <td><span class="sgmp-tag">HTTPS on demand</span></td>
+          </tr>
+          <tr>
+            <td><strong>Radio Browser &amp; stations</strong><br><code>de1/de2/fi1.api.radio-browser.info</code> · each station host</td>
+            <td>The API receives your IP and catalog filters; searches send the text you enter. When playback starts, the station host receives your IP and stream request.</td>
+            <td>When opening World Radio, searching stations, or playing a station. The directory hydrates while that screen is open; cache avoids repeating it while fresh.</td>
+            <td><span class="sgmp-tag">HTTPS API; stream depends on station</span></td>
+          </tr>
+          <tr>
+            <td><strong>Google Translate / web search</strong><br><code>translate.googleapis.com</code> · <code>www.google.com</code></td>
+            <td>When translating, lyric lines and target language; when opening web search, the search text (for example artist and title), plus your IP.</td>
+            <td>Only when you tap Translate or the relevant web-search action.</td>
+            <td><span class="sgmp-tag">HTTPS on demand</span></td>
+          </tr>
+          <tr>
+            <td><strong>Your configured OpenSubsonic server</strong><br>Server URL saved in Desktop</td>
+            <td>Username, authentication token and salt, library queries, and audio requests; the server also receives your IP.</td>
+            <td>Only when testing, browsing, or playing from that server. The app accepts the HTTP or HTTPS URL you configure.</td>
+            <td><span class="sgmp-tag">Server you choose</span></td>
+          </tr>
+          <tr>
+            <td><strong>Update manifest / GitHub Releases</strong><br><code>sintaxisg.com/assets/data/sintaxis-g-music-desktop-latest.json</code> · <code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
+            <td>Request for the selected UVR5 or Whisper INT8 model and your IP; Desktop update checks also request the manifest and installed version.</td>
+            <td>Models: only when you choose to download them; checked with <strong>SHA-256</strong>. Updates: when you request a check; the manifest comes from <code>sintaxisg.com</code>, and release downloads open from GitHub.</td>
             <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
           </tr>
           <tr>
@@ -427,7 +451,7 @@
     <ul class="legal-list">
       <li><strong class="k-strong"><code>READ_MEDIA_AUDIO</code> (Android 13+) / <code>READ_EXTERNAL_STORAGE</code> (Android ≤ 12 &amp; Fire OS 7/8):</strong> read your local/USB audio files and extract their embedded tags and album art.</li>
       <li><strong class="k-strong"><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code> &amp; <code>POST_NOTIFICATIONS</code>:</strong> keep background audio playback uninterrupted with the screen off and show media notification controls.</li>
-      <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> &amp; <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> exclusively for the opt-in on-demand features listed above (lyrics, HD cover art, AI model download, optional scrobbling, local Wi-Fi Connect/Drop, and LAN Cast mDNS discovery).</li>
+      <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> &amp; <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> for the connected and optional features listed above (including World Radio, artist portraits, lyric translation, cover art, AI model downloads, scrobbling, local Wi-Fi Connect/Drop, and LAN Cast mDNS discovery).</li>
       <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong> strictly for the optional <em>“Set as ringtone”</em> feature on phones, redirecting you to the official Android system permission screen.</li>
     </ul>
     <p>The app <strong class="k-strong">never requests</strong> location (GPS), camera, microphone, contacts, phone state, or call log permissions.</p>
@@ -474,6 +498,7 @@
     <p class="section-label">09 · Change Log</p>
     <h2>Policy history</h2>
     <ul class="legal-list">
+      <li><strong class="k-strong">December 18, 2026 (Android / Smart TV v8.4.0 · Windows v0.7.0 · macOS / Linux v0.6.0):</strong> updated the audit for Deezer artist portraits fetched when opening Pulse or artist screens with a cache miss, user-triggered Chromaprint/AcoustID identification, World Radio and station streams, optional lyric translation and web search, user-configured OpenSubsonic servers, and manual update checks. The data sent to these services and HTTP/HTTPS differences for radio streams are now stated.</li>
       <li><strong class="k-strong">December 14, 2026 (Android / Smart TV v8.3.0):</strong> documented the toggleable <strong>Live Lyrics</strong> strip in Pure Cover (when enabled and no local lyrics cache exists yet, performs a single lookup to <code>lrclib.net</code> sending artist, title, and duration only, then caches offline; can be turned off anytime via the <code>♪ Letra viva</code> chip), the optional public <code>api.deezer.com</code> text-search fallback in <strong>Auto-Identifier 2.0</strong> (triggered only when you tap Identify without an AcoustID key), and opt-in SHA-256-verified <strong>Whisper INT8</strong> model downloads (0 new permissions, 0 telemetry).</li>
       <li><strong class="k-strong">December 14, 2026 (Android / Smart TV v8.2.3):</strong> documented the strictly opt-in <code>api.lyrics.ovh</code> lyrics fallback in <strong>Lyrics 2.0</strong> (invoked only when you manually search lyrics and LRCLIB returns no match; sends artist and title only), local on-device storage of Chromecast TLS TOFU certificate fingerprints in <code>SharedPreferences</code> (<code>sintaxis_cast_tofu_pins</code>) to guard against LAN identity spoofing, optional <code>X-Mesh-Token</code> LAN Mesh Audio session headers, and <strong>proactive automatic RAM trimming</strong> (0 new permissions, 0 telemetry).</li>
       <li><strong class="k-strong">December 9, 2026 (Android / Smart TV / Fire OS v8.1.0 · Desktop v0.6.0):</strong> documented the strictly opt-in <strong>Chromaprint Acoustic Auto-Identifier</strong> (computes fingerprints locally from the audio file with <strong>0 microphone permissions</strong>, contacting <code>api.acoustid.org</code> / MusicBrainz only on explicit user action), local migration of <strong>Sintaxis G Pulse 2.0 to SQLite WAL</strong> with 7-style offline Poster Studio &amp; <em>“Relive Your Day”</em> calendar, <strong>Dual-Booth FM Radio</strong> (245 embedded offline studio clips + optional Desktop neural co-host), private-LAN <strong>N:N Mesh Audio</strong> on Desktop, and local <strong>3-Second Hardware Benchmark</strong> + Perceptual Chromatic Engine 2.0 (0 new permissions, 0 cloud).</li>

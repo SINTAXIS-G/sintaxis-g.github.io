@@ -285,7 +285,7 @@
   <div class="wrap">
     <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID / SMART TV + 桌面端</p>
     <h1>隐私政策</h1>
-    <p class="proj-kicker">最近更新:2026 年 12 月 14 日 · 已对照 Android / TV v8.3.0 与桌面端 v0.7.0 源代码审计</p>
+    <p class="proj-kicker">最近更新:2026 年 12 月 18 日 · 已对照 Android / TV v8.4.0 · Windows v0.7.0 · macOS / Linux v0.6.0 源代码审计</p>
     <p class="tagline">本页说明 Sintaxis G Music(Android 与 Windows/macOS/Linux 桌面端)在您的设备上存储哪些数据、在清单文件中声明了哪些权限,以及仅在您主动启用某项可选功能时才会联系的外部服务。本文档为便于阅读而撰写,不存在任何隐藏条款。</p>
     <div class="sgmp-hero-badges" aria-label="在 APK 中已核实的保证">
       <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 字节 GOOGLE PLAY 服务</span>
@@ -305,7 +305,7 @@
       <div class="name">核心要点</div>
       <p class="k-mb-sm">Sintaxis G Music 没有自建账号体系,没有自建服务器,没有广告,没有遥测数据收集,没有数据分析,也没有自动崩溃报告(不含 Firebase 或 Crashlytics)。应用同样不包含 Google Play 服务,也不包含 Google 专有的 Cast SDK。</p>
       <p class="k-mb-sm">您的音乐库、播放列表、DSP/均衡器设置、视觉偏好设置(16 种视觉风格、MilkDrop 2、ISF/GLSL 工作室、HDR 着色器与可视化调制器)、本地 AI 处理(UVR5 人声分离与 Real-ESRGAN 4× 封面高清处理)以及 Sintaxis G Pulse 的收听记录,均仅在您的 Android 手机或您自己的电脑(Windows、macOS、Linux)本地处理和保存。</p>
-      <p>手机端与桌面端在完全离线状态下均可正常播放本地音乐。网络连接仅在您主动触发某项具体的可选功能时才会被使用(例如查找歌词、搜索高清封面、下载 AI 人声分离模型、启用可选的 Scrobbling 听歌记录同步、通过 <strong>Sintaxis Connect</strong> 在您的私有 Wi-Fi 局域网内连接手机与电脑,或向局域网内的 Cast 设备投送音频)。所有网络连接均在 <a href="#salidas">离开手机的数据</a> 一节中逐一列出,无一遗漏。</p>
+      <p>手机端与桌面端均可离线播放本地音乐。打开联网功能时可能自动发起部分可选请求(例如加载世界电台,或查找缓存中没有的艺术家肖像);搜索/翻译歌词、识别歌曲、下载模型或检查更新等请求则需要您执行相应操作。外部服务均列在 <a href="#salidas">离开手机的数据</a> 一节中逐一列出,无一遗漏。</p>
     </div>
   </div>
 </section>
@@ -343,7 +343,7 @@
   <div class="wrap">
     <p class="section-label">04 · 离开手机的数据</p>
     <h2>经代码审计的完整网络连接清单</h2>
-    <p class="lede">以下是应用可能连接的全部目的地的完整清单。没有任何一项会在后台未经您操作而自动触发,且所有面向互联网的流量均强制要求 <code>HTTPS</code>(<code>usesCleartextTraffic="false"</code>)。</p>
+    <p class="lede">以下清单涵盖 Android 与桌面端中已确认的外部服务。打开某些联网功能(如「世界电台」,或 Pulse 中缓存缺失的艺术家肖像)即可发起请求;搜索、翻译、识别、下载与更新检查则需要相应操作。目录 API 使用 <code>HTTPS</code>。Android 仅播放 HTTPS 电台;桌面端及您自行配置的 OpenSubsonic 服务器可按您填写的地址使用 HTTP 或 HTTPS。</p>
 
     <div class="sgmp-table-wrap">
       <table class="sgmp-table">
@@ -357,21 +357,45 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>lrclib.net</strong><br><code>https://lrclib.net</code></td>
-            <td>歌曲的标题、艺术家、专辑与时长,以及您的网络 IP 地址。</td>
-            <td>仅当您在没有本地歌词的歌曲上点击「搜索歌词」时发生。结果会被永久保存在本地缓存中。</td>
+            <td><strong>LRCLIB / lyrics.ovh</strong><br><code>lrclib.net</code> · <code>api.lyrics.ovh</code></td>
+            <td>歌曲标题、艺术家、专辑和时长,以及您的网络 IP 地址。</td>
+            <td>手动搜索歌词时;若 LRCLIB 失败或无结果,应用可能再查询 <code>api.lyrics.ovh</code>。若您启用「实时歌词」,切换至尚无缓存歌词的歌曲时也会查询。结果保存在本地。</td>
             <td><span class="sgmp-tag">按需 HTTPS</span></td>
           </tr>
           <tr>
-            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code></td>
-            <td>搜索关键词(艺术家与标题/专辑)以及您的 IP 地址,用于下载官方高清封面图片(在桌面端使用标签自动检索时用于核对元数据)。</td>
-            <td>仅当您手动点击「搜索高清封面」或使用「音乐库医生」时发生。(随后的 Real-ESRGAN 4× 放大处理 100% 离线完成。)</td>
+            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code> · 封面 CDN</td>
+            <td>艺术家、标题或专辑搜索词和您的 IP;获取官方肖像时 Deezer 也会收到艺术家名称。图片可能从其 CDN 下载。</td>
+            <td>搜索封面、使用音乐库医生,或在自动识别回退至 Deezer 时(例如未配置 AcoustID 密钥);生成 Pulse 分享卡片或打开 Pulse/艺术家页面且缓存中没有肖像时也会查询。Real-ESRGAN 4× 处理在本地离线完成。</td>
             <td><span class="sgmp-tag">按需 HTTPS</span></td>
           </tr>
           <tr>
-            <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
-            <td>请求所选 UVR5 模型的 ONNX 文件以及您的 IP 地址。</td>
-            <td>仅当您决定下载某个 AI 人声分离模型时发生。安装前会校验其 <strong>SHA-256</strong> 哈希值;音频分离过程 100% 在您自己的设备(手机或局域网内的个人电脑)本地完成。</td>
+            <td><strong>AcoustID / MusicBrainz</strong><br><code>api.acoustid.org</code> · <code>musicbrainz.org</code></td>
+            <td>需要时发送在本地计算的声纹、时长、客户端密钥及元数据/ISRC 查询;不会上传音频文件。</td>
+            <td>仅在您点击自动识别或从音乐库医生/标签编辑器启动识别时发生。</td>
+            <td><span class="sgmp-tag">按需 HTTPS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Radio Browser 与电台</strong><br><code>de1/de2/fi1.api.radio-browser.info</code> · 各电台服务器</td>
+            <td>目录 API 会收到您的 IP 和筛选条件;搜索会发送您输入的文字。开始播放后,电台服务器会收到您的 IP 和串流请求。</td>
+            <td>打开世界电台、搜索或播放电台时。目录会在该页面打开期间继续加载;缓存有效时不会重复请求。</td>
+            <td><span class="sgmp-tag">HTTPS API;电台串流依服务方</span></td>
+          </tr>
+          <tr>
+            <td><strong>Google 翻译 / 网页搜索</strong><br><code>translate.googleapis.com</code> · <code>www.google.com</code></td>
+            <td>翻译时发送歌词行和目标语言;打开网页搜索时发送搜索文字(例如艺术家与标题),并会暴露您的 IP。</td>
+            <td>仅在您点击翻译或相应的网页搜索操作时发生。</td>
+            <td><span class="sgmp-tag">按需 HTTPS</span></td>
+          </tr>
+          <tr>
+            <td><strong>您配置的 OpenSubsonic 服务器</strong><br>桌面端保存的服务器地址</td>
+            <td>用户名、认证令牌与 salt、音乐库查询及音频请求;服务器也会收到您的 IP。</td>
+            <td>仅在测试、浏览或播放该服务器内容时发生。应用接受您配置的 HTTP 或 HTTPS 地址。</td>
+            <td><span class="sgmp-tag">由您选择的服务器</span></td>
+          </tr>
+          <tr>
+            <td><strong>更新清单 / GitHub Releases</strong><br><code>sintaxisg.com/assets/data/sintaxis-g-music-desktop-latest.json</code> · <code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
+            <td>请求所选 UVR5 或 Whisper INT8 模型及您的 IP;桌面端检查更新时也会请求版本清单和当前版本。</td>
+            <td>模型仅在您选择下载时请求并校验 <strong>SHA-256</strong>;更新清单仅在您手动检查时从 <code>sintaxisg.com</code> 获取,之后可从 GitHub 下载发行版。</td>
             <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
           </tr>
           <tr>
@@ -390,6 +414,12 @@
             <td><strong>您 Wi-Fi 网络内的 Cast 设备</strong><br>私有局域网(<code>RFC 1918</code>)</td>
             <td>来自一个临时 HTTP 服务器的音频流与封面数据,该服务器<strong>仅监听您的私有局域网 IPv4 接口</strong>(断开连接后即关闭),在读取 HTTP 请求前会拒绝任何外部 IP,并要求以恒定时间校验的 96 位随机令牌,同时采用 TLS TOFU 指纹锁定控制。</td>
             <td>仅在您使用「Sintaxis Cast」主动投送音频期间发生。绝不监听互联网,也不经过 Google 的服务器。</td>
+            <td><span class="sgmp-tag local">仅限 Wi-Fi 局域网</span></td>
+          </tr>
+          <tr>
+            <td><strong>客厅局域网生态:Wi-Fi 灯光、体育场模式、二维码点歌与 Mesh Audio</strong><br>私有局域网(<code>RFC 1918</code> · TCP <code>5577</code> / UDP <code>48899, 38899, 4001–4003, 47826, 47828</code> / LAN HTTP <code>47825, 47827</code>)</td>
+            <td>向家中 Wi-Fi 灯具发送本地 RGB 控制命令;发送 16 字节 UDP 包以同步体育场模式屏幕;通过临时 PIN 进行二维码协作点歌;并在您的 Wi-Fi 网络内通过 NTP 时钟同步无损多房间音频。</td>
+            <td><strong>默认关闭。</strong>仅在您手动启用相应功能时于本地 Wi-Fi 内运行,不会访问互联网或云端。</td>
             <td><span class="sgmp-tag local">仅限 Wi-Fi 局域网</span></td>
           </tr>
           <tr>
@@ -426,7 +456,7 @@
     <ul class="legal-list">
       <li><strong class="k-strong"><code>READ_MEDIA_AUDIO</code>(Android 13 及以上)/ <code>READ_EXTERNAL_STORAGE</code>(Android 12 及以下):</strong>读取您存储中的本地音乐文件,并提取其标签与封面。</li>
       <li><strong class="k-strong"><code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>、<code>WAKE_LOCK</code> 与 <code>POST_NOTIFICATIONS</code>:</strong>在息屏状态下保持后台播放稳定,并在通知栏中显示播放控制。</li>
-      <li><strong class="k-strong"><code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>、<code>CHANGE_NETWORK_STATE</code>、<code>ACCESS_WIFI_STATE</code> 与 <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong>仅用于上文所述的按需可选功能(歌词、高清封面、AI 人声分离模型下载、可选的 Scrobbling 功能,以及在您本地 Wi-Fi 网络内发现 Sintaxis Cast 设备的 mDNS 发现功能)。</li>
+      <li><strong class="k-strong"><code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>、<code>CHANGE_NETWORK_STATE</code>、<code>ACCESS_WIFI_STATE</code> 与 <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong>用于上文所述的联网与可选功能(包括世界电台、艺术家肖像、歌词翻译、封面、AI 模型下载、Scrobbling、本地 Wi-Fi Connect/Drop 以及局域网 Cast mDNS 发现)。</li>
       <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong>仅用于可选的「将歌曲设为铃声」功能,该功能会将您引导至 Android 官方设置界面,由您本人手动确认授权。</li>
     </ul>
     <p>本应用<strong class="k-strong">从不请求</strong>位置信息(GPS)、相机、麦克风、通讯录、电话或通话记录相关权限。</p>
@@ -476,6 +506,7 @@
     <p class="section-label">09 · 变更记录</p>
     <h2>本政策如有变更,您将如何获知</h2>
     <ul class="legal-list">
+      <li><strong class="k-strong">2026 年 12 月 18 日(Android / Smart TV v8.4.0 · Windows v0.7.0 · macOS / Linux v0.6.0):</strong>更新源代码审计,补充 Deezer 在打开 Pulse/艺术家页面且缓存缺失时获取官方肖像、用户触发的 Chromaprint/AcoustID 识别、世界电台与电台串流、可选歌词翻译和网页搜索、用户自行配置的 OpenSubsonic 服务器以及手动更新检查。现已说明这些服务收到的数据,以及电台串流的 HTTP/HTTPS 区别。</li>
       <li><strong class="k-strong">2026 年 12 月 14 日(Android / Smart TV v8.3.0):</strong>补充说明纯净封面模式中可随时关闭的<strong>实时滚动歌词</strong>(开启且尚无本地缓存时仅向 <code>lrclib.net</code> 发送歌手、歌名与时长一次并离线缓存)、<strong>自动识别 2.0</strong> 中仅在手动识别且未配置 AcoustID 密钥时调用的 <code>api.deezer.com</code> 文本备用查询，以及按需下载并校验 SHA-256 的 <strong>Whisper INT8</strong> 离线模型(零新增权限、零遥测)。</li>
       <li><strong class="k-strong">2026 年 12 月 14 日(Android / Smart TV v8.2.3):</strong>补充说明<strong>歌词 2.0</strong> 中仅在用户手动搜索且 LRCLIB 无结果时触发的可选 <code>api.lyrics.ovh</code> 备用查询(仅发送歌手与歌名)、Chromecast TLS TOFU 证书指纹本地持久化存储(<code>sintaxis_cast_tofu_pins</code>)、局域网 Mesh Audio 可选会话令牌 <code>X-Mesh-Token</code> 以及<strong>主动自动 RAM 清理</strong>(零新增权限、零遥测)。</li>
       <li><strong class="k-strong">2026 年 12 月 9 日(Android / Smart TV v8.1.0 · 桌面端 v0.6.0):</strong>新增说明严格由用户手动触发的 <strong>Chromaprint 声纹自动识别</strong>(本地提取文件声纹,<strong>零麦克风权限</strong>,仅在您主动点击时查询 <code>api.acoustid.org</code> / MusicBrainz)、<strong>Sintaxis G Pulse 2.0 迁移至本地 SQLite WAL</strong>(7 款离线故事卡片与「重温当日」日历)、<strong>双人播音室 FM 电台</strong>(245 段离线棚录片段)、桌面端局域网 <strong>N:N Mesh 多房间音频</strong>、以及 <strong>3 秒本地硬件诊断</strong>与感知色彩引擎 2.0(零新增权限、零云端)。</li>

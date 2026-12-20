@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de privacidad de Sintaxis G Music | SINTAXIS G</title>
-<meta name="description" content="Qué datos guarda Sintaxis G Music en tu teléfono Android y en tu computadora (Windows, macOS, Linux), qué permisos reales pide y qué servicios externos ven algo solo cuando tú activas una función opcional. Sin cuentas, sin servidor propio, sin analítica ni Google Play Services.">
+<meta name="description" content="Qué datos guarda Sintaxis G Music en Android y escritorio, qué permisos pide y qué servicios externos reciben datos al usar funciones conectadas o activar opciones de red. Sin cuentas, sin servidor propio, sin analítica ni Google Play Services.">
 <meta name="author" content="Gabriel Adolfo Merino Hernández — SINTAXIS G">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sintaxisg.com/projects/sintaxis-g-music-privacidad.html">
@@ -285,8 +285,8 @@
   <div class="wrap">
     <p class="eyebrow">SYS-08 · SINTAXIS G MUSIC · ANDROID / SMART TV + ESCRITORIO</p>
     <h1>Política de privacidad</h1>
-    <p class="proj-kicker">ÚLTIMA ACTUALIZACIÓN: 14 DE DICIEMBRE DE 2026 · AUDITADA CONTRA ANDROID / TV v8.3.0 Y ESCRITORIO v0.7.0</p>
-    <p class="tagline">Qué datos guarda Sintaxis G Music en tu dispositivo, qué permisos declara en el manifiesto y qué servicios externos ven algo únicamente cuando tú activas una función opcional. Escrita para leerse, no para esconderse.</p>
+    <p class="proj-kicker">ÚLTIMA ACTUALIZACIÓN: 18 DE DICIEMBRE DE 2026 · AUDITADA CONTRA ANDROID / TV v8.4.0 · WINDOWS v0.7.0 · macOS / LINUX v0.6.0</p>
+    <p class="tagline">Qué datos guarda Sintaxis G Music en tu dispositivo, qué permisos declara y qué servicios externos reciben datos al abrir funciones conectadas o activar opciones de red. Escrita para leerse, no para esconderse.</p>
     <div class="sgmp-hero-badges" aria-label="Garantías verificadas en el APK">
       <span class="sgmp-badge ok"><span class="sgmp-dot"></span>0 BYTES GOOGLE PLAY SERVICES</span>
       <span class="sgmp-badge ok">0 SERVIDORES PROPIOS</span>
@@ -305,7 +305,7 @@
       <div class="name">Lo esencial (Android + Escritorio)</div>
       <p class="k-mb-sm">Sintaxis G Music sigue una arquitectura <strong>local-first</strong>: no tiene cuentas propias, ni servidor propio, ni anuncios, ni telemetría, ni analítica, ni reportes automáticos de fallos (sin Firebase ni Crashlytics). En Android tampoco incluye Google Play Services ni el SDK propietario de Google Cast.</p>
       <p class="k-mb-sm">Tu biblioteca musical, tus playlists, tus ajustes de DSP/EQ, tus configuraciones visuales (estilos, shaders HDR y Modularizador Visual), el procesamiento de IA local (Stems UVR5 y Real-ESRGAN 4×) y tu historial de Sintaxis G Pulse se procesan y guardan exclusivamente en tu teléfono Android o en tu propia computadora (Windows, macOS o Linux).</p>
-      <p>Tanto la app móvil como la de escritorio reproducen tu música al 100 % sin conexión. La red se utiliza únicamente bajo demanda, para funciones puntuales y opcionales que tú decides disparar (buscar una letra, descargar una portada HD, descargar un modelo ONNX de Stems IA, activar scrobbling opcional, vincular tu celular con tu PC vía Sintaxis Connect o transmitir a una bocina Cast dentro de tu propia red Wi-Fi). Todo está enumerado sin excepciones en <a href="#salidas">Conexiones opcionales</a>.</p>
+      <p>Tanto la app móvil como la de escritorio reproducen tu música local sin conexión. Algunas conexiones opcionales se inician al abrir una función (por ejemplo, cargar Radio Mundial o buscar un retrato de artista que no esté en caché); otras requieren una acción explícita, como buscar o traducir letras, identificar una pista, descargar un modelo o revisar actualizaciones. Todo está enumerado en <a href="#salidas">Conexiones opcionales</a>.</p>
     </div>
   </div>
 </section>
@@ -366,7 +366,7 @@
   <div class="wrap">
     <p class="section-label">04 · Conexiones opcionales (Android y Escritorio)</p>
     <h2>Lista exhaustiva de conexiones de red auditada en el código</h2>
-    <p class="lede">Esta es la lista completa de destinos a los que Android o Escritorio pueden conectarse. Ninguno se dispara hacia Internet en segundo plano sin tu acción, y todo tráfico externo exige <code>HTTPS</code> estricto (en Android, <code>usesCleartextTraffic="false"</code>).</p>
+    <p class="lede">Esta lista cubre los servicios externos identificados en Android y Escritorio. Algunas solicitudes comienzan al abrir una función conectada (como Radio Mundial o Pulse cuando falta un retrato en caché); otras requieren que busques, traduzcas, identifiques, descargues o revises actualizaciones. Las APIs de catálogo usan <code>HTTPS</code>. Android solo carga emisoras HTTPS; Escritorio y los servidores OpenSubsonic configurados por ti pueden usar HTTP o HTTPS según la dirección elegida.</p>
 
     <div class="sgmp-table-wrap">
       <table class="sgmp-table">
@@ -380,21 +380,45 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>lrclib.net</strong><br><code>https://lrclib.net</code></td>
+            <td><strong>LRCLIB / lyrics.ovh</strong><br><code>lrclib.net</code> · <code>api.lyrics.ovh</code></td>
             <td>Título, artista, álbum y duración de la pista, más tu IP de red.</td>
-            <td>Solo cuando tocas <em>«Buscar letra»</em> en una canción sin letra local. El resultado se guarda en caché local permanente.</td>
+            <td>Al buscar letras manualmente; si LRCLIB falla o no devuelve resultado, la app puede consultar <code>api.lyrics.ovh</code>. Si activas «Letra Viva», también busca al cambiar a una pista sin letra en caché. Los resultados se guardan localmente.</td>
             <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
           </tr>
           <tr>
-            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code></td>
-            <td>Término de búsqueda (artista y título/álbum) y tu IP para descargar la imagen de portada oficial (y metadatos si usas el auto-investigador en PC).</td>
-            <td>Solo cuando tocas manualmente <em>«Buscar portada HD»</em> o el <em>Doctor de Biblioteca</em>. (El escalado Real-ESRGAN 4× posterior es 100 % offline.)</td>
+            <td><strong>iTunes / Deezer / MusicBrainz</strong><br><code>itunes.apple.com</code> · <code>api.deezer.com</code> · <code>musicbrainz.org</code> / <code>coverartarchive.org</code> · CDN de portadas</td>
+            <td>Términos de artista, título o álbum y tu IP; Deezer también recibe el nombre del artista al buscar retratos oficiales. Las imágenes pueden descargarse de sus CDN.</td>
+            <td>Al buscar portadas, usar el Doctor, o ejecutar el Auto-Identificador cuando recurre a Deezer (por ejemplo, si no hay clave AcoustID); también al generar una tarjeta para compartir de Pulse o abrir Pulse/una pantalla de artistas si falta el retrato en caché. El escalado Real-ESRGAN 4× es offline.</td>
             <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
           </tr>
           <tr>
-            <td><strong>GitHub Releases</strong><br><code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
-            <td>Solicitud del archivo ONNX del modelo UVR5 elegido y tu IP.</td>
-            <td>Solo cuando decides descargar un modelo de Stems IA. Se verifica su hash <strong>SHA-256</strong> antes de instalarlo; la separación de audio ocurre 100 % en tu propio equipo (en tu teléfono o, si activas PC Offload, en tu propia computadora vía LAN privada).</td>
+            <td><strong>AcoustID / MusicBrainz</strong><br><code>api.acoustid.org</code> · <code>musicbrainz.org</code></td>
+            <td>Cuando corresponde, huella acústica calculada localmente, duración, clave cliente y consultas de metadatos/ISRC; el archivo de audio no se envía.</td>
+            <td>Solo al tocar Auto-Identificar o ejecutar una identificación del Doctor/Editor.</td>
+            <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
+          </tr>
+          <tr>
+            <td><strong>Radio Browser y emisoras</strong><br><code>de1/de2/fi1.api.radio-browser.info</code> · servidores de cada emisora</td>
+            <td>La API recibe tu IP y filtros de catálogo; la búsqueda transmite el texto escrito. Al reproducir, el servidor de la emisora recibe tu IP y la solicitud del stream.</td>
+            <td>Al abrir Radio Mundial, buscar emisoras o reproducir una emisora. El catálogo se hidrata en segundo plano mientras esa pantalla está abierta; la caché evita repetirlo mientras siga vigente.</td>
+            <td><span class="sgmp-tag">API HTTPS; stream según emisora</span></td>
+          </tr>
+          <tr>
+            <td><strong>Google Translate / búsqueda web</strong><br><code>translate.googleapis.com</code> · <code>www.google.com</code></td>
+            <td>Al traducir, líneas de letra y el idioma destino; al abrir búsqueda web, el texto de búsqueda (por ejemplo, artista y título), además de tu IP.</td>
+            <td>Solo al tocar Traducir o la acción de búsqueda web correspondiente.</td>
+            <td><span class="sgmp-tag">HTTPS bajo demanda</span></td>
+          </tr>
+          <tr>
+            <td><strong>Servidor OpenSubsonic configurado por ti</strong><br>URL del servidor que guardas en Escritorio</td>
+            <td>Nombre de usuario, token y salt de autenticación, consultas de biblioteca y solicitudes de audio; el servidor recibe también tu IP.</td>
+            <td>Solo al probar, explorar o reproducir desde ese servidor. La app permite la dirección HTTP o HTTPS que configures.</td>
+            <td><span class="sgmp-tag">Servidor elegido por ti</span></td>
+          </tr>
+          <tr>
+            <td><strong>Manifiesto de actualización / GitHub Releases</strong><br><code>sintaxisg.com/assets/data/sintaxis-g-music-desktop-latest.json</code> · <code>github.com/SINTAXIS-G/sintaxis-g-music-models</code></td>
+            <td>Solicitud del modelo UVR5 o Whisper INT8 elegido y tu IP; el verificador de actualizaciones de Escritorio solicita también el manifiesto y la versión instalada.</td>
+            <td>Modelos: solo al elegir descargarlos; se verifica <strong>SHA-256</strong>. Actualizaciones: cuando solicitas comprobarlas; el manifiesto se consulta en <code>sintaxisg.com</code> y la descarga se abre desde GitHub Releases.</td>
             <td><span class="sgmp-tag">HTTPS + SHA-256</span></td>
           </tr>
           <tr>
@@ -455,7 +479,7 @@
     <ul class="legal-list">
       <li><strong class="k-strong"><code>READ_MEDIA_AUDIO</code> (Android 13+) / <code>READ_EXTERNAL_STORAGE</code> (Android ≤ 12):</strong> leer los archivos de música locales de tu almacenamiento y extraer sus etiquetas y carátulas.</li>
       <li><strong class="k-strong"><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code> y <code>POST_NOTIFICATIONS</code>:</strong> mantener estable la reproducción en segundo plano con la pantalla apagada y mostrar los controles de audio en la notificación.</li>
-      <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> y <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> únicamente para las funciones opcionales bajo demanda descritas arriba (letras, portadas HD, descarga de modelos Stems IA, scrobbling opcional y descubrimiento mDNS de dispositivos Sintaxis Cast dentro de tu red Wi-Fi local).</li>
+      <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> y <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> para las funciones conectadas y opcionales descritas arriba (letras, portadas HD, descarga de modelos Stems IA, scrobbling opcional y descubrimiento mDNS de dispositivos Sintaxis Cast dentro de tu red Wi-Fi local).</li>
       <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong> exclusivamente para la función opcional <em>«Usar canción como tono»</em>, que te redirige a la pantalla oficial de Android para que tú confirmes el permiso manualmente.</li>
     </ul>
     <p>La app <strong class="k-strong">nunca solicita</strong> permisos de ubicación (GPS), cámara, micrófono, contactos, teléfono ni historial de llamadas.</p>
@@ -505,6 +529,7 @@
     <p class="section-label">09 · Historial de cambios</p>
     <h2>Cómo te enteras si cambia esta política</h2>
     <ul class="legal-list">
+      <li><strong class="k-strong">18 de diciembre de 2026 (Android / Smart TV v8.4.0 · Windows v0.7.0 · macOS / Linux v0.6.0):</strong> se actualiza la auditoría con retratos de artistas consultados a Deezer cuando se abre Pulse o una pantalla de artistas y falta caché, identificación Chromaprint/AcoustID bajo acción del usuario, Radio Mundial y streams de emisoras, traducción de letras y búsqueda web opcionales, servidores OpenSubsonic configurados por el usuario y comprobación manual de actualizaciones. Se detallan los datos que reciben estos servicios y las diferencias HTTP/HTTPS de los streams.</li>
       <li><strong class="k-strong">14 de diciembre de 2026 (Android / Smart TV v8.3.0):</strong> se documenta la opción desactivable <strong>Letra Viva</strong> en Portada Pura (si está activada y la canción aún no tiene caché local, realiza una consulta única a <code>lrclib.net</code> enviando solo artista, título y duración para guardar la letra offline; puede desactivarse en cualquier momento con el chip <code>♪ Letra viva</code>), el respaldo público opcional de metadatos en <code>api.deezer.com</code> dentro del <strong>Auto-Identificador 2.0</strong> (solo al pulsar Identificar sin clave AcoustID; envía texto limpio de artista y título) y la descarga bajo demanda de modelos <strong>Whisper INT8</strong> verificados por SHA-256 (0 permisos nuevos, 0 telemetría).</li>
       <li><strong class="k-strong">14 de diciembre de 2026 (Android / Smart TV v8.2.3):</strong> se documenta el respaldo opcional de letras en <code>api.lyrics.ovh</code> dentro de <strong>Letras 2.0</strong> (solo cuando el usuario busca letras manualmente y LRCLIB no devuelve resultado; envía únicamente artista y título), el almacenamiento local de huellas TLS TOFU de dispositivos Chromecast en <code>SharedPreferences</code> (<code>sintaxis_cast_tofu_pins</code>) para detectar sustituciones de certificado en LAN, el token opcional <code>X-Mesh-Token</code> para sesiones Mesh Audio en red local y la <strong>gestión proactiva automática de RAM</strong> (0 permisos nuevos, 0 telemetría).</li>
       <li><strong class="k-strong">9 de diciembre de 2026 (Android / Smart TV v8.1.0 · Escritorio v0.6.0):</strong> se documenta el <strong>Auto-Identificador Acústico Chromaprint</strong> estrictamente opcional y bajo demanda del usuario (calcula la huella acústica localmente sobre el archivo con <strong>0 permiso de micrófono</strong> y solo consulta <code>api.acoustid.org</code> / MusicBrainz cuando tú lo ejecutas), la migración local de <strong>Sintaxis G Pulse 2.0 a SQLite WAL</strong> con Estudio de Tarjeta offline de 7 estilos y calendario <em>«Revive tu día»</em>, la <strong>Cabina Dúo FM</strong> (245 clips de estudio embebidos 100 % offline + co-conductor neural opcional en escritorio), <strong>Mesh Audio N:N</strong> en escritorio (estrictamente LAN privada) y el <strong>Diagnóstico de Hardware local en 3 s</strong> + Motor Cromático 2.0 (0 permisos nuevos, 0 nube).</li>

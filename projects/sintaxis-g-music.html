@@ -36,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/reset.css">
 <link rel="stylesheet" href="../css/variables.css">
 <link rel="stylesheet" href="../css/blueprint.css">
@@ -1978,6 +1978,116 @@
     #sgm-lightbox-prev { left: 8px; }
     #sgm-lightbox-next { right: 8px; }
   }
+
+  /* Premium responsive refresh: clear type, calm surfaces, real product imagery. */
+  :root {
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sgm-card: rgba(18, 22, 29, 0.92);
+    --sgm-border: rgba(192, 202, 213, 0.13);
+  }
+  body { font-family: var(--font-sans); font-size: 16px; letter-spacing: -0.01em; }
+  .proj-nav { background: rgba(9, 11, 15, 0.9); border-bottom-color: rgba(210, 220, 230, 0.12); backdrop-filter: blur(18px); }
+  .proj-nav .wrap { min-height: 4.25rem; }
+  .sgm-quick-nav { gap: .35rem; }
+  .sgm-quick-nav a { font-family: var(--font-sans); font-size: .84rem; font-weight: 550; letter-spacing: -.01em; padding: .48rem .72rem; }
+  .sgm-quick-nav a.is-dl { color: #e9f8f6; border-color: rgba(77, 240, 224, .32); background: rgba(77, 240, 224, .1); }
+  .sgm-hero {
+    padding: clamp(3.8rem, 7vw, 6.5rem) 0 clamp(3rem, 5vw, 5rem);
+    background: radial-gradient(ellipse 58% 65% at 79% 37%, rgba(77, 240, 224, .12), transparent 72%), linear-gradient(145deg, #0d1015 0%, #08090d 64%, #101015 100%);
+    border-bottom: 1px solid rgba(210, 220, 230, .09);
+  }
+  .sgm-hero-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(2rem, 5vw, 5rem); }
+  .sgm-brand-row { gap: 1rem; margin-bottom: 1.2rem; }
+  .sgm-logo { width: 66px; height: 66px; border-radius: 18px; box-shadow: 0 12px 34px rgba(77, 240, 224, .12); }
+  .sgm-eyebrow { font-family: var(--font-mono); font-size: .67rem; letter-spacing: .035em; color: #93b9b5; line-height: 1.55; margin-bottom: .6rem; }
+  .sgm-hero h1 { font-family: var(--font-sans); font-size: clamp(3rem, 6.2vw, 5.6rem); font-weight: 720; line-height: .98; letter-spacing: -.072em; }
+  .sgm-lema { margin: 1.5rem 0 1rem; padding: .2rem 0 .2rem 1.1rem; border-left: 2px solid #55d9ce; border-radius: 0; background: transparent; }
+  .sgm-lema p { font-size: clamp(1.13rem, 1.7vw, 1.4rem); line-height: 1.38; font-weight: 580; letter-spacing: -.035em; }
+  .sgm-lema span { font-family: var(--font-sans); color: #a9b8bb; font-size: .83rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .sgm-hero-desc { max-width: 43rem; color: #b6bdc8; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.72; }
+  .sgm-hud-ribbon { gap: .45rem; margin: 1rem 0 .2rem; }
+  .sgm-hud-pill { font-family: var(--font-sans); font-size: .76rem; letter-spacing: -.01em; color: #c7d0d4; border-color: rgba(210, 220, 230, .12); background: rgba(255,255,255,.025); }
+  .sgm-cta-row { align-items: center; gap: .65rem; }
+  .sgm-cta-row .sgm-btn-primary, .sgm-cta-row .sgm-btn-ghost { min-height: 48px; border-radius: 999px; font-family: var(--font-sans); font-size: .9rem; letter-spacing: -.015em; padding: .78rem 1.1rem; }
+  .sgm-cta-row .sgm-btn-primary { box-shadow: 0 8px 24px rgba(77, 240, 224, .12); }
+  .sgm-cta-row .sgm-btn-primary span { opacity: .76; font-size: .8em; margin-left: .22rem; }
+  .sgm-cta-row .sgm-btn-ghost { border-color: rgba(210, 220, 230, .18); background: rgba(255,255,255,.025); }
+  .sgm-dl-micro { margin-top: .9rem; max-width: 49rem; color: #929eaa; font-size: .77rem; line-height: 1.7; }
+  .sgm-hero-showcase { padding: .2rem 0 0; }
+  .sgm-desktop-win { border-radius: 19px; box-shadow: 0 30px 70px rgba(0,0,0,.52), 0 0 0 1px rgba(255,255,255,.035); }
+  .sgm-phone { box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+  .sgm-changelog-mini { margin-top: .5rem; padding: .9rem 1.05rem; border-radius: 16px; background: rgba(13,16,21,.82); border-color: rgba(210,220,230,.11); }
+  .sgm-changelog-mini summary { display: flex; justify-content: space-between; align-items: center; gap: .8rem; cursor: pointer; color: #dce4e7; font-size: .84rem; list-style: none; }
+  .sgm-changelog-mini summary::-webkit-details-marker { display: none; }
+  .sgm-changelog-mini summary span { color: #91a2a8; font-size: .75rem; white-space: nowrap; }
+  .sgm-changelog-mini[open] summary { margin-bottom: .65rem; }
+  .bp-caption { margin-top: 2rem; font-family: var(--font-mono); color: #78858d; font-size: .66rem; letter-spacing: .04em; }
+  .proj-block { padding: clamp(3.25rem, 6vw, 6rem) 0; }
+  .proj-block h2 { font-family: var(--font-sans); font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 680; line-height: 1.08; letter-spacing: -.06em; max-width: 22ch; }
+  .proj-block .lede { max-width: 68ch; color: #aab3bf; font-size: 1.05rem; line-height: 1.75; }
+  .section-label { font-family: var(--font-sans); font-size: .75rem; font-weight: 650; letter-spacing: .09em; color: #86a6a4; }
+  .sgm-shot-card { border-radius: 19px; background: linear-gradient(160deg, rgba(22,26,33,.94), rgba(12,14,19,.98)); border-color: rgba(203,213,225,.12); overflow: hidden; }
+  .sgm-shot-card:hover { border-color: rgba(77,240,224,.38); transform: translateY(-3px); }
+  .sgm-shot-card figcaption { font-family: var(--font-sans); font-size: .9rem; line-height: 1.62; color: #adb7c3; }
+  .sgm-shot-card figcaption strong { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 650; letter-spacing: -.025em; }
+  .sgm-shot-pill { font-family: var(--font-sans); font-size: .68rem; font-weight: 650; letter-spacing: .015em; }
+  .sgm-deep-dive { margin: clamp(2rem, 4vw, 4rem) auto; max-width: var(--content-width); border: 1px solid rgba(203,213,225,.14); border-radius: 24px; background: linear-gradient(145deg, rgba(19,23,30,.9), rgba(12,14,19,.94)); overflow: clip; }
+  .sgm-deep-dive > summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .35rem 1.2rem; padding: clamp(1.25rem, 3vw, 2rem); cursor: pointer; list-style: none; }
+  .sgm-deep-dive > summary::-webkit-details-marker { display: none; }
+  .sgm-depth-kicker { grid-column: 1 / -1; color: #82b7b2; font-size: .72rem; font-weight: 650; letter-spacing: .1em; }
+  .sgm-deep-dive > summary strong { font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.2; letter-spacing: -.04em; }
+  .sgm-deep-dive > summary > span:not(.sgm-depth-kicker) { color: #9da9b4; font-size: .85rem; }
+  .sgm-deep-dive > summary b { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-left: .4rem; border: 1px solid rgba(203,213,225,.18); border-radius: 50%; color: #e6f4f1; font-size: 1.1rem; font-weight: 400; transition: transform .2s ease; }
+  .sgm-deep-dive[open] > summary { border-bottom: 1px solid rgba(203,213,225,.11); }
+  .sgm-deep-dive[open] > summary b { transform: rotate(45deg); }
+  .sgm-deep-dive > section.proj-block { padding-top: clamp(2rem, 4vw, 4rem); padding-bottom: clamp(2rem, 4vw, 4rem); }
+  .sgm-deep-dive > section.proj-block:last-child { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .sgm-deep-dive > section.proj-block .wrap { max-width: calc(var(--content-width) - 3rem); }
+  .sgm-deep-dive a:target, .proj-block :target { scroll-margin-top: 6rem; }
+  .sgm-shot-card:focus-within, .sgm-deep-dive > summary:focus-visible, .sgm-changelog-mini > summary:focus-visible { outline: 2px solid #5de0d5; outline-offset: 4px; }
+  @media (min-width: 981px) { .sgm-shots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; } }
+  @media (max-width: 980px) {
+    .sgm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .sgm-hero-copy { max-width: 56rem; }
+    .sgm-hero-showcase { max-width: 56rem; width: 100%; margin-inline: auto; }
+    .sgm-devices-stage { max-width: 46rem; margin-inline: auto; }
+    .sgm-deep-dive { margin-inline: 1rem; }
+  }
+  @media (max-width: 640px) {
+    .sgm-hero { padding: 2.4rem 0 2.1rem; }
+    .sgm-brand-row { align-items: flex-start; gap: .8rem; }
+    .sgm-logo { width: 50px; height: 50px; border-radius: 14px; }
+    .sgm-eyebrow { font-size: .62rem; line-height: 1.45; margin-bottom: .45rem; }
+    .sgm-hero h1 { font-size: clamp(2.5rem, 12vw, 3.6rem); line-height: .99; letter-spacing: -.07em; }
+    .sgm-lema { margin-top: 1.1rem; }
+    .sgm-lema p { font-size: 1.14rem; }
+    .sgm-lema span { font-size: .78rem; }
+    .sgm-hero-desc { font-size: .98rem; line-height: 1.65; }
+    .sgm-hud-pill { font-size: .71rem; }
+    .sgm-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .sgm-cta-row .sgm-btn-primary { grid-column: 1 / -1; }
+    .sgm-cta-row .sgm-btn-ghost { width: auto; min-width: 0; padding-inline: .65rem; font-size: .84rem; }
+    .sgm-dl-micro { font-size: .73rem; }
+    .sgm-changelog-mini summary { display: block; line-height: 1.6; }
+    .sgm-changelog-mini summary span { display: block; margin-top: .1rem; }
+    .sgm-changelog-mini ul { padding-left: 1.1rem; }
+    .proj-block { padding: 3.2rem 0; }
+    .proj-block h2 { font-size: clamp(1.95rem, 9vw, 2.65rem); }
+    .sgm-proj-lede, .proj-block .lede { font-size: .98rem; line-height: 1.7; }
+    .sgm-shots-grid { display: flex; gap: .8rem; overflow-x: auto; overflow-y: hidden; padding: .1rem 1rem .9rem 0; margin-right: -1rem; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: rgba(77,240,224,.38) transparent; }
+    .sgm-shot-card { flex: 0 0 min(78vw, 330px); scroll-snap-align: start; }
+    .sgm-shot-card.is-wide { flex-basis: min(88vw, 390px); }
+    .sgm-shot-card img { aspect-ratio: 9 / 14; object-fit: cover; }
+    .sgm-deep-dive { border-radius: 18px; margin-inline: .75rem; }
+    .sgm-deep-dive > summary { grid-template-columns: 1fr auto; padding: 1.2rem; }
+    .sgm-deep-dive > summary > span:not(.sgm-depth-kicker) { grid-column: 1 / -1; font-size: .8rem; }
+    .sgm-deep-dive > section.proj-block .wrap { width: auto; padding-inline: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sgm-shot-card, .sgm-deep-dive > summary b { transition: none !important; }
+  }
+
 </style>
 <script type="application/ld+json">
 {
@@ -2045,7 +2155,7 @@
           "name": "¿Necesita internet o cuenta para escuchar mi música?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Funciona completamente offline con tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) sin registro ni inicio de sesión. Solo usa red si eliges buscar una letra (LRCLIB), una portada HD o conectar tu PC o Chromecast en tu Wi-Fi."
+            "text": "No. Reproduce offline tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) y no requiere cuenta. Algunas conexiones opcionales comienzan al abrir una función, como Radio Mundial o cargar un retrato de artista sin caché; otras requieren que busques/traduzcas letras, identifiques una pista, descargues un modelo o revises actualizaciones."
           }
         },
         {
@@ -2105,13 +2215,7 @@
 <nav class="nav proj-nav">
   <div class="wrap">
     <a class="proj-back" href="../index.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/logo-sintaxis-g-v2.webp" alt="" aria-hidden="true" style="height:1.8rem;width:1.8rem;border-radius:50%;display:block;" width="804" height="813"><span>← SINTAXIS G</span></a>
-    <div class="sgm-quick-nav" aria-label="Accesos rápidos">
-      <a href="#para-ti">Qué hace</a>
-      <a href="#capturas">Capturas</a>
-      <a href="#benchmarks">Comparativa</a>
-      <a href="#faq">FAQ</a>
-      <a href="#descarga" class="is-dl">⬇ Descargar</a>
-    </div>
+    <div class="sgm-quick-nav" aria-label="Accesos rápidos"><a href="#para-ti">Funciones</a><a href="#capturas">Capturas</a><a href="#sinestesia">Visuales</a><a href="#descarga" class="is-dl">Descargar</a></div>
     <div class="mode-toggles">
       <div class="toc-wrap">
         <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">índice ▾</button>
@@ -2151,11 +2255,11 @@
 
         <div class="sgm-lema">
           <p>«Tu música, en tu cel y tu computadora, sin anuncios ni suscripciones.»</p>
-          <span>Reproducción 100 % local y offline · internet solo en funciones opcionales que tú activas</span>
+          <span>Reproducción local y offline · conexiones opcionales al usar funciones conectadas</span>
         </div>
 
         <p class="sgm-hero-desc">
-          Reproduce tus archivos MP3, FLAC, M4A, WAV o DSD con <strong>Mastering DSP 64-bit</strong>, <strong>EQ Global para otras apps</strong>, <strong>portadas HD</strong>, <strong>Motor Cromático 2.0</strong>, <strong>letras sincronizadas</strong> y <strong>16 estilos visuales</strong> (incluyendo <strong>MilkDrop 2</strong>, <strong>Estudio ISF/GLSL</strong> y <strong>31 shaders Sinestesia HDR</strong>). Disfruta <strong>Pulse 2.0</strong> (Estudio de Tarjetas con 7 estilos + «Revive tu día»), <strong>Cabina Dúo FM offline</strong>, <strong>Focos Wi-Fi + Modo Estadio</strong>, <strong>Rockola QR + Mesh Multi-Room</strong>, separa la voz con <strong>Stems IA sin internet</strong> y conecta tu celular, TV y PC por Wi-Fi.
+          Reproduce MP3, FLAC, M4A, WAV y DSD en Android, Smart TV, Windows, macOS y Linux. Incluye audio de estudio, karaoke con IA local, visuales en vivo y conexión por Wi-Fi entre tus dispositivos.
         </p>
 
         <div class="sgm-hud-ribbon" aria-label="Resumen principal">
@@ -2164,11 +2268,7 @@
           <a class="sgm-hud-pill" href="#descarga" style="text-decoration:none;"><span class="sgm-dot pink"></span>365 TESTS · 31 SHADERS HDR</a>
         </div>
 
-        <div class="sgm-cta-row" style="margin-top:1.15rem;">
-          <a class="sgm-btn-primary" href="#descarga">⬇ Descargar gratis</a>
-          <a class="sgm-btn-ghost" href="#sinestesia">✦ Probar visuales en vivo</a>
-          <a class="sgm-btn-ghost" href="#benchmarks">Comparativa</a>
-        </div>
+        <div class="sgm-cta-row" style="margin-top:1.15rem;"><a class="sgm-btn-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.4.0-arm64.apk">Descargar Android <span>54.5 MB</span></a><a class="sgm-btn-ghost" href="#descarga">Otras plataformas</a><a class="sgm-btn-ghost" href="#capturas">Ver la app</a></div>
         <p class="sgm-dl-micro"><strong>Disponible en <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener" style="color:var(--sgm-emerald);">HUAWEI AppGallery</a> y <a href="https://apps.microsoft.com/detail/9n7j3dqsp06p" target="_blank" rel="noopener" style="color:var(--accent);">Microsoft Store</a></strong> o descarga directa: Android / TV APK (<code>54.5 MB</code> · TV <code>43.9 MB</code> · Universal <code>80.5 MB</code>) · Windows <code>.msi</code> / <code>.exe</code> · macOS Apple Silicon <code>.dmg</code> · Linux <code>.deb</code> / <code>AppImage</code>. <a href="#faq" style="color:var(--accent);">Ver guía rápida</a>.</p>
       </div>
 
@@ -2189,17 +2289,17 @@
             </div>
           </a>
         </div>
-        <div class="sgm-changelog-mini">
-          <strong>Novedades (18 dic 2026) · Android / TV v8.4.0 + Windows v0.7.0:</strong>
+        <details class="sgm-changelog-mini">
+          <summary><strong>Novedades · 18 dic 2026</strong><span>Android v8.4.0 · Windows v0.7.0 <b aria-hidden="true">+</b></span></summary>
           <ul>
             <li><strong>Android &amp; Smart TV v8.4.0:</strong> nuevo <strong>Carrete Abierto SINTAXIS RTR-1</strong> (escritorio horizontal + Revox vertical), <strong>modo horizontal 100 % centrado</strong> con riel lateral minimalista y encuadre óptico izquierdo en los <strong>31 shaders Sinestesia</strong>, <strong>MilkDrop 2</strong> y <strong>Estudio ISF</strong>, <strong>Inicio Music-first de 4 pestañas</strong>, <strong>multi-selección de playlists</strong>, retratos oficiales de artistas en <strong>Pulse 2.0</strong>, <strong>Tag Editor+ multi-ID</strong> con persistencia real y binarios alineados a 16 KB (<code>arm64-v8a</code>, <code>armeabi-v7a</code> y <code>Universal</code>).</li>
             <li><strong>Windows v0.7.0 (Microsoft Store + .msi / .exe):</strong> <strong>Estudio IA acelerado por GPU DirectML</strong>, <strong>Bandeja Cero-RAM (~20 MB)</strong>, <strong>Monitor Cyber acoplado</strong>, <strong>Laboratorio Forense 100 % offline</strong>, <strong>Identificador 2.0</strong>, <strong>Letras 2.0</strong>, <strong>Radio abierta + OpenSubsonic</strong>, Convolver lock-free, EQ sin lag y <strong>Respaldo 1-Clic SHA-256</strong> (<code>161/161</code> tests PC).</li>
           </ul>
           <div class="sgm-changelog-foot">
             <span>APK 54.5 MB · TV 43.9 MB · Universal 80.5 MB</span>
-            <span><a href="#changelog">Ver historial</a> · <a href="#capturas">23 capturas ↓</a></span>
+            <span><a href="#changelog">Ver historial</a> · <a href="#capturas">15 capturas ↓</a></span>
           </div>
-        </div>
+        </details>
       </aside>
     </div>
     <p class="bp-caption">SISTEMA: <b>SINTAXIS G MUSIC</b> · ANDROID / TV v8.4.0 (C++17 / OPENGL ES HDR) + ESCRITORIO v0.7.0 (RUST / TAURI V2)</p>
@@ -2520,6 +2620,8 @@
 </section>
 
 <!-- 3. MOTOR DE AUDIO C++17 & DSP INTERACTIVO -->
+<details class="sgm-deep-dive">
+  <summary><span class="sgm-depth-kicker">EXPLORA A FONDO</span><strong>Audio, IA, visuales y rendimiento</strong><span>Especificaciones, comparativas y funciones avanzadas <b aria-hidden="true">+</b></span></summary>
 <section class="proj-block" id="motor">
   <div class="wrap">
     <p class="section-label">03 · Motor de audio nativo</p>
@@ -3027,7 +3129,7 @@
       </div>
 
       <div class="sgm-bench-note">
-        <strong>Lectura honesta del resultado:</strong> <strong>no somos el reproductor más liviano en consumo puro</strong> — <strong>foobar2000</strong> (<code>6.3 %</code> CPU / <code>68.6 MB</code> RAM / <code>269 ms</code>) y <strong>Musicolet</strong> (<code>7.0 %</code> CPU, <code>INTERNET=False</code> en Free) gastan menos cuando solo quieres reproducir sin extras, y <strong>Symfonium</strong> es el rey de pago si tu música vive en servidores <strong>Plex / Jellyfin / Subsonic</strong>. Lo que logra la <strong>base auditada v7.8.1</strong> (mismo motor C++17/Oboe que v8.3.0, hoy ampliada a <strong>31 shaders HDR</strong>, MilkDrop 2, ISF, Cabina Dúo FM, Diagnóstico 3 s + Audio Puro, Portada Pura minimalista, Letras 3.0 y Modo TV bajo demanda) es ser <strong>el paquete completo más equilibrado 100 % gratis</strong>: <strong>menor fricción de entrada (5 taps)</strong>, <strong>menores permisos (12, 0 GMS)</strong>, <strong>Cold Start a solo 5 ms de Poweramp</strong> (<code>417 vs 412 ms</code>) y <strong>90 ms más rápido que Musicolet</strong> (<code>507 ms</code>), <strong>Hot Resume #1 (53 ms)</strong>, <strong>3.3× menos CPU que Poweramp</strong>, <strong>97.8 MB reproduciendo</strong> (<code>76.9 MB</code> en reposo frío; <strong>15 MB menos que Musicolet</strong>) y <strong>0.00 % CPU en reposo</strong>.
+        <strong>Lectura honesta del resultado:</strong> <strong>no somos el reproductor más liviano en consumo puro</strong> — <strong>foobar2000</strong> (<code>6.3 %</code> CPU / <code>68.6 MB</code> RAM / <code>269 ms</code>) y <strong>Musicolet</strong> (<code>7.0 %</code> CPU, <code>INTERNET=False</code> en Free) gastan menos cuando solo quieres reproducir sin extras, y <strong>Symfonium</strong> es el rey de pago si tu música vive en servidores <strong>Plex / Jellyfin / Subsonic</strong>. Lo que logra la <strong>base auditada v7.8.1</strong> (mismo motor C++17/Oboe que v8.4.0, hoy ampliada a <strong>31 shaders HDR</strong>, MilkDrop 2, ISF, Cabina Dúo FM, Diagnóstico 3 s + Audio Puro, Portada Pura minimalista, Letras 3.0 y Modo TV bajo demanda) es ser <strong>el paquete completo más equilibrado 100 % gratis</strong>: <strong>menor fricción de entrada (5 taps)</strong>, <strong>menores permisos (12, 0 GMS)</strong>, <strong>Cold Start a solo 5 ms de Poweramp</strong> (<code>417 vs 412 ms</code>) y <strong>90 ms más rápido que Musicolet</strong> (<code>507 ms</code>), <strong>Hot Resume #1 (53 ms)</strong>, <strong>3.3× menos CPU que Poweramp</strong>, <strong>97.8 MB reproduciendo</strong> (<code>76.9 MB</code> en reposo frío; <strong>15 MB menos que Musicolet</strong>) y <strong>0.00 % CPU en reposo</strong>.
       </div>
       <div class="sgm-cta-row" style="margin-top:0.95rem;">
         <a class="sgm-btn-ghost" href="../assets/data/sintaxis-g-music-benchmark-rmx3760.json" target="_blank" rel="noopener">📄 Ver JSON crudo v7.8.1 + comandos ADB (22.7 KB)</a>
@@ -3278,7 +3380,7 @@
       <div class="proj-split-text">
         <p><strong class="k-strong">230,365 líneas verificadas en el ecosistema:</strong> <code>131,268 LOC</code> en Android / Smart TV (Kotlin + C++17 + WebGL2/JS, librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>99,097 LOC</code> en la app de escritorio (Rust + Tauri v2 / WebGL).</p>
         <p><strong class="k-strong">365 pruebas unitarias en verde (0 fallos):</strong> <strong>204 pruebas JUnit4</strong> en Android / Smart TV + <strong>161 pruebas Rust</strong> en escritorio cubriendo Mastering DSP 64-bit (Dynamic EQ, Multibanda LR4, Convolver FIR, DSD64..512, BroadcastMeter BS.1770-5), <strong>EQ Global 31 bandas</strong>, <strong>gestión proactiva automática de RAM</strong>, <strong>Letras 3.0</strong>, <strong>limpiador de nombres Doctor</strong>, <strong>Identidad de Biblioteca / Álbumes Compuestos</strong>, Motor Cromático 2.0, Diagnóstico 3 s, Smart Silence Trim, Cast v2 con TOFU persistente, aislamiento LAN RFC 1918, Mesh Audio N:N, Cabina Dúo FM 245 clips, Chromaprint + ISRC binario + Deezer, Sintaxis Connect TLS 1.3 + QR ISO 18004, shaders GLSL HDR / MilkDrop / ISF, ONNX Stems/Real-ESRGAN, Doctor de duplicados + SHA-256, Pulse 2.0 SQLite WAL y escritor binario atómico de etiquetas.</p>
-        <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse nunca salen de tus equipos. La red solo se usa si tú activas una función opcional puntual. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
+        <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse permanecen en tus equipos. Algunas funciones conectadas consultan servicios externos al abrirse; otras requieren una acción explícita. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
       </div>
       <aside class="sgm-hero-spec" aria-label="Telemetría técnica verificada">
         <div class="sgm-spec-top">
@@ -3340,6 +3442,9 @@
 </section>
 
 <!-- 11. PREGUNTAS FRECUENTES (FAQ) -->
+
+</details>
+
 <section class="proj-block" id="faq">
   <div class="wrap">
     <p class="section-label">11 · Preguntas frecuentes</p>
@@ -3351,7 +3456,7 @@
       </details>
       <details class="sgm-faq-item">
         <summary>¿Necesita internet o cuenta para escuchar mi música?</summary>
-        <p><strong>No.</strong> Funciona completamente offline con tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) sin registro ni inicio de sesión. Solo usa red si tú eliges buscar una letra (LRCLIB), una portada HD o conectar tu PC / Chromecast en tu Wi-Fi.</p>
+        <p><strong>No.</strong> Reproduce offline tus archivos locales (MP3, FLAC, M4A, WAV, OGG, OPUS, DSD) y no requiere cuenta. Algunas conexiones opcionales comienzan al abrir una función, como Radio Mundial o cargar un retrato de artista sin caché; otras requieren que busques/traduzcas letras, identifiques una pista, descargues un modelo o revises actualizaciones.</p>
       </details>
       <details class="sgm-faq-item">
         <summary>¿Cómo instalo Sintaxis G Music en Android (AppGallery o APK directo)?</summary>
@@ -3538,6 +3643,36 @@
       }
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  const drawerSelector = '.sgm-deep-dive';
+  function revealHashTarget() {
+    if (!location.hash) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = document.getElementById(id);
+    const drawer = target && target.closest(drawerSelector);
+    if (drawer) {
+      drawer.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    }
+  }
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = decodeURIComponent(link.getAttribute('href').slice(1));
+    const target = document.getElementById(id);
+    const drawer = target && target.closest(drawerSelector);
+    if (!drawer) return;
+    event.preventDefault();
+    drawer.open = true;
+    history.pushState(null, '', `#${id}`);
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  });
+  window.addEventListener('hashchange', revealHashTarget);
+  revealHashTarget();
 })();
 </script>
 </body>
