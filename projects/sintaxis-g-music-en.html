@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="../css/blueprint.css">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/project.css">
+<link rel="stylesheet" href="../css/music-download-count.css">
 <style>
   :root {
     --bg: #07080d;
@@ -3496,6 +3497,19 @@
     <p class="section-label">12 · Free Direct Download</p>
     <h2>100% free, zero ads, zero accounts, zero subscriptions</h2>
     <p class="lede"><strong class="k-strong">Android, Tablets &amp; Smart TV (v8.8.0 · <code>arm64-v8a</code>, <code>armeabi-v7a</code> TV &amp; <code>Universal</code>):</strong> official signed Release APKs (R8 minified + AOT Baseline Profile + 16 KB aligned · <code>61.8 MB</code> 64-bit phones/tablets · <code>51.1 MB</code> 32-bit Smart TV · <code>88.0 MB</code> Universal) with <strong>SINTAXIS RTR-1 Reel-to-Reel</strong>, <strong>100% centered phone landscape (Synesthesia + MilkDrop 2 + ISF + 16 skins)</strong>, <strong>Music-first Home</strong>, <strong>multi-select playlists</strong>, <strong>Edge-to-Edge Pure Cover</strong>, <strong>Lyrics 3.0 + Whisper INT8</strong>, <strong>Tag Editor+ multi-ID + Chromaprint</strong>, <strong>Pulse 2.0 with official artist portraits</strong>, <strong>Perceptual Chromatic Engine 2.0</strong>, <strong>31 Synesthesia HDR shaders</strong>, <strong>LAN Wi-Fi Lights + Stadium UDP</strong>, <strong>Party QR + Mesh Multi-Room</strong>, <strong>Dual-Booth offline FM Radio</strong>, <strong>100% Bilingual EN/ES</strong>, <strong>31-band Global EQ</strong>, ONNX Runtime &amp; Real-ESRGAN 4×.</p>
+    <aside class="sgm-download-count" data-sgm-download-count aria-label="Public download statistics">
+      <div class="sgm-download-count__main">
+        <svg class="sgm-download-count__icon" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" stroke="currentColor" opacity=".35"/><path d="M24 11v19m-7-7 7 7 7-7M13 33v5h22v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong class="sgm-download-count__total" data-sgm-total aria-live="polite">≈416</strong><span class="sgm-download-count__label">Recorded downloads</span></div>
+      </div>
+      <dl class="sgm-download-count__platforms">
+        <div><dt>Android / TV</dt><dd data-sgm-platform="android">178</dd></div>
+        <div><dt>Windows</dt><dd data-sgm-platform="windows">106</dd></div>
+        <div><dt>Linux</dt><dd data-sgm-platform="linux">76</dd></div>
+        <div><dt>macOS</dt><dd data-sgm-platform="macos">56</dd></div>
+      </dl>
+      <p class="sgm-download-count__note">Approximate installer downloads from <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases" target="_blank" rel="noopener">GitHub Releases</a>. Excludes official app stores and does not represent unique users or successful installations. <span>Last checked: <span data-sgm-date>Dec 26, 2026</span>.</span></p>
+    </aside>
     <div class="sgm-apk-grid" role="group" aria-label="Direct APK download by architecture">
       <a class="sgm-apk-card is-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.8.0-arm64.apk" aria-label="Download recommended Android 64-bit APK, arm64-v8a, 61.8 MB">
         <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
@@ -3680,5 +3694,6 @@
   revealHashTarget();
 })();
 </script>
+<script src="../js/music-download-count.js" defer></script>
 </body>
 </html>
