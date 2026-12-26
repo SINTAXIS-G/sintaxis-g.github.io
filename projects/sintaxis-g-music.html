@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="../css/blueprint.css">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/project.css">
+<link rel="stylesheet" href="../css/music-download-count.css">
 <style>
   :root {
     --bg: #07080d;
@@ -3495,6 +3496,19 @@
     <p class="section-label">12 · Descarga directa</p>
     <h2>100 % gratis, sin anuncios, sin cuentas ni suscripciones</h2>
     <p class="lede"><strong class="k-strong">Android, Tablets y Smart TV (v8.8.0 · <code>arm64-v8a</code>, <code>armeabi-v7a</code> TV y <code>Universal</code>):</strong> APK Release oficial firmado (R8 minificado + Baseline Profile AOT + alineación 16 KB · <code>61.8 MB</code> teléfonos/tablets 64-bit · <code>51.1 MB</code> Smart TV 32-bit · <code>88.0 MB</code> Universal) con <strong>Carrete SINTAXIS RTR-1</strong>, <strong>modo horizontal 100 % centrado (Sinestesia + MilkDrop 2 + ISF + 16 skins)</strong>, <strong>Inicio Music-first</strong>, <strong>multi-selección de playlists</strong>, <strong>Portada Pura Edge-to-Edge</strong>, <strong>Letras 3.0 + Whisper INT8</strong>, <strong>Tag Editor+ multi-ID + Chromaprint</strong>, <strong>Pulse 2.0 con retratos oficiales</strong>, <strong>Motor Cromático 2.0</strong>, <strong>31 shaders Sinestesia HDR</strong>, <strong>Focos Wi-Fi + Estadio UDP</strong>, <strong>Rockola QR + Mesh Multi-Room</strong>, <strong>Cabina Dúo FM offline</strong>, <strong>100 % bilingüe ES/EN</strong>, <strong>EQ Global 31 bandas</strong>, ONNX Runtime y Real-ESRGAN 4×.</p>
+    <aside class="sgm-download-count" data-sgm-download-count aria-label="Estadísticas de descargas públicas">
+      <div class="sgm-download-count__main">
+        <svg class="sgm-download-count__icon" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" stroke="currentColor" opacity=".35"/><path d="M24 11v19m-7-7 7 7 7-7M13 33v5h22v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong class="sgm-download-count__total" data-sgm-total aria-live="polite">≈416</strong><span class="sgm-download-count__label">Descargas registradas</span></div>
+      </div>
+      <dl class="sgm-download-count__platforms">
+        <div><dt>Android / TV</dt><dd data-sgm-platform="android">178</dd></div>
+        <div><dt>Windows</dt><dd data-sgm-platform="windows">106</dd></div>
+        <div><dt>Linux</dt><dd data-sgm-platform="linux">76</dd></div>
+        <div><dt>macOS</dt><dd data-sgm-platform="macos">56</dd></div>
+      </dl>
+      <p class="sgm-download-count__note">Cifra aproximada de descargas de instaladores en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases" target="_blank" rel="noopener">GitHub Releases</a>. No incluye tiendas oficiales ni equivale a usuarios únicos o instalaciones exitosas. <span>Última consulta: <span data-sgm-date>26 dic 2026</span>.</span></p>
+    </aside>
     <div class="sgm-apk-grid" role="group" aria-label="Descarga directa de APK por arquitectura">
       <a class="sgm-apk-card is-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.8.0-arm64.apk" aria-label="Descargar Android 64-bit recomendado, arm64-v8a, 61.8 MB">
         <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
@@ -3679,5 +3693,6 @@
   revealHashTarget();
 })();
 </script>
+<script src="../js/music-download-count.js" defer></script>
 </body>
 </html>
