@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/project.css">
 <link rel="stylesheet" href="../css/music-download-count.css">
+<link rel="stylesheet" href="../css/sgm-community.css">
 <style>
   :root {
     --bg: #07080d;
@@ -2216,7 +2217,7 @@
 <nav class="nav proj-nav">
   <div class="wrap">
     <a class="proj-back" href="../index.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/logo-sintaxis-g-v2.webp" alt="" aria-hidden="true" style="height:1.8rem;width:1.8rem;border-radius:50%;display:block;" width="804" height="813"><span>← SINTAXIS G</span></a>
-    <div class="sgm-quick-nav" aria-label="Accesos rápidos"><a href="#para-ti">Funciones</a><a href="#capturas">Capturas</a><a href="#sinestesia">Visuales</a><a href="#descarga" class="is-dl">Descargar</a></div>
+    <div class="sgm-quick-nav" aria-label="Accesos rápidos"><a href="#para-ti">Funciones</a><a href="#capturas">Capturas</a><a href="#comunidad">Comunidad</a><a href="#descarga" class="is-dl">Descargar</a></div>
     <div class="mode-toggles">
       <div class="toc-wrap">
         <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">índice ▾</button>
@@ -2234,6 +2235,7 @@
           <a href="#arquitectura">10. Arquitectura &amp; Transparencia</a>
           <a href="#faq">11. Preguntas frecuentes (FAQ)</a>
           <a href="#descarga">12. Descarga gratis</a>
+          <a href="#comunidad">13. Comunidad &amp; Opiniones</a>
         </nav>
       </div>
       <a class="mode-btn" href="sintaxis-g-music-en.html" lang="en" hreflang="en" style="text-decoration:none;" aria-label="Switch to English">EN</a>
@@ -3619,6 +3621,102 @@
   </div>
 </section>
 
+<section class="proj-block" id="comunidad">
+  <div class="wrap">
+    <p class="sgm-eyebrow">Comunidad SINTAXIS G · Cero telemetría · Participación voluntaria</p>
+    <h2>Tu música. Tu voz. Tu comunidad.</h2>
+    <p class="proj-lead">Sintaxis G Music nació como un proyecto independiente. Si ya lo probaste, cuéntanos qué función te sorprendió, presenta a tu Tejedora o ayúdanos a pulir la siguiente versión — con o sin cuenta de GitHub.</p>
+
+    <div class="sgm-community-grid">
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/general" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">💬</span>
+        <h3>Opiniones</h3>
+        <p>Cuéntanos cómo se siente el reproductor en tu teléfono o PC y qué mejorarías.</p>
+        <span class="sgm-comm-tag">GitHub Discussions →</span>
+      </a>
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/q-a" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">🐛</span>
+        <h3>Reportar errores</h3>
+        <p>¿Algo falló en tu equipo? Avísanos para resolverlo en la siguiente actualización.</p>
+        <span class="sgm-comm-tag">Soporte y Q&amp;A →</span>
+      </a>
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/ideas" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">💡</span>
+        <h3>Ideas y sugerencias</h3>
+        <p>Propón nuevas funciones, ajustes DSP o mejoras de interfaz y vota tus favoritas.</p>
+        <span class="sgm-comm-tag">Proponer idea →</span>
+      </a>
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/show-and-tell" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">🕷️</span>
+        <h3>Las Tejedoras &amp; Skins</h3>
+        <p>Presenta a tu criatura (Obsidian, Imperial, Cryovex…), su evolución y tus skins.</p>
+        <span class="sgm-comm-tag">Mostrar galería →</span>
+      </a>
+    </div>
+
+    <div class="sgm-comm-panels">
+      <div class="sgm-comm-box">
+        <p class="sgm-comm-box-eyebrow">Conversación pública · GitHub Discussions</p>
+        <h3>Participar en la comunidad</h3>
+        <p class="sgm-comm-lead">Para respetar tu privacidad, no cargamos scripts externos al entrar a la página. El hilo público solo se conecta con GitHub si decides abrirlo.</p>
+
+        <div class="sgm-giscus-gate" id="sgm-giscus-gate">
+          <p><strong>Privacidad primero:</strong> al pulsar el botón se cargará el widget de <code>giscus.app</code> conectado a las discusiones públicas de <code>@SINTAXIS-G</code>.</p>
+          <div class="sgm-giscus-actions">
+            <button type="button" class="sgm-btn-primary" id="sgm-load-giscus" data-lang="es">Cargar conversaciones públicas</button>
+            <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions" target="_blank" rel="noopener">Abrir en GitHub ↗</a>
+          </div>
+        </div>
+        <div class="sgm-giscus-mount" id="sgm-giscus-mount"></div>
+      </div>
+
+      <div class="sgm-comm-box" id="comentarios">
+        <p class="sgm-comm-box-eyebrow">Canal directo · Sin cuenta obligatoria</p>
+        <h3>Escribir al desarrollador</h3>
+        <p class="sgm-comm-lead">¿No usas GitHub o prefieres escribir en privado? Déjanos tu opinión, idea o reporte en 20 segundos.</p>
+
+        <!-- Para envío silencioso sin salir de la página, agrega tu endpoint gratuito de Web3Forms o Formspree en data-form-endpoint -->
+        <form id="sgm-feedback-form" data-form-endpoint="https://api.web3forms.com/submit" data-access-key="5abf6201-65cb-4e3f-b3f4-3153f83e2147" novalidate>
+          <input type="hidden" id="sgm-fb-type" name="category" value="Opinión">
+          <input type="text" name="_honey" class="sgm-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="sgm-fb-types" role="group" aria-label="Tipo de comentario">
+            <button type="button" class="sgm-fb-type-btn" data-type="Opinión" aria-pressed="true">💬 Opinión</button>
+            <button type="button" class="sgm-fb-type-btn" data-type="Error" aria-pressed="false">🐛 Error</button>
+            <button type="button" class="sgm-fb-type-btn" data-type="Idea" aria-pressed="false">💡 Idea</button>
+            <button type="button" class="sgm-fb-type-btn" data-type="Tejedora" aria-pressed="false">🕷️ Tejedora</button>
+          </div>
+
+          <div class="sgm-fb-field">
+            <label for="sgm-fb-message">Tu mensaje</label>
+            <textarea id="sgm-fb-message" name="message" rows="4" required placeholder="¿Qué función te sorprendió? ¿Qué mejorarías o qué error encontraste?"></textarea>
+          </div>
+
+          <div class="sgm-fb-field">
+            <label for="sgm-fb-contact">Contacto opcional (solo si deseas respuesta)</label>
+            <input id="sgm-fb-contact" name="contact" type="text" placeholder="Correo, @usuario o déjalo vacío">
+          </div>
+
+          <div class="sgm-fb-tech" id="sgm-fb-tech-wrap" hidden>
+            <label>
+              <input type="checkbox" id="sgm-fb-include-tech" checked>
+              <span>Incluir contexto técnico enviado desde la app (opcional):</span>
+            </label>
+            <code id="sgm-fb-tech-preview"></code>
+          </div>
+
+          <div class="sgm-giscus-actions">
+            <button type="submit" class="sgm-btn-primary" id="sgm-fb-submit">Enviar comentario</button>
+            <a class="sgm-btn-ghost" href="https://www.linkedin.com/company/sintaxis-g/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+
+          <p class="sgm-fb-status" id="sgm-fb-status" hidden role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- Lightbox para capturas -->
@@ -3638,6 +3736,7 @@
 <script src="../js/main.js"></script>
 <script src="../js/blueprint-fx.js"></script>
 <script src="../js/music-shader-studio.js?v=8.0.1"></script>
+<script src="../js/sgm-community.js?v=1.0.0"></script>
 <script>
 (function () {
   const tabs = Array.from(document.querySelectorAll('.sgm-bench-tab'));

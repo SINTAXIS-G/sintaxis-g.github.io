@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/project.css">
 <link rel="stylesheet" href="../css/music-download-count.css">
+<link rel="stylesheet" href="../css/sgm-community.css">
 <style>
   :root {
     --bg: #07080d;
@@ -2217,7 +2218,7 @@
 <nav class="nav proj-nav">
   <div class="wrap">
     <a class="proj-back" href="../index.html" style="display:inline-flex;align-items:center;gap:0.5rem;"><img src="../assets/img/logo-sintaxis-g-v2.webp" alt="" aria-hidden="true" style="height:1.8rem;width:1.8rem;border-radius:50%;display:block;" width="804" height="813"><span>← SINTAXIS G</span></a>
-    <div class="sgm-quick-nav" aria-label="Quick navigation"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#synesthesia">Visuals</a><a href="#download" class="is-dl">Download</a></div>
+    <div class="sgm-quick-nav" aria-label="Quick navigation"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#community">Community</a><a href="#download" class="is-dl">Download</a></div>
     <div class="mode-toggles">
       <div class="toc-wrap">
         <button class="mode-btn" id="toc-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="toc-menu">index ▾</button>
@@ -2235,6 +2236,7 @@
           <a href="#architecture">10. Architecture &amp; Privacy</a>
           <a href="#faq">11. FAQ</a>
           <a href="#download">12. Free Download</a>
+          <a href="#community">13. Community &amp; Feedback</a>
         </nav>
       </div>
       <a class="mode-btn" href="sintaxis-g-music.html" lang="es" hreflang="es-MX" style="text-decoration:none;" aria-label="Cambiar a Español">ES</a>
@@ -3620,6 +3622,102 @@
   </div>
 </section>
 
+<section class="proj-block" id="community">
+  <div class="wrap">
+    <p class="sgm-eyebrow">SINTAXIS G Community · Zero telemetry · Voluntary participation</p>
+    <h2>Your music. Your voice. Your community.</h2>
+    <p class="proj-lead">Sintaxis G Music started as an independent project. If you've tried it, tell us what surprised you, introduce your Weaver, or help shape the next release — with or without a GitHub account.</p>
+
+    <div class="sgm-community-grid">
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/general" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">💬</span>
+        <h3>Reviews &amp; Thoughts</h3>
+        <p>Share how the player feels on your phone or PC and what you would improve.</p>
+        <span class="sgm-comm-tag">GitHub Discussions →</span>
+      </a>
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/q-a" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">🐛</span>
+        <h3>Report a bug</h3>
+        <p>Found an issue on your device? Let us know so we can fix it in the next update.</p>
+        <span class="sgm-comm-tag">Support &amp; Q&amp;A →</span>
+      </a>
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/ideas" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">💡</span>
+        <h3>Ideas &amp; Features</h3>
+        <p>Suggest new features, DSP presets, or UI improvements and upvote your favorites.</p>
+        <span class="sgm-comm-tag">Share an idea →</span>
+      </a>
+      <a class="sgm-comm-card" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions/categories/show-and-tell" target="_blank" rel="noopener">
+        <span class="sgm-comm-icon" aria-hidden="true">🕷️</span>
+        <h3>The Weavers &amp; Skins</h3>
+        <p>Introduce your creature (Obsidian, Imperial, Cryovex…), its evolution, and your skins.</p>
+        <span class="sgm-comm-tag">Show &amp; Tell →</span>
+      </a>
+    </div>
+
+    <div class="sgm-comm-panels">
+      <div class="sgm-comm-box">
+        <p class="sgm-comm-box-eyebrow">Public conversation · GitHub Discussions</p>
+        <h3>Join the community</h3>
+        <p class="sgm-comm-lead">To protect your privacy, no third-party scripts load when you visit this page. The public thread only connects to GitHub if you choose to open it.</p>
+
+        <div class="sgm-giscus-gate" id="sgm-giscus-gate">
+          <p><strong>Privacy first:</strong> clicking below loads the <code>giscus.app</code> widget connected to <code>@SINTAXIS-G</code> public discussions.</p>
+          <div class="sgm-giscus-actions">
+            <button type="button" class="sgm-btn-primary" id="sgm-load-giscus" data-lang="en">Load public discussions</button>
+            <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/discussions" target="_blank" rel="noopener">Open on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="sgm-giscus-mount" id="sgm-giscus-mount"></div>
+      </div>
+
+      <div class="sgm-comm-box" id="feedback">
+        <p class="sgm-comm-box-eyebrow">Direct channel · No GitHub account required</p>
+        <h3>Write to the developer</h3>
+        <p class="sgm-comm-lead">Don't use GitHub or prefer to write privately? Send your feedback, idea, or bug report in 20 seconds.</p>
+
+        <!-- For silent in-page delivery, add your free Web3Forms or Formspree endpoint in data-form-endpoint -->
+        <form id="sgm-feedback-form" data-form-endpoint="https://api.web3forms.com/submit" data-access-key="5abf6201-65cb-4e3f-b3f4-3153f83e2147" novalidate>
+          <input type="hidden" id="sgm-fb-type" name="category" value="Feedback">
+          <input type="text" name="_honey" class="sgm-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="sgm-fb-types" role="group" aria-label="Feedback type">
+            <button type="button" class="sgm-fb-type-btn" data-type="Feedback" aria-pressed="true">💬 Feedback</button>
+            <button type="button" class="sgm-fb-type-btn" data-type="Bug" aria-pressed="false">🐛 Bug</button>
+            <button type="button" class="sgm-fb-type-btn" data-type="Idea" aria-pressed="false">💡 Idea</button>
+            <button type="button" class="sgm-fb-type-btn" data-type="Weaver" aria-pressed="false">🕷️ Weaver</button>
+          </div>
+
+          <div class="sgm-fb-field">
+            <label for="sgm-fb-message">Your message</label>
+            <textarea id="sgm-fb-message" name="message" rows="4" required placeholder="What feature surprised you? What would you improve or what bug did you find?"></textarea>
+          </div>
+
+          <div class="sgm-fb-field">
+            <label for="sgm-fb-contact">Optional contact (only if you'd like a reply)</label>
+            <input id="sgm-fb-contact" name="contact" type="text" placeholder="Email, @handle, or leave blank">
+          </div>
+
+          <div class="sgm-fb-tech" id="sgm-fb-tech-wrap" hidden>
+            <label>
+              <input type="checkbox" id="sgm-fb-include-tech" checked>
+              <span>Include technical context sent from the app (optional):</span>
+            </label>
+            <code id="sgm-fb-tech-preview"></code>
+          </div>
+
+          <div class="sgm-giscus-actions">
+            <button type="submit" class="sgm-btn-primary" id="sgm-fb-submit">Send feedback</button>
+            <a class="sgm-btn-ghost" href="https://www.linkedin.com/company/sintaxis-g/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+
+          <p class="sgm-fb-status" id="sgm-fb-status" hidden role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- Screenshot lightbox -->
@@ -3639,6 +3737,7 @@
 <script src="../js/main.js"></script>
 <script src="../js/blueprint-fx.js"></script>
 <script src="../js/music-shader-studio.js?v=8.0.1"></script>
+<script src="../js/sgm-community.js?v=1.0.0"></script>
 <script>
 (function () {
   const tabs = Array.from(document.querySelectorAll('.sgm-bench-tab'));
