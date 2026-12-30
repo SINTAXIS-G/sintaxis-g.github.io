@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   browser-qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
                           btn=page.locator(f'#{g} [data-shot-filter="all"]')
                           btn.click()
                           expect(page.locator(f'#{g} .sgm-shot-card').first).to_be_visible()
-                          page.locator(f'#{g} .sgm-shot-card').first.click()
+                          page.locator(f'#{g} .sgm-shot-card img').first.click()
                           expect(page.locator('#sgm-lightbox')).to_be_visible()
                           if width==390:page.screenshot(path=f'qa-results/{tag}-gallery.png',animations='disabled')
                           page.locator('#sgm-lightbox-close').click()
