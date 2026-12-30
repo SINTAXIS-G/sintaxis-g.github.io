@@ -482,7 +482,7 @@
       <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> y <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> para las funciones conectadas y opcionales descritas arriba (letras, portadas HD, descarga de modelos Stems IA, scrobbling opcional y descubrimiento mDNS de dispositivos Sintaxis Cast dentro de tu red Wi-Fi local).</li>
       <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong> exclusivamente para la función opcional <em>«Usar canción como tono»</em>, que te redirige a la pantalla oficial de Android para que tú confirmes el permiso manualmente.</li>
     </ul>
-    <p>La app <strong class="k-strong">nunca solicita</strong> permisos de ubicación (GPS), cámara, micrófono, contactos, teléfono ni historial de llamadas.</p>
+    <p>La app no solicita cámara, micrófono, contactos, teléfono ni historial de llamadas. Para encuentros BLE opcionales, Android 12+ puede solicitar permisos de dispositivos cercanos (escaneo, publicidad y conexión Bluetooth). En Android 11 y anteriores el manifiesto declara ACCESS_FINE_LOCATION para el descubrimiento Bluetooth exigido por la plataforma; esto no implica uso de GPS ni seguimiento de ubicación.</p>
   </div>
 </section>
 

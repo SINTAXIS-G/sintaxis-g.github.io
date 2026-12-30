@@ -454,7 +454,7 @@
       <li><strong class="k-strong"><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code> &amp; <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong> for the connected and optional features listed above (including World Radio, artist portraits, lyric translation, cover art, AI model downloads, scrobbling, local Wi-Fi Connect/Drop, and LAN Cast mDNS discovery).</li>
       <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong> strictly for the optional <em>“Set as ringtone”</em> feature on phones, redirecting you to the official Android system permission screen.</li>
     </ul>
-    <p>The app <strong class="k-strong">never requests</strong> location (GPS), camera, microphone, contacts, phone state, or call log permissions.</p>
+    <p>The app does not request camera, microphone, contacts, phone state or call log permissions. Optional BLE encounters may request nearby-device permissions (Bluetooth scan, advertise and connect) on Android 12+. On Android 11 and older the manifest declares ACCESS_FINE_LOCATION for platform-required Bluetooth discovery; this does not imply GPS use or location tracking.</p>
   </div>
 </section>
 

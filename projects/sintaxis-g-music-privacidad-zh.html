@@ -459,7 +459,7 @@
       <li><strong class="k-strong"><code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>、<code>CHANGE_NETWORK_STATE</code>、<code>ACCESS_WIFI_STATE</code> 与 <code>CHANGE_WIFI_MULTICAST_STATE</code>:</strong>用于上文所述的联网与可选功能(包括世界电台、艺术家肖像、歌词翻译、封面、AI 模型下载、Scrobbling、本地 Wi-Fi Connect/Drop 以及局域网 Cast mDNS 发现)。</li>
       <li><strong class="k-strong"><code>WRITE_SETTINGS</code>:</strong>仅用于可选的「将歌曲设为铃声」功能,该功能会将您引导至 Android 官方设置界面,由您本人手动确认授权。</li>
     </ul>
-    <p>本应用<strong class="k-strong">从不请求</strong>位置信息(GPS)、相机、麦克风、通讯录、电话或通话记录相关权限。</p>
+    <p>应用不请求相机、麦克风、通讯录、电话状态或通话记录权限。可选的 BLE 互动在 Android 12+ 上可能请求附近设备权限（蓝牙扫描、广播和连接）。在 Android 11 及更早版本中，清单声明 ACCESS_FINE_LOCATION，以满足平台蓝牙发现要求；这并不意味着使用 GPS 或进行位置追踪。</p>
   </div>
 </section>
 

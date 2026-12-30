@@ -2769,9 +2769,9 @@ void main() {
     syncTuningUI();
   }
 
-  // Interactividad de filtros de 16 estilos + inspector de 7 etapas DSP + lightbox de capturas
+  // Interactividad de filtros de estilos + inspector de 7 etapas DSP + lightbox de capturas
   function initPageWidgets() {
-    // 1. Filtros de los 16 estilos (Visual Studio + máscaras Hi-Fi)
+    // 1. Filtros de los estilos (Visual Studio + máscaras Hi-Fi)
     const skinBtns = document.querySelectorAll('[data-skin-filter]');
     const skinCards = document.querySelectorAll('[data-skin-cat]');
     skinBtns.forEach((btn) => {
@@ -2791,7 +2791,7 @@ void main() {
       '1': {
         title: '01 · Preamp + ReplayGain + Auto-Headroom',
         tech: '64-bit double · 10 ms anti-zipper ramp · -14 dBFS target',
-        desc: 'Reads REPLAYGAIN_TRACK/ALBUM_GAIN tags (or estimates RMS loudness) with a 10 ms exponential anti-zipper ramp and automatic dynamic headroom so no EQ boost or SSL fader ever clips the chain.'
+        desc: 'Reads REPLAYGAIN_TRACK/ALBUM_GAIN tags (or estimates RMS loudness) with a 10 ms exponential anti-zipper ramp and automatic dynamic headroom to help reduce clipping risk when applying EQ boosts or SSL fader adjustments.'
       },
       '2': {
         title: '02 · 10-Band PEQ + AutoEQ (54 profiles) + SSL Console',
@@ -2801,7 +2801,7 @@ void main() {
       '3': {
         title: '03 · BS2B Binaural Crossfeed + ISO 226 Loudness',
         tech: 'BS2B presets + Studio Woodworth ITD · Sample-rate invariant',
-        desc: 'Reconstructs natural speaker crossfeed to eliminate closed-back headphone and IEM listening fatigue, preserving phase accuracy at any sample rate.'
+        desc: 'Reconstructs natural speaker crossfeed to help reduce listening fatigue with closed-back headphones and IEMs, preserving phase accuracy at any sample rate.'
       },
       '4': {
         title: '04 · Stereo Width, Mono/Balance & STFT Vocal Isolator',
@@ -2821,13 +2821,13 @@ void main() {
       '7': {
         title: '07 · Read-Only FFT Telemetry PCM Tap',
         tech: '1024-pt Radix-2 FFT · 28 log bands · 3 AGCs · playAtMs sync',
-        desc: 'Extracts 28 logarithmic bands, 4 musical stems (Kick, Vocal, Snare, Hi-Hat), and L/R Lissajous scope without modifying the audio path, latency-aligned to all 31 HDR shaders, MilkDrop 2, ISF/GLSL Studio, and all 16 skins.'
+        desc: 'Extracts 28 logarithmic bands, 4 musical stems (Kick, Vocal, Snare, Hi-Hat), and L/R Lissajous scope without modifying the audio path, for synchronized visualization in the HDR shaders, MilkDrop 2, ISF/GLSL Studio and player styles.'
       }
     } : {
       '1': {
         title: '01 · Preamp + ReplayGain + Auto-Headroom',
         tech: 'double 64-bit · Anti-zipper 10 ms · Target -14 dBFS',
-        desc: 'Lee tags REPLAYGAIN_TRACK/ALBUM_GAIN (o estima sonoridad RMS) con rampa exponencial anti-zipper de 10 ms y reserva automática de margen dinámico para que ninguna banda EQ o fader SSL sature la cadena.'
+        desc: 'Lee tags REPLAYGAIN_TRACK/ALBUM_GAIN (o estima sonoridad RMS) con rampa exponencial anti-zipper de 10 ms y reserva automática de margen dinámico para reducir el riesgo de saturación al aplicar realces de EQ o ajustar los faders SSL.'
       },
       '2': {
         title: '02 · PEQ 10 Bandas + AutoEQ (54 perfiles) + Consola SSL',
@@ -2837,7 +2837,7 @@ void main() {
       '3': {
         title: '03 · Crossfeed Binaural BS2B + Compensación ISO 226',
         tech: 'BS2B 1/2/3/5 + Studio Woodworth ITD · SR-invariante',
-        desc: 'Reconstruye el cruce acústico natural entre altavoces para eliminar la fatiga de audífonos cerrados e IEMs, manteniendo precisión de fase a cualquier frecuencia de muestreo.'
+        desc: 'Reconstruye el cruce acústico natural entre altavoces para ayudar a reducir la fatiga al escuchar con audífonos cerrados e IEMs, manteniendo precisión de fase a cualquier frecuencia de muestreo.'
       },
       '4': {
         title: '04 · Imagen Estéreo, Mono/Balance y Aislador Vocal STFT',
@@ -2857,7 +2857,7 @@ void main() {
       '7': {
         title: '07 · Tap PCM de Telemetría FFT (Solo Lectura)',
         tech: 'FFT Radix-2 1024-pt · 28 bandas · 3 AGCs · playAtMs',
-        desc: 'Extrae sin modificar el audio 28 bandas logarítmicas, 4 canales musicales (Bombo, Voz, Tarola, Platillos) y osciloscopio estéreo L/R sellados con latencia exacta hacia los 31 shaders HDR, MilkDrop 2, Estudio ISF/GLSL y los 16 estilos.'
+        desc: 'Extrae sin modificar el audio 28 bandas logarítmicas, 4 canales musicales (Bombo, Voz, Tarola, Platillos) y osciloscopio estéreo L/R para visualización sincronizada en los shaders HDR, MilkDrop 2, Estudio ISF/GLSL y los estilos del reproductor.'
       }
     };
     stageBtns.forEach((btn) => {
@@ -2893,6 +2893,7 @@ void main() {
     if (lb && lbImg) {
       let visibleImgs = [];
       let currentIdx = 0;
+      let opener = null;
 
       const getVisibleImgs = () =>
         Array.from(document.querySelectorAll('.sgm-shot-card'))
@@ -2913,10 +2914,12 @@ void main() {
       };
 
       const openLb = (img) => {
+        opener = img;
         visibleImgs = getVisibleImgs();
         currentIdx = Math.max(0, visibleImgs.indexOf(img));
         renderLightbox();
         lb.hidden = false;
+        lbClose?.focus({ preventScroll: true });
       };
 
       const stepLb = (delta) => {
@@ -2927,18 +2930,38 @@ void main() {
 
       document.querySelectorAll('.sgm-shot-card img').forEach((img) => {
         img.style.cursor = 'zoom-in';
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', (IS_EN ? 'Enlarge: ' : 'Ampliar: ') + img.alt);
         img.addEventListener('click', () => openLb(img));
+        img.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLb(img);
+          }
+        });
       });
-      const closeLb = () => { lb.hidden = true; };
+      const closeLb = () => {
+        lb.hidden = true;
+        opener?.focus({ preventScroll: true });
+        opener = null;
+      };
       if (lbClose) lbClose.addEventListener('click', closeLb);
       if (lbPrev) lbPrev.addEventListener('click', () => stepLb(-1));
       if (lbNext) lbNext.addEventListener('click', () => stepLb(1));
       lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', (e) => {
         if (lb.hidden) return;
-        if (e.key === 'Escape') closeLb();
-        else if (e.key === 'ArrowLeft') stepLb(-1);
-        else if (e.key === 'ArrowRight') stepLb(1);
+        if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
+        else if (e.key === 'Tab') {
+          const controls = [...lb.querySelectorAll('button:not([disabled])')].filter(el => el.getClientRects().length);
+          if (!controls.length) return;
+          const first = controls[0], last = controls[controls.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       });
     }
 
