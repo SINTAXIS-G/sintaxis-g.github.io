@@ -1,0 +1,119 @@
+name: Music editorial preview QA
+on:
+  push:
+    branches: [qa/music-editorial-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test runtime
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install chromium
+      - name: Responsive and interaction checks
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/music-qa-server.log 2>&1 &
+          mkdir -p qa-results
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          import json, pathlib, re
+          report=[]
+          failures=[]
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--no-sandbox'])
+              for locale in ('es','en'):
+                  for width in (360,390,430,768,1366):
+                      page=b.new_page(viewport={'width':width,'height':844 if width<700 else 900},device_scale_factor=1)
+                      page.set_default_timeout(4500)
+                      errors=[]; missing=[]
+                      page.on('pageerror',lambda e:errors.append(str(e)))
+                      page.on('response',lambda r:missing.append(r.url) if r.status>=400 and r.url.startswith('http://127.0.0.1:8765/') else None)
+                      # Never contact feedback services, external trackers or installer servers.
+                      page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(('http://127.0.0.1:8765/','https://fonts.googleapis.com/','https://fonts.gstatic.com/')) else route.abort())
+                      tag=f'{locale}-{width}'
+                      checks={}
+                      def check(name,fn):
+                          try: fn();checks[name]='PASS'
+                          except Exception as e: checks[name]=str(e)[:500];failures.append(tag+' '+name+' '+str(e)[:500])
+                      def ok(condition,message):
+                          assert condition,message
+                      page.goto('http://127.0.0.1:8765/projects/sintaxis-g-music'+('-en' if locale=='en' else '')+'.html',wait_until='domcontentloaded')
+                      page.wait_for_timeout(500)
+                      page.screenshot(path=f'qa-results/{tag}-hero.png',animations='disabled')
+                      check('no horizontal overflow',lambda:ok(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),'page overflows viewport'))
+                      check('real hero images loaded',lambda:ok(page.locator('.sgm-hero img').evaluate_all('(imgs)=>imgs.length===2 && imgs.every(i=>i.complete && i.naturalWidth>0)'),'hero image missing'))
+                      def menu():
+                          page.locator('#toc-toggle').click()
+                          expect(page.locator('#toc-toggle')).to_have_attribute('aria-expanded','true')
+                          expect(page.locator('#toc-menu')).to_be_visible()
+                          if width in (390,1366):page.screenshot(path=f'qa-results/{tag}-menu.png',animations='disabled')
+                          page.keyboard.press('Escape')
+                          expect(page.locator('#toc-toggle')).to_have_attribute('aria-expanded','false')
+                          page.locator('#toc-toggle').click()
+                          page.locator('#toc-menu a[href="#audio-hifi"]').click()
+                          expect(page.locator('#toc-toggle')).to_have_attribute('aria-expanded','false')
+                      check('menu keyboard and anchor',menu)
+                      target='engine' if locale=='en' else 'motor'
+                      def engine():
+                          page.locator(f'#audio-hifi a[href="#{target}"]').first.click()
+                          expect(page.locator(f'#{target}')).to_be_visible()
+                          nodes=page.locator(f'#{target} [data-dsp-stage]')
+                          nodes.nth(1).click()
+                          expect(nodes.nth(1)).to_have_class(re.compile('is-active'))
+                      check('audio disclosure and DSP',engine)
+                      g='screenshots' if locale=='en' else 'capturas'
+                      def gallery():
+                          page.locator(f'#experience a[href="#{g}"]').first.click()
+                          expect(page.locator(f'#{g}')).to_be_visible()
+                          btn=page.locator(f'#{g} [data-shot-filter="all"]')
+                          btn.click()
+                          expect(page.locator(f'#{g} .sgm-shot-card').first).to_be_visible()
+                          page.locator(f'#{g} .sgm-shot-card').first.click()
+                          expect(page.locator('#sgm-lightbox')).to_be_visible()
+                          if width==390:page.screenshot(path=f'qa-results/{tag}-gallery.png',animations='disabled')
+                          page.locator('#sgm-lightbox-close').click()
+                          expect(page.locator('#sgm-lightbox')).not_to_be_visible()
+                      check('gallery and lightbox',gallery)
+                      def catalog():
+                          page.locator('#experience a[href="#skins"]').click()
+                          expect(page.locator('#skins')).to_be_visible()
+                          expect(page.locator('#skins .sgm-skin-card')).to_have_count(20)
+                          page.locator('#skins [data-skin-filter="studio"]').click()
+                          expect(page.locator('#skins .sgm-skin-card:visible')).to_have_count(6)
+                      check('20 styles and filters',catalog)
+                      dl='download' if locale=='en' else 'descarga'
+                      def downloads():
+                          page.locator('.sgm-nav-download').click()
+                          expect(page.locator('#'+dl)).to_be_visible()
+                          expect(page.locator('.sgm-apk-card')).to_have_count(3)
+                          hrefs=page.locator('.sgm-apk-card').evaluate_all('els=>els.map(a=>a.href)')
+                          ok(all('github.com/SINTAXIS-G/sintaxis-g.github.io/releases/' in h for h in hrefs),'APK link unexpected')
+                          if width in (390,1366): page.locator('#'+dl).scroll_into_view_if_needed();page.screenshot(path=f'qa-results/{tag}-download.png',animations='disabled')
+                      check('downloads',downloads)
+                      check('no JS uncaught errors',lambda:ok(not errors,str(errors)))
+                      check('no missing local resources',lambda:ok(not missing,str(missing)))
+                      check('no horizontal overflow expanded',lambda:ok(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),'expanded layout overflows'))
+                      print(tag,json.dumps(checks,ensure_ascii=False),flush=True)
+                      report.append({'locale':locale,'width':width,'checks':checks,'errors':errors,'missing':missing})
+                      page.close()
+              b.close()
+          pathlib.Path('qa-results/report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+          if failures:
+              print('\nFAILURES:\n'+'\n'.join(failures))
+              raise SystemExit(1)
+          PY
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-browser-qa
+          path: qa-results/
+          retention-days: 7
