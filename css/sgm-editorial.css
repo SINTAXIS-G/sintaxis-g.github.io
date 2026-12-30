@@ -166,3 +166,21 @@ body.sgm-editorial {
 @media(max-width:1040px){.sgm-editorial .sgm-devices-stage{min-height:300px}}
 @media(max-width:700px){.sgm-editorial .sgm-devices-stage{min-height:245px}}
 .sgm-editorial .sgm-quick-nav a[aria-current="location"]{color:#83ded1;background:#19282d}
+
+
+/* APK cards: constrain the track and its content, not just the page viewport. */
+.sgm-editorial .sgm-apk-grid{width:100%;min-width:0;max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sgm-editorial .sgm-apk-card{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.sgm-editorial .sgm-apk-meta{min-width:0;max-width:100%}
+.sgm-editorial .sgm-apk-tag,.sgm-editorial .sgm-apk-title,.sgm-editorial .sgm-apk-sub{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sgm-editorial .sgm-apk-tag{overflow:visible;text-overflow:clip}
+@media(max-width:900px){
+ .sgm-editorial .sgm-apk-grid{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto}
+}
+@media(max-width:480px){
+ .sgm-editorial .sgm-apk-card{grid-template-columns:clamp(34px,10vw,44px) minmax(0,1fr) 20px;gap:clamp(7px,2.2vw,11px);padding:12px 10px}
+ .sgm-editorial .sgm-apk-chip{width:100%;height:auto;aspect-ratio:1}
+ .sgm-editorial .sgm-apk-dl{width:20px;height:20px}
+ .sgm-editorial .sgm-apk-title{font-size:clamp(.94rem,4.3vw,1.06rem)}
+ .sgm-editorial .sgm-apk-tag{letter-spacing:.035em}
+}
