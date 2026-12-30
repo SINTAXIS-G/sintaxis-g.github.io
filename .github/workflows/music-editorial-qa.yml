@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 3f2a2e8c8e4e26275e12acc76df734dbbf704324
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -76,11 +78,14 @@ jobs:
                           btn=page.locator(f'#{g} [data-shot-filter="all"]')
                           btn.click()
                           expect(page.locator(f'#{g} .sgm-shot-card').first).to_be_visible()
-                          page.locator(f'#{g} .sgm-shot-card img').first.click()
+                          img=page.locator(f'#{g} .sgm-shot-card img').first
+                          img.focus()
+                          img.press('Enter')
                           expect(page.locator('#sgm-lightbox')).to_be_visible()
                           if width==390:page.screenshot(path=f'qa-results/{tag}-gallery.png',animations='disabled')
-                          page.locator('#sgm-lightbox-close').click()
+                          page.keyboard.press('Escape')
                           expect(page.locator('#sgm-lightbox')).not_to_be_visible()
+                          expect(img).to_be_focused()
                       check('gallery and lightbox',gallery)
                       def catalog():
                           page.locator('#experience a[href="#skins"]').click()
