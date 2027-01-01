@@ -2870,18 +2870,42 @@ void main() {
       });
     });
 
-    // 3. Filtro de galería de 15 capturas + Lightbox con navegación (‹ / › / teclado)
-    const shotBtns = document.querySelectorAll('[data-shot-filter]');
-    const shotCards = Array.from(document.querySelectorAll('[data-shot-cat]'));
-    shotBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.shotFilter;
-        shotBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        shotCards.forEach((card) => {
-          card.style.display = (cat === 'all' || card.dataset.shotCat === cat) ? '' : 'none';
-        });
+    // 3. Compact screenshot gallery: category filters and horizontal scrolling.
+    const gallery = document.querySelector('.sgm-gallery-section');
+    const rail = gallery?.querySelector('.sgm-gallery-rail');
+    const shotBtns = Array.from(gallery?.querySelectorAll('[data-shot-filter]') || []);
+    const shotCards = Array.from(gallery?.querySelectorAll('[data-shot-cat]') || []);
+    const countLabel = document.getElementById('sgm-gallery-count');
+    const navButtons = [...(gallery?.querySelectorAll('[data-gallery-nav]') || [])];
+    function updateGalleryNav() {
+      if (!rail) return;
+      const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      navButtons.forEach(btn => { btn.disabled = Number(btn.dataset.galleryNav) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max - 2; });
+    }
+    function selectGallery(cat) {
+      if (!shotBtns.some(btn => btn.dataset.shotFilter === cat)) return;
+      shotBtns.forEach(btn => {
+        const active = btn.dataset.shotFilter === cat;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
-    });
+      let count = 0;
+      shotCards.forEach(card => {
+        const visible = cat === 'all' ? card.dataset.shotCat !== 'archive' : card.dataset.shotCat === cat;
+        card.style.display = visible ? '' : 'none';
+        if (visible) count++;
+      });
+      if (countLabel) countLabel.textContent = count + (IS_EN ? ' screenshots' : ' capturas');
+      if (rail) { rail.scrollLeft = 0; requestAnimationFrame(updateGalleryNav); }
+    }
+    shotBtns.forEach(btn => btn.addEventListener('click', () => selectGallery(btn.dataset.shotFilter)));
+    document.querySelectorAll('[data-gallery-select]').forEach(link => link.addEventListener('click', () => selectGallery(link.dataset.gallerySelect)));
+    navButtons.forEach(btn => btn.addEventListener('click', () => {
+      if (rail) rail.scrollBy({left: Number(btn.dataset.galleryNav) * Math.max(160, rail.clientWidth * 0.82), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }));
+    rail?.addEventListener('scroll', updateGalleryNav, {passive:true});
+    window.addEventListener('resize', updateGalleryNav);
+    selectGallery('all');
 
     const lb = document.getElementById('sgm-lightbox');
     const lbImg = document.getElementById('sgm-lightbox-img');
@@ -2895,8 +2919,8 @@ void main() {
       let currentIdx = 0;
       let opener = null;
 
-      const getVisibleImgs = () =>
-        Array.from(document.querySelectorAll('.sgm-shot-card'))
+      const getVisibleImgs = (openerImg) =>
+        Array.from((openerImg.closest('.sgm-shots-grid, .sgm-desktop-grid') || openerImg.closest('section') || document).querySelectorAll('.sgm-shot-card'))
           .filter((card) => card.style.display !== 'none')
           .map((card) => card.querySelector('img'))
           .filter(Boolean);
@@ -2915,7 +2939,7 @@ void main() {
 
       const openLb = (img) => {
         opener = img;
-        visibleImgs = getVisibleImgs();
+        visibleImgs = getVisibleImgs(img);
         currentIdx = Math.max(0, visibleImgs.indexOf(img));
         renderLightbox();
         lb.hidden = false;

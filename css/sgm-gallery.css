@@ -1,0 +1,28 @@
+/* Compact real screenshot collection — independent of desktop showcase. */
+.sgm-gallery-section {scroll-margin-top: 90px; overflow: hidden;}
+.sgm-gallery-toolbar {min-width:0; margin:1.2rem 0 .7rem;}
+.sgm-gallery-section .sgm-gallery-filters {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;}
+.sgm-gallery-filters button {white-space:nowrap;min-height:40px;}
+.sgm-gallery-actions {display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0;color:var(--text-dim);font-size:.8rem;}
+.sgm-gallery-nav {display:flex;gap:.4rem;}
+.sgm-gallery-nav button {width:42px;height:42px;border:1px solid var(--sgm-border);border-radius:12px;background:var(--sgm-card);color:var(--text);font-size:1.6rem;cursor:pointer;line-height:1;}
+.sgm-gallery-nav button:disabled {opacity:.35;cursor:default;}
+.sgm-gallery-nav button:not(:disabled):hover {border-color:var(--accent);}
+.sgm-gallery-rail.sgm-shots-grid {display:flex;align-items:stretch;gap:.9rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:2px;overscroll-behavior-x:contain;padding:4px 2px 12px;scrollbar-color:var(--accent) var(--surface);scrollbar-width:thin;}
+.sgm-gallery-rail .sgm-shot-card {flex:0 0 210px;width:210px;min-width:0;scroll-snap-align:start;padding:.5rem;transform:none;}
+.sgm-gallery-rail .sgm-shot-card.is-wide {flex-basis:min(680px,85vw);width:min(680px,85vw);justify-content:flex-start;}
+.sgm-gallery-rail .sgm-shot-card img {height:380px;width:100%;object-fit:contain;background:#05070c;margin:0;}
+.sgm-gallery-rail .sgm-shot-card.is-wide img {object-fit:contain;}
+.sgm-gallery-rail .sgm-shot-card figcaption {padding:.65rem .35rem .3rem;}
+.sgm-gallery-rail .sgm-shot-card figcaption strong {font-size:.92rem;}
+.sgm-gallery-archive {display:block;color:var(--text-dim);font-size:.68rem;margin-bottom:.3rem;}
+.sgm-gallery-cw-link {text-align:center;margin:1rem 0 0;}
+.sgm-gallery-section a:focus-visible,.sgm-gallery-section button:focus-visible,.sgm-gallery-rail:focus-visible,.sgm-gallery-rail img:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+@media(max-width:680px){
+ .sgm-gallery-section .sgm-gallery-filters {flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain;}
+ .sgm-gallery-rail .sgm-shot-card {width:174px;flex-basis:174px;}
+ .sgm-gallery-rail .sgm-shot-card img {height:320px;}
+ .sgm-gallery-rail .sgm-shot-card.is-wide {width:82vw;flex-basis:82vw;}
+ .sgm-gallery-rail .sgm-shot-card.is-wide img {height:320px;}
+}
+@media(prefers-reduced-motion:reduce){.sgm-gallery-rail .sgm-shot-card {transition:none;}}
