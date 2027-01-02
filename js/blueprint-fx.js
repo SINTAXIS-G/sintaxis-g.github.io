@@ -794,18 +794,33 @@ window.runMetaAudit = function () {
   setInterval(update, 1000);
   update();
 
-  // Medición de Frame Time (ms por frame)
+  // Medición de Frame Time (ms por frame) — solo corre cuando el panel expandido está visible
   let lastFrameTime = performance.now();
   let frameTime = 16.6;
+  let measureRafId = null;
   function measureLoop(now) {
+    if (!drawer || drawer.hidden) {
+      measureRafId = null;
+      return;
+    }
     frameTime = frameTime * 0.9 + (now - lastFrameTime) * 0.1;
     lastFrameTime = now;
-    if (fpsEl && drawer && !drawer.hidden) {
+    if (fpsEl) {
       fpsEl.textContent = `${frameTime.toFixed(1)}ms`;
     }
-    requestAnimationFrame(measureLoop);
+    measureRafId = requestAnimationFrame(measureLoop);
   }
-  requestAnimationFrame(measureLoop);
+  function startMeasureLoop() {
+    if (measureRafId !== null || !drawer || drawer.hidden) return;
+    lastFrameTime = performance.now();
+    measureRafId = requestAnimationFrame(measureLoop);
+  }
+  function stopMeasureLoop() {
+    if (measureRafId !== null) {
+      cancelAnimationFrame(measureRafId);
+      measureRafId = null;
+    }
+  }
 
   // Toggle del panel expandido del HUD
   if (hud && drawer) {
@@ -820,6 +835,8 @@ window.runMetaAudit = function () {
       if (e.target.closest('#bpHudExpanded')) return;
       const isOpen = !drawer.hidden;
       drawer.hidden = isOpen;
+      if (isOpen) stopMeasureLoop();
+      else startMeasureLoop();
       if (toggleTag) toggleTag.textContent = isOpen ? 'EXPANDIR ▲' : 'CERRAR ▼';
       window.SGSound?.pop();
       if (!isOpen) {
@@ -920,6 +937,15 @@ window.runMetaAudit = function () {
 
   const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
   if (!gl) return;
+  const isSoftwareGl = (() => {
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+      return /swiftshader|llvmpipe|softpipe|basic render/i.test(r);
+    } catch (_) {
+      return false;
+    }
+  })();
 
   try {
     const vertSrc = 'attribute vec2 aPosition; varying vec2 vUv; void main(){ vUv = aPosition*0.5+0.5; gl_Position = vec4(aPosition,0.0,1.0); }';
@@ -1181,6 +1207,15 @@ window.runMetaAudit = function () {
 
   const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
   if (!gl) return;
+  const isSoftwareGl = (() => {
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+      return /swiftshader|llvmpipe|softpipe|basic render/i.test(r);
+    } catch (_) {
+      return false;
+    }
+  })();
 
   try {
     const VERTEX_SRC = 'attribute vec2 aPosition; void main(){ gl_Position = vec4(aPosition,0.0,1.0); }';
@@ -1269,7 +1304,7 @@ window.runMetaAudit = function () {
     function resize() {
       if (!canvas.parentElement) return;
       const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 1.5));
+      const dpr = isSoftwareGl ? 0.5 : Math.max(0.5, Math.min(window.devicePixelRatio || 1, 0.85));
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       canvas.style.width = '100%';
@@ -1283,21 +1318,30 @@ window.runMetaAudit = function () {
 
     canvas.parentElement.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = isSoftwareGl ? 0.5 : Math.min(window.devicePixelRatio || 1, 0.85);
       mouseX = (e.clientX - rect.left) * dpr;
       mouseY = (e.clientY - rect.top) * dpr;
     });
 
     let isAnimating = false;
     let rafId = null;
+    let lastDraw = 0;
     const start = performance.now();
 
     function frame(now) {
       if (!isAnimating) return;
-      gl.uniform2f(uResolution, canvas.width, canvas.height);
-      gl.uniform2f(uMouse, mouseX, canvas.height - mouseY);
-      gl.uniform1f(uTime, (now - start) / 1000);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (isSoftwareGl || (now - lastDraw >= 33)) {
+        lastDraw = now;
+        gl.uniform2f(uResolution, canvas.width, canvas.height);
+        gl.uniform2f(uMouse, mouseX, canvas.height - mouseY);
+        gl.uniform1f(uTime, (now - start) / 1000);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      if (isSoftwareGl) {
+        isAnimating = false;
+        rafId = null;
+        return;
+      }
       rafId = requestAnimationFrame(frame);
     }
     function startAnimation() {

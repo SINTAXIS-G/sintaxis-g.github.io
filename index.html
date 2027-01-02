@@ -54,9 +54,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/blueprint.css">
@@ -113,11 +116,11 @@
     }
   </style>
 
-  <!-- Importmap estático para subsistemas WebGL 3D (Three.js + Addons) -->
+  <!-- Importmap estático para subsistemas WebGL 3D (Three.js minificado + Addons) -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
@@ -336,8 +339,8 @@
 
   <nav class="nav">
     <div class="wrap">
-      <span class="nav-mark"><img src="assets/img/logo-sintaxis-g-v2.webp" alt="SINTAXIS G"
-          style="height:2.75rem;width:2.75rem;border-radius:50%;vertical-align:middle;margin-right:0.5rem;" width="804" height="813"><span class="nav-brand-text">SINTAXIS G</span></span>
+      <span class="nav-mark"><img src="assets/img/logo-sintaxis-g-reactor.webp" alt="SINTAXIS G"
+          style="height:2.75rem;width:2.75rem;border-radius:50%;vertical-align:middle;margin-right:0.5rem;" width="44" height="44" decoding="async"><span class="nav-brand-text">SINTAXIS G</span></span>
       <div class="nav-links">
         <a href="#sistema">Ingeniería</a>
         <a href="projects/archangel-articulos.html">Artículos</a>
@@ -362,7 +365,7 @@
           <div class="reactor-orbit orbit-1"></div>
           <div class="reactor-orbit orbit-2"></div>
           <div class="reactor-core">
-            <img src="assets/img/logo-sintaxis-g-v2.webp" alt="Sello de SINTAXIS G" width="804" height="813" class="reactor-img">
+            <img src="assets/img/logo-sintaxis-g-reactor.webp" alt="Sello de SINTAXIS G" width="110" height="110" fetchpriority="high" decoding="async" class="reactor-img">
             <span class="reactor-pulse-beacon"></span>
           </div>
         </div>
@@ -1149,15 +1152,13 @@
     <div class="wrap"><span class="footer-mark" aria-hidden="true">⬡</span><span class="footer-brand">SINTAXIS G</span><span class="footer-lema"> — Soberanía en cada ciclo de reloj.</span></div>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script src="js/blueprint-fx.js"></script>
-  <script src="js/command-palette.js"></script>
-  <script src="js/ebbinghaus-demo.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/blueprint-fx.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
+  <script src="js/ebbinghaus-demo.js" defer></script>
 
-  <!-- Escena 3D del hero (Three.js vía CDN, cargado solo si el
-       dispositivo lo justifica: desktop, puntero fino, sin
-       prefers-reduced-motion). Si falla la carga (CDN caído, etc.)
-       el hero queda exactamente como estaba antes de este bloque. -->
+  <!-- Escena 3D del hero y ecosistema (Three.js vía CDN, cargado de forma diferida
+       y perezosa para no bloquear el primer pintado ni el hilo principal en móvil). -->
   <div class="bp-3d-loader" id="hero3dLoader" hidden aria-hidden="true">
     <span>CARGANDO SUBSISTEMA 3D</span>
     <div class="bp-3d-loader-track"><div class="bp-3d-loader-fill" id="hero3dLoaderFill"></div></div>
@@ -1165,22 +1166,61 @@
   </div>
   <script>
     (function () {
-      function init3D() {
-        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion) return;
-
-        Promise.all([
-          import('./js/hero-3d.js'),
-          import('./js/ecosystem-3d.js')
-        ]).catch(function (err) {
-          console.warn('3D subsystems: no se pudo inicializar', err);
-        });
+      function isSoftwareWebGL() {
+        try {
+          var c = document.createElement('canvas');
+          var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+          if (!gl) return true;
+          var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+          var r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+          return /swiftshader|llvmpipe|softpipe|basic render/i.test(r);
+        } catch (e) {
+          return true;
+        }
       }
 
-      if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        init3D();
+      function schedule3D() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (isSoftwareWebGL()) return;
+
+        var isDesktop = window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 900;
+        if (isDesktop) {
+          var loadHero = function () {
+            import('./js/hero-3d.js').catch(function (err) {
+              console.warn('hero-3d: no se pudo inicializar', err);
+            });
+          };
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadHero, { timeout: 1500 });
+          } else {
+            setTimeout(loadHero, 600);
+          }
+        }
+
+        var ecoEl = document.getElementById('ecoBlueprintViewport');
+        if (ecoEl && 'IntersectionObserver' in window) {
+          var ecoLoaded = false;
+          var obs = new IntersectionObserver(function (entries) {
+            if (ecoLoaded) return;
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                ecoLoaded = true;
+                obs.disconnect();
+                import('./js/ecosystem-3d.js').catch(function (err) {
+                  console.warn('ecosystem-3d: no se pudo inicializar', err);
+                });
+                break;
+              }
+            }
+          }, { rootMargin: '400px 0px' });
+          obs.observe(ecoEl);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        schedule3D();
       } else {
-        window.addEventListener('DOMContentLoaded', init3D);
+        window.addEventListener('load', schedule3D, { once: true });
       }
     })();
   </script>
@@ -1189,7 +1229,7 @@
   <button id="gestos-toggle" class="gestos-toggle" aria-pressed="false">
     <span>Activar control por gestos</span>
   </button>
-  <script src="gestures.js"></script>
+  <script src="gestures.js" defer></script>
 </body>
 
 </html>

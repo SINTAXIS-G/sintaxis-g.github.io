@@ -523,8 +523,10 @@ if (heroCanvas) {
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion) {
-    resize();
-    initNodes();
+    requestAnimationFrame(() => {
+      resize();
+      initNodes();
+    });
     window.addEventListener('resize', () => { resize(); initNodes(); });
 
     heroCanvas.parentElement.addEventListener('mousemove', (e) => {
@@ -579,6 +581,15 @@ if (heroCanvas) {
 
   const gl = shaderCanvas.getContext('webgl') || shaderCanvas.getContext('experimental-webgl');
   if (!gl) return;
+  const isSoftwareGl = (() => {
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+      return /swiftshader|llvmpipe|softpipe|basic render/i.test(r);
+    } catch (_) {
+      return false;
+    }
+  })();
 
   const VERTEX_SRC = `
     attribute vec2 aPosition;
@@ -755,7 +766,7 @@ if (heroCanvas) {
     const parent = shaderCanvas.parentElement;
     if (!parent) return;
     const rect = parent.getBoundingClientRect();
-    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 1.5));
+    const dpr = isSoftwareGl ? 0.5 : Math.max(0.5, Math.min(window.devicePixelRatio || 1, 0.85));
     shaderCanvas.width = Math.round(rect.width * dpr);
     shaderCanvas.height = Math.round(rect.height * dpr);
     shaderCanvas.style.width = '100%';
@@ -765,12 +776,21 @@ if (heroCanvas) {
     mouseY = shaderCanvas.height / 2;
   }
 
+  let lastShaderFrame = 0;
   function renderShader(now) {
     if (!shaderAnimating) return;
-    gl.uniform2f(uResolution, shaderCanvas.width, shaderCanvas.height);
-    gl.uniform2f(uMouse, mouseX, shaderCanvas.height - mouseY);
-    gl.uniform1f(uTime, (now - startTime) / 1000);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (isSoftwareGl || (now - lastShaderFrame >= 33)) {
+      lastShaderFrame = now;
+      gl.uniform2f(uResolution, shaderCanvas.width, shaderCanvas.height);
+      gl.uniform2f(uMouse, mouseX, shaderCanvas.height - mouseY);
+      gl.uniform1f(uTime, (now - startTime) / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    if (isSoftwareGl) {
+      shaderAnimating = false;
+      shaderRafId = null;
+      return;
+    }
     shaderRafId = requestAnimationFrame(renderShader);
   }
 
