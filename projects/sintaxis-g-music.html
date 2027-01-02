@@ -2111,8 +2111,8 @@
         "Sintaxis G Music Player",
         "Sintaxis Connect"
       ],
-      "softwareVersion": "8.10.2 (Android / Smart TV) / 0.7.0 (Windows) / 0.6.0 (macOS / Linux)",
-      "dateModified": "2026-12-26",
+      "softwareVersion": "8.10.2 (Android / Smart TV) / 0.7.0 (Windows) / 0.6.0 (macOS) / 0.6.0 (Linux)",
+      "dateModified": "2027-01-02",
       "description": "Reproductor musical gratuito, sin anuncios ni suscripciones, con DSP nativo, biblioteca local, IA y visualizadores. Compatibilidad según plataforma y versión.",
       "applicationCategory": "MusicApplication",
       "applicationSubCategory": "Offline Audio Player",
@@ -2138,7 +2138,10 @@
         "Biblioteca local y reproducción offline",
         "Ecualización y visualización musical",
         "IA ejecutada localmente con modelos descargables",
-        "Conectividad opcional Wi-Fi"
+        "Conectividad opcional Wi-Fi",
+        "Android: controlador propio USB-Direct UAC2 y PCM estricto condicionado",
+        "Android: SACD ISO, DSF/DFF y DoP según DAC y ruta",
+        "Windows: laboratorio forense offline con indicios espectrales"
       ],
       "author": {
         "@type": "Person",
@@ -2252,11 +2255,13 @@
  <p class="sgm-hero-desc">Disfruta tu música local con un motor de audio nativo, controles de estudio y experiencias visuales que reaccionan a cada nota. Sin anuncios, sin cuentas y sin suscripciones.</p>
  <div class="sgm-cta-row"><a class="sgm-btn-primary" href="#descarga">Descargar gratis <span aria-hidden="true">↘</span></a><a class="sgm-btn-ghost" href="#experience">Explorar el reproductor</a></div>
  <p class="sgm-platform-line">Android · Smart TV · Windows · macOS · Linux</p>
- <p class="sgm-version-line">Versiones publicadas: Android/TV 8.8.0 · Windows 0.7.0 · macOS/Linux 0.6.0</p></div>
+ <p class="sgm-version-line">Versiones publicadas: Android/TV 8.10.2 · Windows 0.7.0 · macOS 0.6.0 · Linux 0.6.0</p></div>
  <aside class="sgm-hero-showcase" aria-label="Capturas reales del reproductor"><div class="sgm-devices-stage"><div class="sgm-desktop-win"><div class="sgm-win-bar"><span class="sgm-win-dot"></span><span class="sgm-win-dot"></span><span class="sgm-win-dot"></span><span class="sgm-win-title">Sintaxis G Music · Desktop</span></div><img class="sgm-laptop-screen" src="../assets/img/sintaxis-g-music-desktop-vinilo.webp" width="1280" height="671" alt="Tornamesa en la aplicación de escritorio"></div><a class="sgm-phone" href="#capturas" data-gallery-select="chaos" aria-label="Ver capturas reales"><div class="sgm-phone-screen-wrap"><img class="sgm-phone-screen" src="../assets/img/music-gallery/imperial-chronos.webp" width="691" height="1536" alt="Imperial en Chronos Overdrive en Android"></div></a></div><p class="sgm-image-credit">Capturas reales · Android y escritorio</p></aside>
  </div><div class="sgm-hero-proof"><div><strong>64-bit</strong><span>DSP interno</span></div><div><strong>54</strong><span>Shaders GPU · Android*</span></div><div><strong>20</strong><span>Estilos de reproducción*</span></div><div><strong>100%</strong><span>Gratis, sin anuncios</span></div></div><p class="sgm-source-note">* Catálogo del código Android revisado el 29 dic 2026; la disponibilidad depende de la compilación instalada.</p></div></header>
 
-<main id="main-content" tabindex="-1"><section class="sgm-editorial-section" id="audio-hifi"><div class="wrap"><div class="sgm-section-intro"><p class="sgm-kicker">Audio Hi-Fi</p><h2>Escucha hasta el último detalle.</h2><p>Procesamiento nativo, formatos exigentes y controles de señal. El motor de audio y la salida física son dos cosas distintas.</p></div><div class="sgm-feature-grid"><article class="sgm-feature-card"><h3>SACD ISO · DSD</h3><p>En el código Android: lectura de imágenes SACD, pistas DSD64 y descompresión DST dentro del ISO. DSF/DFF DSD64–512 sin DST independiente; conversión FIR a PCM o DoP cuando la ruta lo admite.</p><a class="sgm-text-link" href="#motor">Motor de audio <span aria-hidden="true">↗</span></a></article><article class="sgm-feature-card"><h3>DSP · 64-bit</h3><p>Dual-deck, ecualización de mastering 10/15/31 bandas, FIR, crossfeed, ReplayGain, Auto-Headroom y limitación True-Peak. La precisión interna no es la profundidad de salida del DAC.</p><a class="sgm-text-link" href="#motor">Cadena de señal <span aria-hidden="true">↗</span></a></article><article class="sgm-feature-card"><h3>Precision Lab</h3><p>Auditoría digital interna: respuesta al impulso y frecuencia, THD+N, null test, headroom y clipping. No mide la etapa analógica de un DAC.</p></article><article class="sgm-feature-card"><h3>Strict PCM · USB</h3><p>Código Android con transporte entero FLAC/WAV/AIFF compatibles, verificación de muestras aceptadas y modo USB asociado a hardware compatible. USB-Direct UAC2 y DoP 1.1 requieren validación por dispositivo.</p></article></div><div class="sgm-format-strip"><h3>Formatos de origen en Android</h3><p><strong>Sin pérdidas y PCM</strong> FLAC · ALAC · WAV/RF64 · AIFF/AIFC · APE · WavPack</p><p><strong>DSD</strong> DSF · DFF · SACD ISO</p><p><strong>Comprimidos</strong> MP3 · AAC/M4A · Ogg Vorbis · Opus</p><small>Compatibilidad según archivo, arquitectura y compilación instalada. M4A es un contenedor; puede llevar AAC o ALAC.</small></div></div></section><details class="sgm-deep-dive sgm-editorial-drawer"><summary><strong>Especificaciones del motor</strong><span>Cadena DSP y formatos<b aria-hidden="true">+</b></span></summary><section class="proj-block" id="motor">
+<main id="main-content" tabindex="-1"><section class="sgm-editorial-section" id="audio-hifi"><div class="wrap"><div class="sgm-section-intro"><p class="sgm-kicker">Audio Hi-Fi</p><h2>Escucha hasta el último detalle.</h2><p>Procesamiento nativo, formatos exigentes y controles de señal. El motor de audio y la salida física son dos cosas distintas.</p></div><div class="sgm-feature-grid"><article class="sgm-feature-card"><h3>SACD ISO · DSD</h3><p>En el código Android: lectura de imágenes SACD, pistas DSD64 y descompresión DST dentro del ISO. DSF/DFF DSD64–512 sin DST independiente; conversión FIR a PCM o DoP cuando la ruta lo admite.</p><a class="sgm-text-link" href="#motor">Motor de audio <span aria-hidden="true">↗</span></a></article><article class="sgm-feature-card"><h3>DSP · 64-bit</h3><p>Dual-deck, ecualización de mastering 10/15/31 bandas, FIR, crossfeed, ReplayGain, Auto-Headroom y limitación True-Peak. La precisión interna no es la profundidad de salida del DAC.</p><a class="sgm-text-link" href="#motor">Cadena de señal <span aria-hidden="true">↗</span></a></article><article class="sgm-feature-card"><h3>Precision Lab</h3><p>Auditoría digital interna: respuesta al impulso y frecuencia, THD+N, null test, headroom y clipping. No mide la etapa analógica de un DAC.</p></article><article class="sgm-feature-card"><h3>Strict PCM · USB</h3><p>Android implementa un controlador propio USB-Direct UAC2 en espacio de usuario, con transporte PCM entero estricto para FLAC/WAV/AIFF compatibles y verificación de muestras aceptadas. La ruta USB directa evita el mezclador del sistema; la salida bit-perfect y DoP dependen del DAC, formato y configuración y requieren validación por dispositivo.</p></article></div><div class="sgm-format-strip"><h3>Formatos de origen en Android</h3><p><strong>Sin pérdidas y PCM</strong> FLAC · ALAC · WAV/RF64 · AIFF/AIFC · APE · WavPack</p><p><strong>DSD</strong> DSF · DFF · SACD ISO</p><p><strong>Comprimidos</strong> MP3 · AAC/M4A · Ogg Vorbis · Opus</p><small>Compatibilidad según archivo, arquitectura y compilación instalada. M4A es un contenedor; puede llevar AAC o ALAC.</small></div><!-- BEGIN SGM-TECH-LINK -->
+<p><a class="sgm-text-link" href="sintaxis-g-music-technical.html">Referencia técnica: USB, formatos, integridad de señal y límites por plataforma ↗</a></p>
+<!-- END SGM-TECH-LINK --></div></section><details class="sgm-deep-dive sgm-editorial-drawer"><summary><strong>Especificaciones del motor</strong><span>Cadena DSP y formatos<b aria-hidden="true">+</b></span></summary><section class="proj-block" id="motor">
   <div class="wrap">
     <p class="section-label">03 · Motor de audio nativo</p>
     <h2>Motor de audio nativo y cadena DSP</h2>
@@ -2277,7 +2282,7 @@
         <span class="sgm-dsp-title">01 · Preamp + ReplayGain + Auto-Headroom</span>
         <span class="sgm-dsp-tech">double 64-bit · Anti-zipper 10 ms · Target -14 dBFS</span>
       </div>
-      <p>Lee tags REPLAYGAIN_TRACK/ALBUM_GAIN (o estima sonoridad RMS) con rampa exponencial anti-zipper de 10 ms y reserva automática de margen dinámico para reducir el riesgo de saturación de la cadena.</p>
+      <p>Lee tags REPLAYGAIN_TRACK/ALBUM_GAIN (o analiza sonoridad mediante BS.1770-4) con rampa exponencial anti-zipper de 10 ms y reserva automática de margen dinámico para reducir el riesgo de saturación de la cadena.</p>
     </div>
 
     <div class="pillars">
@@ -3090,18 +3095,21 @@
     <aside class="sgm-download-count" data-sgm-download-count aria-label="Estadísticas de descargas públicas">
       <div class="sgm-download-count__main">
         <svg class="sgm-download-count__icon" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" stroke="currentColor" opacity=".35"/><path d="M24 11v19m-7-7 7 7 7-7M13 33v5h22v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><strong class="sgm-download-count__total" data-sgm-total aria-live="polite">≈416</strong><span class="sgm-download-count__label">Descargas registradas</span></div>
+        <div><strong class="sgm-download-count__total" data-sgm-total aria-live="polite">≈849</strong><span class="sgm-download-count__label">Descargas registradas</span></div>
       </div>
       <dl class="sgm-download-count__platforms">
-        <div><dt>Android / TV</dt><dd data-sgm-platform="android">178</dd></div>
-        <div><dt>Windows</dt><dd data-sgm-platform="windows">106</dd></div>
-        <div><dt>Linux</dt><dd data-sgm-platform="linux">76</dd></div>
-        <div><dt>macOS</dt><dd data-sgm-platform="macos">56</dd></div>
+        <div><dt>Android / TV</dt><dd data-sgm-platform="android">537</dd></div>
+        <div><dt>Windows</dt><dd data-sgm-platform="windows">146</dd></div>
+        <div><dt>Linux</dt><dd data-sgm-platform="linux">94</dd></div>
+        <div><dt>macOS</dt><dd data-sgm-platform="macos">72</dd></div>
       </dl>
-      <p class="sgm-download-count__note">Cifra aproximada de descargas de instaladores en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases" target="_blank" rel="noopener">GitHub Releases</a>. No incluye tiendas oficiales ni equivale a usuarios únicos o instalaciones exitosas. <span>Última consulta: <span data-sgm-date>26 dic 2026</span>.</span></p>
+      <p class="sgm-download-count__note">Cifra aproximada de descargas de instaladores en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases" target="_blank" rel="noopener">GitHub Releases</a>. No incluye tiendas oficiales ni equivale a usuarios únicos o instalaciones exitosas. <span>Última consulta: <span data-sgm-date>2027-01-02</span>.</span></p>
     </aside>
+    <!-- BEGIN SGM-COUNT-LINK -->
+<p><a href="../assets/data/sintaxis-g-music-downloads.json">Estadísticas de descargas (instantánea JSON fechada)</a> · <a href="https://api.github.com/repos/SINTAXIS-G/sintaxis-g.github.io/releases">GitHub API</a></p>
+<!-- END SGM-COUNT-LINK -->
     <div class="sgm-apk-grid" role="group" aria-label="Descarga directa de APK por arquitectura">
-      <a class="sgm-apk-card is-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.10.2-arm64.apk" aria-label="Descargar Android 64-bit recomendado, arm64-v8a, 63.3 MB">
+      <a class="sgm-apk-card is-primary" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SintaxisGMusic-v8.10.2-arm64.apk" aria-label="Descargar Android 64-bit recomendado, arm64-v8a, 63.3 MB">
         <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
           <path d="M16 4V11M16 49V56M4 16H11M49 16H56M25 4V11M25 49V56M4 25H11M49 25H56M35 4V11M35 49V56M4 35H11M49 35H56M44 4V11M44 49V56M4 44H11M49 44H56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:#34d399"/>
           <rect x="11" y="11" width="38" height="38" rx="8" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-width="1.6"/>
@@ -3114,7 +3122,7 @@
         </span>
         <svg class="sgm-apk-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 18v2h16v-2"/></svg>
       </a>
-      <a class="sgm-apk-card is-tv" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.10.2-tv-armeabi-v7a.apk" aria-label="Descargar Android TV y 32-bit, armeabi-v7a, 52.6 MB">
+      <a class="sgm-apk-card is-tv" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SintaxisGMusic-v8.10.2-tv-armeabi-v7a.apk" aria-label="Descargar Android TV y 32-bit, armeabi-v7a, 52.6 MB">
         <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
           <path d="M16 4V11M16 49V56M4 16H11M49 16H56M25 4V11M25 49V56M4 25H11M49 25H56M35 4V11M35 49V56M4 35H11M49 35H56M44 4V11M44 49V56M4 44H11M49 44H56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:#38bdf8" opacity=".88"/>
           <rect x="11" y="11" width="38" height="38" rx="8" fill="#38bdf8" fill-opacity=".09" stroke="#38bdf8" stroke-width="1.6"/>
@@ -3127,7 +3135,7 @@
         </span>
         <svg class="sgm-apk-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 18v2h16v-2"/></svg>
       </a>
-      <a class="sgm-apk-card is-uni" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SintaxisGMusic-v8.10.2-universal.apk" aria-label="Descargar APK Universal compatible con todos los Android, ARM64 + ARMv7, 89.6 MB">
+      <a class="sgm-apk-card is-uni" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SintaxisGMusic-v8.10.2-universal.apk" aria-label="Descargar APK Universal compatible con todos los Android, ARM64 + ARMv7, 89.6 MB">
         <svg class="sgm-apk-chip" viewBox="0 0 60 60" aria-hidden="true">
           <path d="M16 4V11M16 49V56M4 16H11M49 16H56M25 4V11M25 49V56M4 25H11M49 25H56M35 4V11M35 49V56M4 35H11M49 35H56M44 4V11M44 49V56M4 44H11M49 44H56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:#a78bfa" opacity=".88"/>
           <rect x="11" y="11" width="38" height="38" rx="8" fill="#a78bfa" fill-opacity=".09" stroke="#a78bfa" stroke-width="1.6"/>
@@ -3146,7 +3154,7 @@
       <a class="sgm-btn-ghost" href="#sinestesia">↑ Probar Estudio Sinestesia</a>
       <a class="sgm-btn-ghost" href="sintaxis-g-music-privacidad.html">Política de privacidad</a>
     </div>
-    <p class="sgm-dl-micro"><strong>Antes de instalar en Android:</strong> si usas el APK directo, tu teléfono pedirá activar «Instalar apps desconocidas» una sola vez. Verifica su huella en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt" style="color:var(--sgm-emerald);"><code>SHA256SUMS.txt</code></a>.</p>
+    <p class="sgm-dl-micro"><strong>Antes de instalar en Android:</strong> si usas el APK directo, tu teléfono pedirá activar «Instalar apps desconocidas» una sola vez. Verifica su huella en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SHA256SUMS.txt" style="color:var(--sgm-emerald);"><code>SHA256SUMS.txt</code></a>.</p>
 
     <p class="lede" style="margin-top:2.2rem;"><strong class="k-strong">Aplicación de Escritorio Rust + Tauri v2 · Sintaxis Connect (Windows v0.7.0 · macOS/Linux v0.6.0):</strong> motor Dual-Deck con decodificación <code>f32</code> y <strong>Mastering DSP 64-bit (<code>f64</code>)</strong> (PEQ 10/15/31 + <strong>Dynamic EQ</strong>, <strong>Compresor Multibanda LR4</strong>, <strong>Convolver FIR lock-free</strong>, <strong>DSD64..512 nativo</strong>, medidor <strong>ITU-R BS.1770-5</strong>, Smart Silence Trim), <strong>Estudio IA GPU DirectML</strong>, <strong>Bandeja Cero-RAM (~20 MB)</strong>, <strong>Monitor Cyber acoplado</strong>, <strong>Laboratorio Forense offline</strong>, <strong>Respaldo 1-Clic SHA-256</strong>, <strong>Motor Cromático 2.0</strong>, <strong>Pulse 2.0 SQLite WAL + Estudio de Tarjetas (7 estilos) + Revive tu día</strong>, <strong>Mesh Audio N:N</strong>, <strong>Cabina Dúo FM (245 clips + Co-conductor neural)</strong>, <strong>Identificador 2.0 + Letras 2.0</strong>, <strong>Radio abierta + OpenSubsonic</strong>, <strong>31 shaders Sinestesia HDR</strong>, <strong>MilkDrop 2</strong>, <strong>Estudio ISF/GLSL</strong>, 6 decks Hi-Fi, Mini-Player sin bordes, <strong>Focos Wi-Fi + Emisor Estadio</strong>, <strong>MPRIS2 / SMTC / Now Playing</strong>, <strong>Sintaxis Cast v2</strong> y Doctor remoto PC↔Celular.</p>
 
@@ -3182,18 +3190,18 @@
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/Sintaxis.G.Music_0.7.0_x64-setup.exe">Windows NSIS v0.7.0 (.exe · 25.4 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.1.0/Sintaxis.G.Music_0.6.0_amd64.AppImage">Linux AppImage v0.6.0 (104.0 MB)</a>
       <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.10.2">Ver release Android v8.10.2</a>
-      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+      <a class="sgm-btn-ghost" href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SHA256SUMS.txt">SHA256SUMS.txt</a>
       <a class="sgm-btn-ghost" href="../index.html">← Volver al ecosistema SINTAXIS G</a>
     </div>
 
     <div class="sgm-install-note">
-      <strong>Nota rápida al instalar e integridad verificable (Android / TV v8.10.2 · Windows v0.7.0 · 26 de diciembre de 2026):</strong>
+      <strong>Nota rápida al instalar e integridad verificable (Android / TV v8.10.2 · Windows v0.7.0):</strong>
       <ul>
         <li><strong>Android y Smart TV:</strong> instala directo desde <a href="https://appgallery.huawei.com/app/C120076065" target="_blank" rel="noopener"><strong>HUAWEI AppGallery</strong></a> o usa el APK directo: <code>SintaxisGMusic-v8.10.2-arm64.apk</code> (63.3 MB, recomendado para teléfonos/tablets 64-bit, alineado a 16 KB + Baseline Profile AOT), <code>SintaxisGMusic-v8.10.2-tv-armeabi-v7a.apk</code> (52.6 MB, para Smart TV y sticks 32-bit como <strong>Google TV Streamer</strong>, Chromecast con Google TV y Fire TV Stick) o <code>SintaxisGMusic-v8.10.2-universal.apk</code> (89.6 MB, compatible con ambos).</li>
         <li><strong>Windows:</strong> recomendado instalar desde <a href="https://apps.microsoft.com/detail/9n7j3dqsp06p" target="_blank" rel="noopener"><strong>Microsoft Store</strong></a> (firmada por la tienda, sin avisos de SmartScreen y con actualizaciones automáticas) o usar el instalador directo <code>.msi</code> / <code>.exe</code> (si SmartScreen muestra aviso de editor independiente, toca <em>Más información → Ejecutar de todas formas</em>).</li>
         <li><strong>Linux:</strong> paquete nativo <code>.deb</code> para Ubuntu/Debian o <code>AppImage</code> portable x64, compilados en <code>ubuntu-24.04</code> de GitHub Actions.</li>
         <li><strong>macOS (Apple Silicon):</strong> arrastra la app a <em>Aplicaciones</em>; la primera vez ábrela con clic derecho → <em>Abrir</em> (sin notarización comercial de Apple).</li>
-        <li><strong>Verificación de integridad:</strong> comprueba cualquier instalador contra las huellas SHA-256 publicadas en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (auditorías públicas previas en VirusTotal disponibles en el release <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.1" target="_blank" rel="noopener"><code>v7.8.1 / v0.3.0</code></a>: 0/67 APK, 0/62 MSI, 0/61 DEB).</li>
+        <li><strong>Verificación de integridad:</strong> comprueba cualquier instalador contra las huellas SHA-256 publicadas en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (auditorías públicas previas en VirusTotal disponibles en el release <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v7.8.1" target="_blank" rel="noopener"><code>v7.8.1 / v0.3.0</code></a>: 0/67 APK, 0/62 MSI, 0/61 DEB).</li>
       </ul>
     </div>
 
@@ -3214,15 +3222,15 @@
     <h2>Arquitectura y transparencia</h2><p class="sgm-editorial-callout">Las cifras de LOC, pruebas y FPS de este bloque proceden de la auditoría previa. No se han vuelto a medir ni a ejecutar para el código revisado el 29 dic 2026.</p>
 
     <div class="sgm-hud-ribbon" aria-label="Estado técnico auditado" style="margin:0 0 1.35rem;">
-      <span class="sgm-hud-pill"><span class="sgm-dot"></span>365 / 365 TESTS EN VERDE (204 ANDROID · 161 PC)</span>
+      <span class="sgm-hud-pill"><span class="sgm-dot"></span>HISTÓRICO: 365 / 365 TESTS EN VERDE (204 ANDROID · 161 PC)</span>
       <span class="sgm-hud-pill"><span class="sgm-dot cyan"></span>0 / 117 VSYNCS SALTADOS (PRUEBA 60 FPS)</span>
       <span class="sgm-hud-pill"><span class="sgm-dot pink"></span>230,365 LOC VERIFICADAS · 0 BYTES GMS</span>
     </div>
 
     <div class="proj-split">
       <div class="proj-split-text">
-        <p><strong class="k-strong">230,365 líneas verificadas en el ecosistema:</strong> <code>131,268 LOC</code> en Android / Smart TV (Kotlin + C++17 + WebGL2/JS, librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>99,097 LOC</code> en la app de escritorio (Rust + Tauri v2 / WebGL).</p>
-        <p><strong class="k-strong">365 pruebas unitarias en verde (0 fallos):</strong> <strong>204 pruebas JUnit4</strong> en Android / Smart TV + <strong>161 pruebas Rust</strong> en escritorio cubriendo Mastering DSP 64-bit (Dynamic EQ, Multibanda LR4, Convolver FIR, DSD64..512, BroadcastMeter BS.1770-5), <strong>EQ Global 31 bandas</strong>, <strong>gestión proactiva automática de RAM</strong>, <strong>Letras 3.0</strong>, <strong>limpiador de nombres Doctor</strong>, <strong>Identidad de Biblioteca / Álbumes Compuestos</strong>, Motor Cromático 2.0, Diagnóstico 3 s, Smart Silence Trim, Cast v2 con TOFU persistente, aislamiento LAN RFC 1918, Mesh Audio N:N, Cabina Dúo FM 245 clips, Chromaprint + ISRC binario + Deezer, Sintaxis Connect TLS 1.3 + QR ISO 18004, shaders GLSL HDR / MilkDrop / ISF, ONNX Stems/Real-ESRGAN, Doctor de duplicados + SHA-256, Pulse 2.0 SQLite WAL y escritor binario atómico de etiquetas.</p>
+        <p><strong class="k-strong">Inventario histórico: 230,365 líneas:</strong> <code>131,268 LOC</code> en Android / Smart TV (Kotlin + C++17 + WebGL2/JS, librerías <code>.so</code> alineadas a <code>16 KB</code>, ART Baseline Profile propio y dependencias congeladas bajo SHA-256) más <code>99,097 LOC</code> en la app de escritorio (Rust + Tauri v2 / WebGL).</p>
+        <p><strong class="k-strong">Auditoría histórica: 365 pruebas unitarias en verde (0 fallos):</strong> <strong>204 pruebas JUnit4</strong> en Android / Smart TV + <strong>161 pruebas Rust</strong> en escritorio cubriendo Mastering DSP 64-bit (Dynamic EQ, Multibanda LR4, Convolver FIR, DSD64..512, BroadcastMeter BS.1770-5), <strong>EQ Global 31 bandas</strong>, <strong>gestión proactiva automática de RAM</strong>, <strong>Letras 3.0</strong>, <strong>limpiador de nombres Doctor</strong>, <strong>Identidad de Biblioteca / Álbumes Compuestos</strong>, Motor Cromático 2.0, Diagnóstico 3 s, Smart Silence Trim, Cast v2 con TOFU persistente, aislamiento LAN RFC 1918, Mesh Audio N:N, Cabina Dúo FM 245 clips, Chromaprint + ISRC binario + Deezer, Sintaxis Connect TLS 1.3 + QR ISO 18004, shaders GLSL HDR / MilkDrop / ISF, ONNX Stems/Real-ESRGAN, Doctor de duplicados + SHA-256, Pulse 2.0 SQLite WAL y escritor binario atómico de etiquetas.</p>
         <p><strong class="k-strong">Soberanía total de datos:</strong> tu biblioteca, favoritos, EQ e historial de Pulse permanecen en tus equipos. Algunas funciones conectadas consultan servicios externos al abrirse; otras requieren una acción explícita. Consulta todos los detalles en la <a href="sintaxis-g-music-privacidad.html">política de privacidad</a>.</p>
       </div>
       <aside class="sgm-hero-spec" aria-label="Telemetría técnica verificada">
@@ -3274,7 +3282,7 @@
       </div>
       <div class="pillar">
         <div class="name">Integridad, compilación limpia y seguridad</div>
-        <p>Los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y cada archivo de <strong>v8.10.2 / v0.7.0</strong> trae su huella verificable en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (Android) y en los releases <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/SHA256SUMS.txt"><code>v8.2.3/SHA256SUMS.txt</code></a> (Windows) / <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.1.0/SHA256SUMS.txt"><code>v8.1.0/SHA256SUMS.txt</code></a> (macOS/Linux). Las capturas públicas de VirusTotal enlazadas (0/67 APK, 0/62 MSI, 0/61 DEB) corresponden al release auditado previo <strong>v7.8.1 / v0.3.0</strong>. Reportes vía <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
+        <p>Los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y cada archivo de <strong>v8.10.2 / v0.7.0</strong> trae su huella verificable en <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> (Android) y en los releases <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.2.3/SHA256SUMS.txt"><code>v8.2.3/SHA256SUMS.txt</code></a> (Windows) / <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.1.0/SHA256SUMS.txt"><code>v8.1.0/SHA256SUMS.txt</code></a> (macOS/Linux). Las capturas públicas de VirusTotal enlazadas (0/67 APK, 0/62 MSI, 0/61 DEB) corresponden al release auditado previo <strong>v7.8.1 / v0.3.0</strong>. Reportes vía <a href="../.well-known/security.txt"><code>security.txt</code> (RFC 9116)</a>.</p>
       </div>
       <div class="pillar">
         <div class="name">Evidencia auditable y reproducible</div>
@@ -3297,7 +3305,7 @@
     <div class="sgm-bench-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
       <div class="sgm-bench-subhead">
         <h3>A · Matriz de capacidades v8.10.2 frente a los 5 líderes (APK de 63.3 MB)</h3>
-        <span>Capacidades actualizadas a v8.10.2 (24 dic 2026 · incluye 9.0 MB de 245 clips de estudio FM) · Las mediciones de RAM/CPU/arranque en B, C y Streaming corresponden a la base auditada v7.8.1 (4 dic 2026)</span>
+        <span>Matriz de capacidades de v8.10.2 (1 ene 2027 · incluye 9.0 MB de 245 clips de estudio FM) · Las mediciones de RAM/CPU/arranque en B, C y Streaming corresponden a la base auditada v7.8.1 (4 dic 2026)</span>
       </div>
 
       <div class="sgm-table-wrap">
@@ -3713,7 +3721,7 @@
       </details>
       <details class="sgm-faq-item">
         <summary>¿Qué pasa con SmartScreen en Windows o el aviso de macOS? ¿Es seguro?</summary>
-        <p>Al ser software independiente sin certificado comercial pago, Windows SmartScreen y macOS muestran un aviso genérico de editor no registrado (en Windows toca <em>Más información → Ejecutar de todas formas</em>; en macOS clic derecho → <em>Abrir</em> la primera vez). Todos los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y puedes comprobar cada archivo con <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+        <p>Al ser software independiente sin certificado comercial pago, Windows SmartScreen y macOS muestran un aviso genérico de editor no registrado (en Windows toca <em>Más información → Ejecutar de todas formas</em>; en macOS clic derecho → <em>Abrir</em> la primera vez). Todos los instaladores de escritorio se compilan directo en runners limpios de GitHub Actions y puedes comprobar cada archivo con <a href="https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/download/sintaxis-g-music-v8.10.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
       </details>
       <details class="sgm-faq-item" id="changelog">
         <summary>Historial de versiones (Changelog: v8.10.2 / v0.7.0 → v7.8.1 / v0.3.0)</summary>

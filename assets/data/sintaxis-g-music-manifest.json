@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentationUpdated": "2027-01-02",
+  "android": {
+    "version": "8.10.2",
+    "versionCode": 46,
+    "publishedAt": "2027-01-02T05:53:33Z",
+    "assets": {
+      "arm64": 66415346,
+      "armv7": 55151786,
+      "universal": 93917479
+    }
+  },
+  "desktop": {
+    "windows": {"version": "0.7.0", "releaseTag": "sintaxis-g-music-v8.2.3"},
+    "macos": {"version": "0.6.0", "releaseTag": "sintaxis-g-music-v8.1.0"},
+    "linux": {"version": "0.6.0", "releaseTag": "sintaxis-g-music-v8.1.0"}
+  },
+  "androidVisuals": {"skins": 20, "gpuShaders": 54},
+  "evidence": {
+    "usbDirect": "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.10.1",
+    "formatsAndUsbHardening": "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.10.2",
+    "windowsForensics": "https://github.com/SINTAXIS-G/sintaxis-g.github.io/releases/tag/sintaxis-g-music-v8.2.3"
+  }
+}
